@@ -58,8 +58,8 @@ def incoming(wb):
                     break
                 continue
             v = num(d)
-            if not v or v <= 0:
-                continue
+            if not v:
+                continue  # blank or zero; negatives (credits) are kept, as the sheet counts them
             note = " ".join(str(x) for x in (r[4], r[5]) if isinstance(x, str)).strip()
             jobs.append({"n": b.strip(), "st": c.strip(), "v": v, "note": note,
                          "e": {"CPT": "cpt", "JHB": "jhb"}.get(str(a or "").strip().upper(), "")})

@@ -473,11 +473,31 @@ h1{color:#F4EFE3}
 .plain{font-size:14px;color:var(--ink);margin:12px 0 0}
 @media(max-width:900px){.sim{grid-template-columns:1fr}.logo{height:42px}}
 .pp{display:grid;grid-template-columns:minmax(150px,1.3fr) 2fr 110px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.pp{cursor:pointer}.pp.off{opacity:.45}.pp.off .am{text-decoration:line-through}.pp input{accent-color:#D4AF37;vertical-align:-2px;margin-right:4px}
 .pp .nm{font-weight:700;color:var(--ink)}.pp .nm small{display:block;font-weight:600;font-size:11.5px;color:var(--ink-3)}
 .pp .tr{height:12px;background:var(--surface-3);border-radius:3px;overflow:hidden}.pp .tr i{display:block;height:100%;border-radius:3px}
 .pp .am{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
 .pp-t{font-size:13px;font-weight:800;color:var(--ink);padding:12px 0 4px;display:flex;justify-content:space-between}
 @media(max-width:600px){.pp{grid-template-columns:1fr 90px}.pp .tr{display:none}}
+.big-rw{background:var(--surface-3);border-left:3px solid var(--brand);border-radius:0 10px 10px 0;padding:16px 20px;font-size:16px;color:var(--ink-2)}
+.big-rw b{color:var(--ink);font-size:26px;font-weight:800;letter-spacing:-.01em}
+.rwr{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--ink-2)}
+.rwr input[type=checkbox]{accent-color:#D4AF37;width:16px;height:16px;flex:none}
+.rwr span{flex:1}.rwr b{color:var(--ink);font-variant-numeric:tabular-nums}
+.rwr.off b{color:var(--ink-3);text-decoration:line-through}
+.rwr.tot{border-bottom:0;font-weight:800;color:var(--ink)}.rwr.tot b{color:var(--brand-ink);font-size:16px}
+.rwl{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-top:14px}
+.rwl b{float:right;color:var(--brand-ink)}
+.rwl input[type=range],.rwe input[type=range]{width:100%;accent-color:#D4AF37}
+.rwe{padding:6px 0;border-bottom:1px solid var(--rule)}
+.rwe .h{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--ink-2);font-weight:700}
+.rwe .h b{color:var(--ink);font-variant-numeric:tabular-nums}
+.rwe .h label{font-weight:600;font-size:12px;color:var(--ink-3);display:flex;gap:6px;align-items:center}
+.rwe .h input{accent-color:#D4AF37}
+.rwe.off input[type=range]{opacity:.35}
+.yr{font-weight:600;font-size:11.5px;color:var(--ink-3);margin-left:6px}
+.rwtot{display:flex;justify-content:space-between;padding-top:10px;font-weight:800}.rwtot b{color:var(--brand-ink);font-size:18px}
+tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:800}
 </style></head><body>
 <button class="toggle" id="tg">Dark mode</button>
 <div id="tt" role="status" aria-live="polite"></div>
@@ -499,6 +519,7 @@ h1{color:#F4EFE3}
    <a class="hbtn" href="jobs.html">Incoming jobs &rarr;</a>
    <a class="hbtn ghost" href="#sim">Year-end sliders</a>
    <a class="hbtn ghost" href="#projects">Potential projects</a>
+   <a class="hbtn ghost" href="#runway">Runway</a>
    <a class="hbtn ghost" href="#people">Salaries and headcount</a>
   </div>
  </div>
@@ -781,17 +802,46 @@ h1{color:#F4EFE3}
   <div class="kpi4" id="pp-tiles" style="margin-top:0;margin-bottom:22px"></div>
   <figure>
    <p class="fig-t">Every job on the lead list, biggest first</p>
-   <p class="fig-s">Gold is marked In, grey is still being bid. To play with how likely each one is, open the <a href="jobs.html" style="color:var(--brand-ink)">incoming jobs page</a>.</p>
+   <p class="fig-s">Gold is marked In, grey is still being bid. Untick a job to take it out of every total. To play with how likely each one is, open the <a href="jobs.html" style="color:var(--brand-ink)">incoming jobs page</a>.</p>
    <div class="chips" id="pp-f" style="margin-bottom:14px">
     <button class="chip on" data-v="all">All</button><button class="chip" data-v="In">In</button><button class="chip" data-v="Bidding">Bidding</button>
+    <button class="chip" id="pp-all" style="margin-left:8px">Tick everything again</button>
    </div>
    <div id="pp-list"></div>
   </figure>
  </div>
 </section>
 <hr>
+<section class="sec" data-open="true" id="runway">
+ <h2 class="stog"><span class="snum">9</span>Runway<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <p class="lede">How long the money lasts if nothing else comes in: what's in the bank, plus invoices and the jobs marked In, divided by what we spend each month. Tick what to count and move the spend sliders.</p>
+  <div class="big-rw" id="rw-big"></div>
+  <div class="grid2" style="margin-top:20px">
+   <figure>
+    <p class="fig-t">Money we can count on</p>
+    <p class="fig-s">From the top of the Incoming Revenue tab. Untick anything you don't trust.</p>
+    <div id="rw-pool"></div>
+    <label class="rwl">Also count bids at <b id="rw-bidv"></b><input type="range" id="rw-bid" min="0" max="50" step="5" value="0"></label>
+   </figure>
+   <figure>
+    <p class="fig-t">What we spend each month</p>
+    <p class="fig-s">Move a slider to see the runway change.</p>
+    <div id="rw-exp"></div>
+    <div class="rwtot"><span>Total a month</span><b id="rw-burn"></b></div>
+    <button class="chip" id="rw-reset" style="margin-top:10px">Back to the starting numbers</button>
+   </figure>
+  </div>
+  <figure style="margin-top:20px">
+   <p class="fig-t">Runway at different monthly spends</p>
+   <p class="fig-s" id="rw-from"></p>
+   <div id="rw-tab"></div>
+  </figure>
+ </div>
+</section>
+<hr>
 <section class="sec" data-open="true" id="people">
- <h2 class="stog"><span class="snum">9</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">10</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede" id="p-lede"></p>
   <figure>
@@ -1719,34 +1769,115 @@ document.getElementById('foot-note').innerHTML='The group is consolidated from t
 
 
 /* ================= 8. potential projects ================= */
+/* which jobs count: shared with the runway section, saved in this browser */
+const PPKEY='refinery-pp-off-v1';
+let PPOFF={}; try{PPOFF=JSON.parse(localStorage.getItem(PPKEY)||'{}')}catch(e){}
+const PPJ=((D.pipe||{}).jobs||[]).map((j,i)=>Object.assign({id:i+'|'+j.job},j));
+const ppOn=j=>!PPOFF[j.id];
+const ppSum=st=>PPJ.filter(j=>j.st===st&&ppOn(j)).reduce((a,j)=>a+j.v,0);
+const PPLISTEN=[];
 (function(){
-  const P=D.pipe||{}, J=(P.jobs||[]).filter(j=>j.v>0), by=P.byStatus||{};
+  const P=D.pipe||{}, J=PPJ.filter(j=>j.v>0);
   const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
   const sm=n=>((P.summary||[]).find(x=>x.n===n)||{}).v||0;
   const inv=(P.invoiced||[]).filter(x=>/invoice/i.test(x.n)).reduce((a,x)=>a+x.v,0);
-  set('pp-lede','From the top of the Incoming Revenue tab'+(P.pulled?', read '+P.pulled:'')+'. <b>'+fmtM2(by.In||0)+'</b> of jobs are marked In and <b>'+fmtM2(by.Bidding||0)+'</b> is still being bid. '
-    +'Breaking even this year needs about <b>'+fmtM2(YE.needFY)+'</b> from December to March, so the jobs marked In cover '+Math.round((by.In||0)/YE.needFY*100)+'% of that if they all land by March.');
-  const tile=(k,v,c)=>'<div class="tile"><p class="k">'+k+'</p><div class="v">'+v+'</div><p class="c">'+c+'</p></div>';
-  set('pp-tiles',tile('Marked In',fmtM2(by.In||0),J.filter(j=>j.st==='In').length+' jobs on the list')
-    +tile('Being bid',fmtM2(by.Bidding||0),J.filter(j=>j.st==='Bidding').length+' jobs on the list')
-    +tile('Lead list In',fmtM2(sm('In')),'the sheet\'s own total, wider than the job list')
-    +tile('Invoices out',fmtM2(inv),'JHB, CT, approved and draft, per the sheet'));
   const mx=Math.max(...J.map(j=>j.v),1), ent={cpt:'CT',jhb:'JHB'};
   let F='all';
+  const tile=(k,v,c)=>'<div class="tile"><p class="k">'+k+'</p><div class="v">'+v+'</div><p class="c">'+c+'</p></div>';
   function draw(){
+    const inn=ppSum('In'), bid=ppSum('Bidding'), nIn=J.filter(j=>j.st==='In'&&ppOn(j)).length, nB=J.filter(j=>j.st==='Bidding'&&ppOn(j)).length;
+    set('pp-lede','From the top of the Incoming Revenue tab'+(P.pulled?', read '+P.pulled:'')+'. Tick or untick a job and every number here, and the runway below, changes. '
+      +'Counting what is ticked: <b>'+fmtM2(inn)+'</b> marked In and <b>'+fmtM2(bid)+'</b> being bid. '
+      +'Breaking even this year needs about <b>'+fmtM2(YE.needFY)+'</b> from December to March, so the ticked In jobs cover '+Math.round(inn/YE.needFY*100)+'% of that if they all land by March.');
+    set('pp-tiles',tile('Marked In',fmtM2(inn),nIn+' of '+J.filter(j=>j.st==='In').length+' jobs ticked')
+      +tile('Being bid',fmtM2(bid),nB+' of '+J.filter(j=>j.st==='Bidding').length+' jobs ticked')
+      +tile('Lead list In',fmtM2(sm('In')),'the sheet\'s own total, wider than the job list')
+      +tile('Invoices out',fmtM2(inv),'JHB, CT, approved and draft, per the sheet'));
     const grpd=['In','Bidding'].filter(s=>F==='all'||F===s);
     set('pp-list',grpd.map(st=>{const rows=J.filter(j=>j.st===st).sort((a,b)=>b.v-a.v);
-      return '<div class="pp-t"><span>'+(st==='In'?'Marked In':'Being bid')+'</span><span>'+fmtM2(rows.reduce((a,j)=>a+j.v,0))+'</span></div>'+
-        rows.map(j=>'<div class="pp"><div class="nm">'+j.job.replace(/[&<>]/g,'')+(j.e?'<small>'+ent[j.e]+'</small>':'')+'</div>'+
+      return '<div class="pp-t"><span>'+(st==='In'?'Marked In':'Being bid')+'</span><span>'+fmtM2(ppSum(st))+'</span></div>'+
+        rows.map(j=>{const on=ppOn(j);
+          return '<label class="pp'+(on?'':' off')+'"><div class="nm"><input type="checkbox" data-pp="'+j.id.replace(/"/g,'')+'"'+(on?' checked':'')+'> '+j.job.replace(/[&<>]/g,'')+(j.e?'<small>'+ent[j.e]+'</small>':'')+'</div>'+
           '<div class="tr"><i style="width:'+(j.v/mx*100).toFixed(1)+'%;background:'+(st==='In'?'var(--brand)':'var(--pri)')+'"></i></div>'+
-          '<div class="am">'+fmtR(j.v)+'</div></div>').join('');}).join(''));
-    document.querySelectorAll('#pp-f .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===F));
+          '<div class="am">'+fmtR(j.v)+'</div></label>';}).join('');}).join(''));
+    document.querySelectorAll('#pp-f .chip[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===F));
   }
-  document.querySelectorAll('#pp-f .chip').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.v;draw();}));
+  document.querySelectorAll('#pp-f .chip[data-v]').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.v;draw();}));
+  document.getElementById('pp-list').addEventListener('change',e=>{const id=e.target.dataset.pp; if(!id)return;
+    if(e.target.checked) delete PPOFF[id]; else PPOFF[id]=1;
+    try{localStorage.setItem(PPKEY,JSON.stringify(PPOFF))}catch(x){}
+    draw(); PPLISTEN.forEach(f=>f());});
+  document.getElementById('pp-all').addEventListener('click',()=>{PPOFF={};try{localStorage.setItem(PPKEY,'{}')}catch(x){} draw();PPLISTEN.forEach(f=>f());});
   draw();
 })();
 
-/* ================= 9. salaries ================= */
+/* ================= 9. runway ================= */
+(function(){
+  const P=D.pipe||{}, IV=P.invoiced||[], J=P.jobs||[], by=P.byStatus||{};
+  const KEY='refinery-runway-v1';
+  const iv=n=>((IV.find(x=>x.n===n)||{}).v)||0;
+  const POOL=[
+    {k:'bank',n:'Cash in the bank, per the sheet',v:iv('Bank Total')},
+    {k:'xbank',n:'Or: cash in the bank today, per Xero ('+D.cash.closeD+')',v:D.cash.close,alt:'bank'},
+    {k:'jinv',n:'JHB invoices out',v:iv('JHB Invoices')},
+    {k:'cinv',n:'CT invoices out',v:iv('CT Invoices')},
+    {k:'appr',n:'Approved (accepted) invoices',v:iv('Approved Invoices')},
+    {k:'draft',n:'Draft invoices, CT',v:iv('Draft Invoices CT')},
+    {k:'debt',n:'Debtors adjustment, per the sheet',v:iv('DEBTORS')},
+    {k:'jobs',n:'Jobs marked In (ticked in Potential projects)',get v(){return ppSum('In');}},
+  ];
+  const EXP=[['sal','Salaries',1900000,4000000],['rent','Rent',360000,800000],['costs','Costs',300000,800000],
+    ['soft','Software',320000,800000],['misc','Misc',250000,600000],['dep','Depreciation (no cash leaves)',180000,500000]];
+  const ROWS=[4000000,3700000,3500000,3200000,3250000,3357000,2980636];
+  const START=new Date(2026,11,1);
+  const def=()=>({on:{bank:1,xbank:0,jinv:1,cinv:1,appr:1,draft:1,debt:1,jobs:1},bid:0,
+    e:Object.fromEntries(EXP.map(x=>[x[0],x[2]])),dep:0});
+  let S; try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=def();}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const outOn=m=>{const d=new Date(START); const w=Math.floor(m); d.setMonth(d.getMonth()+w);
+    d.setDate(d.getDate()+Math.round((m-w)*30.4)); return MON[d.getMonth()]+' '+d.getFullYear();};
+  const BID=()=>ppSum('Bidding');
+  const pool=()=>POOL.reduce((a,x)=>a+(S.on[x.k]?x.v:0),0)+BID()*S.bid/100;
+  const burn=()=>EXP.reduce((a,x)=>a+((x[0]!=='dep'||S.dep)?S.e[x[0]]:0),0);
+  function drawPool(){
+    set('rw-pool',POOL.map(x=>'<label class="rwr'+(S.on[x.k]?'':' off')+'"><input type="checkbox" data-p="'+x.k+'"'+(S.on[x.k]?' checked':'')+'><span>'+x.n+'</span><b>'+fmtR(x.v)+'</b></label>').join('')
+      +(S.bid?'<div class="rwr"><span style="padding-left:26px">Bids, '+S.bid+'% of '+fmtM2(BID())+'</span><b>'+fmtR(BID()*S.bid/100)+'</b></div>':'')
+      +'<div class="rwr tot"><span>Total we can count on</span><b>'+fmtR(pool())+'</b></div>');
+    set('rw-bidv',S.bid?S.bid+'%':'not counted'); document.getElementById('rw-bid').value=S.bid;
+  }
+  function drawExp(){
+    set('rw-exp',EXP.map(x=>{const on=x[0]!=='dep'||S.dep;
+      return '<div class="rwe'+(on?'':' off')+'"><div class="h"><span>'+x[1]+'</span>'
+       +(x[0]==='dep'?'<label><input type="checkbox" data-dep'+(S.dep?' checked':'')+'>count it</label>':'')
+       +'<b>'+fmtR(S.e[x[0]])+' <small class="yr">'+fmtM2(S.e[x[0]]*12)+' a year</small></b></div><input type="range" data-e="'+x[0]+'" min="0" max="'+x[3]+'" step="10000" value="'+S.e[x[0]]+'"></div>';}).join(''));
+  }
+  function drawOut(){
+    const pl=pool(), b=burn(), m=b>0?pl/b:Infinity;
+    set('rw-burn',fmtR(b)+' <small class="yr">'+fmtM2(b*12)+' a year</small>');
+    set('rw-big','At <b>'+fmtM2(b)+'</b> a month, <b>'+fmtM2(pl)+'</b> lasts <b>'+(isFinite(m)?m.toFixed(2)+' months':'for ever')+'</b>. The money runs out in <b style="color:var(--bad)">'+(isFinite(m)?outOn(m):'never')+'</b>.');
+    set('rw-from','Counted from 1 December 2026, the start of the month the sheet’s figures cover. Each row divides '+fmtM2(pl)+' by the monthly spend.');
+    const rows=ROWS.map(r=>({r,you:false})).concat([{r:b,you:true}]).sort((a,c)=>c.r-a.r);
+    table(document.getElementById('rw-tab'),['Monthly spend','A year','Months of runway','Money runs out'],
+      rows.map(x=>[(x.you?'Your sliders: ':'')+fmtR(x.r),fmtR(x.r*12),(pl/x.r).toFixed(2),outOn(pl/x.r)]));
+    const trs=document.querySelectorAll('#rw-tab tbody tr'); rows.forEach((x,i)=>{if(x.you&&trs[i])trs[i].classList.add('you');});
+    save();
+  }
+  const host=document.getElementById('runway'); if(!host) return;
+  host.addEventListener('change',e=>{const t=e.target;
+    if(t.dataset.p){const k=t.dataset.p; S.on[k]=t.checked?1:0;
+      if(k==='xbank'&&t.checked)S.on.bank=0; if(k==='bank'&&t.checked)S.on.xbank=0; drawPool();drawOut();}
+    if(t.hasAttribute('data-dep')){S.dep=t.checked?1:0;drawExp();drawOut();}});
+  host.addEventListener('input',e=>{const t=e.target;
+    if(t.dataset.e){S.e[t.dataset.e]=+t.value; t.previousElementSibling.querySelector('b').innerHTML=fmtR(+t.value)+' <small class="yr">'+fmtM2(+t.value*12)+' a year</small>'; drawOut();}
+    if(t.id==='rw-bid'){S.bid=+t.value;drawPool();drawOut();}});
+  document.getElementById('rw-reset').addEventListener('click',()=>{S=def();drawPool();drawExp();drawOut();});
+  PPLISTEN.push(()=>{drawPool();drawOut();});
+  drawPool();drawExp();drawOut();
+})();
+
+/* ================= 10. salaries ================= */
 CHARTS.push(function(){
   const S=D.sal; if(!S) return;
   const host=document.getElementById('c-sal'); if(!host) return;
