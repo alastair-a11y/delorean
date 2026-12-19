@@ -506,7 +506,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
   <img class="logo" src="logo.png" alt="The Refinery">
   <p class="eyebrow">Confidential &nbsp;·&nbsp; The Refinery Group, Cape Town and Johannesburg</p>
   <h1>FY27 money check</h1>
-  <p class="sub">Where the group has come from, what was budgeted, and where FY27 lands. Play with the sliders in section 4 to see how the year ends.</p>
+  <p class="sub">Where the group has come from, what was budgeted, and where FY27 lands. Play with the sliders in section 5 to see how the year ends.</p>
   <div class="meta">
    <span>Group: CPT and JHB consolidated</span>
    <span>Year end 31 March</span>
@@ -517,6 +517,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
   </div>
   <div class="hbtns">
    <a class="hbtn" href="jobs.html">Incoming jobs &rarr;</a>
+   <a class="hbtn ghost" href="#income">Income trend</a>
    <a class="hbtn ghost" href="#sim">Year-end sliders</a>
    <a class="hbtn ghost" href="#projects">Potential projects</a>
    <a class="hbtn ghost" href="#runway">Runway</a>
@@ -682,8 +683,39 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 </section>
 <hr>
 
+<section class="sec" data-open="true" id="income">
+ <h2 class="stog"><span class="snum">4</span>Income trend<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <figure>
+   <div class="ctrl">
+    <span class="cl">Period</span>
+    <div class="chips" id="ch-inc">
+     <button class="chip" data-v="m">Monthly</button>
+     <button class="chip on" data-v="q">Quarterly</button>
+    </div>
+    <span class="cl">Line</span>
+    <div class="chips" id="ch-incl"></div>
+   </div>
+   <p class="fig-t" id="inc-t">Total income, actual then budget</p>
+   <p class="fig-s" id="inc-s">Range and forward budget follow the buttons in section 3.</p>
+   <div id="c-inc"></div>
+   <div class="legend">
+    <span><i class="swatch" style="background:var(--s3)"></i><span id="inc-lg">Total income, actual</span></span>
+    <span><i class="swatch" style="background:var(--bud)"></i>Budget</span>
+    <span><i class="swatch ln" style="background:var(--ink-3)"></i>Linear trend</span>
+   </div>
+   <details><summary>Data table</summary><div id="t-inc"></div></details>
+  </figure>
+  <figure class="cfig" data-open="false" style="margin-top:22px">
+   <p class="fig-t" id="incb-t"><span class="fcar">&#9656;</span>What makes up income</p>
+   <div class="fbody"><div id="t-incb"></div></div>
+  </figure>
+ </div>
+</section>
+<hr>
+
 <section class="sec" data-open="true">
- <h2 class="stog"><span class="snum">4</span>Where FY27 ends<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">5</span>Where FY27 ends<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <figure id="sim" style="margin-bottom:26px">
    <p class="fig-t">Try it yourself: December to March</p>
@@ -743,7 +775,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 <hr>
 
 <section class="sec" data-open="true">
- <h2 class="stog"><span class="snum">5</span>Cash on hand<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">6</span>Cash on hand<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <figure>
    <p class="fig-t">Total cash on hand</p>
@@ -755,7 +787,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 <hr>
 
 <section class="sec" data-open="true">
- <h2 class="stog"><span class="snum">6</span>Accounts receivable<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">7</span>Accounts receivable<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <figure>
    <p class="fig-t">Invoiced, paid and still outstanding, by invoice month</p>
@@ -780,7 +812,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 <hr>
 
 <section class="sec" data-open="true">
- <h2 class="stog"><span class="snum">7</span>FY27 predicted year end<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">8</span>FY27 predicted year end<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <figure>
    <p class="fig-t">FY26 actual, FY27 predicted and FY27 budget</p>
@@ -796,7 +828,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 
 <hr>
 <section class="sec" data-open="true" id="projects">
- <h2 class="stog"><span class="snum">8</span>Potential projects<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">9</span>Potential projects<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede" id="pp-lede"></p>
   <div class="kpi4" id="pp-tiles" style="margin-top:0;margin-bottom:22px"></div>
@@ -813,7 +845,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 </section>
 <hr>
 <section class="sec" data-open="true" id="runway">
- <h2 class="stog"><span class="snum">9</span>Runway<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">10</span>Runway<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede">How long the money lasts if nothing else comes in: what's in the bank, plus invoices and the jobs marked In, divided by what we spend each month. Tick what to count and move the spend sliders.</p>
   <div class="big-rw" id="rw-big"></div>
@@ -841,7 +873,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 </section>
 <hr>
 <section class="sec" data-open="true" id="people">
- <h2 class="stog"><span class="snum">10</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">11</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede" id="p-lede"></p>
   <figure>
@@ -1068,16 +1100,19 @@ function trend(hostId,tblId,ser,valKey,barCol,label){
     const y0=v>=0?Y(v):Y(0), hh=Math.abs(Y(v)-Y(0));
     const c=(r.f==='b'||r.f==='m')?budC:col(barCol);
     const bb=vbar(s,x,y0,bw,hh,c,3);
-    if(hostId==='c-exp' && r.f==='a'){
+    if((hostId==='c-exp'||hostId==='c-inc') && r.f==='a'){
+      const isInc=hostId==='c-inc', tb=isInc?'t-incb':'t-bucket', cur=isInc?INCDRILL:DRILL;
       bb.style.cursor='pointer';
       bb.addEventListener('click',()=>{
-        DRILL=(DRILL && DRILL.k===r.k)?null:{k:r.k,lab:r.lab,m0:r.m0||r.k,m1:r.m1||r.k};
-        const fg=document.getElementById('t-bucket').closest('.cfig');
+        const c0=isInc?INCDRILL:DRILL;
+        const nv=(c0 && c0.k===r.k)?null:{k:r.k,lab:r.lab,m0:r.m0||r.k,m1:r.m1||r.k};
+        if(isInc) INCDRILL=nv; else DRILL=nv;
+        const fg=document.getElementById(tb).closest('.cfig');
         if(fg && fg.dataset.open==='false'){fg.dataset.open='true';
           const cc=fg.querySelector('.fcar'); if(cc) cc.innerHTML='&#9662;';}
         renderAll();
-        if(DRILL) document.getElementById('t-bucket').scrollIntoView({behavior:'smooth',block:'center'});});
-      if(DRILL && DRILL.k===r.k){
+        if(nv) document.getElementById(tb).scrollIntoView({behavior:'smooth',block:'center'});});
+      if(cur && cur.k===r.k){
         s.appendChild(E('rect',{x:x-3,y:y0-3,width:bw+6,height:hh+6,fill:'none',
           stroke:col('--brand'),'stroke-width':2,rx:4}));
       }
@@ -1171,6 +1206,88 @@ const WH={hist:['Historic average',D.histN+' months, a month'],
           chg :['Change','Closing less last 12'],
           shr :['Share','Of last 12 months']};
 const th=(k,cls)=>'<th class="'+(cls||'')+'">'+WH[k][0]+'<span class="gcount">'+WH[k][1]+'</span></th>';
+
+/* ================= 4. INCOME TREND ================= */
+let INCP='q', INCK='__tinc', INCDRILL=null;
+const INCCATS=['Revenue','Other Income'];
+/* income lines: accounts merged by name across both companies */
+const INCL=(function(){const m={};
+  INCCATS.forEach(c=>(D.accm[c]||[]).forEach(a=>{const k=a.a; m[k]=m[k]||{cat:c,v:new Array(D.ordM.length).fill(0)};
+    a.v.forEach((x,i)=>m[k].v[i]+=x||0);}));
+  return m;})();
+const INCTOP=Object.keys(INCL).filter(k=>INCL[k].cat==='Revenue')
+  .map(k=>[k,INCL[k].v.slice(-12).reduce((a,b)=>a+b,0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+const incName=k=>k==='__tinc'?'Total income':k==='ti'?'Revenue':k==='oi'?'Other income':k;
+function incSer(){
+  const line=!['__tinc','ti','oi'].includes(INCK);
+  const O=D.ordM;
+  return serFor(INCP).map(r=>{
+    const x={...r};
+    if(!line){x.__v=INCK==='__tinc'?r.ti+r.oi:r[INCK]; x.__tinc=r.ti+r.oi; return x;}
+    const lo=r.m0||r.k, hi=r.m1||r.k;
+    const idx=O.map((m,i)=>(m>=lo&&m<=hi)?i:-1).filter(i=>i>=0);
+    if(!idx.length) return null;
+    x.__v=idx.reduce((a,i)=>a+INCL[INCK].v[i],0);
+    if(r.f!=='a') x.f='p';
+    return x;}).filter(Boolean);
+}
+CHARTS.push(()=>{
+  const line=!['__tinc','ti','oi'].includes(INCK);
+  trend('c-inc','t-inc',incSer(),'__v','--s3',incName(INCK));
+  const nm=incName(INCK);
+  document.getElementById('inc-t').textContent=nm+(line?', actual':', actual then budget');
+  document.getElementById('inc-lg').textContent=nm+', actual';
+  document.getElementById('inc-s').textContent=line
+    ?'The budget is not split by line, so this shows actuals only. Range follows the buttons in section 3.'
+    :'Range and forward budget follow the buttons in section 3. Click an actual bar to see what made it up.';
+});
+chips('ch-inc',v=>{INCP=v;renderAll();});
+(function(){
+  const host=document.getElementById('ch-incl'); if(!host) return;
+  const opts=[['__tinc','Total'],['ti','Revenue'],['oi','Other income']].concat(INCTOP.map(k=>[k,k]));
+  host.innerHTML=opts.map(([v,l],i)=>'<button class="chip'+(i===0?' on':'')+'" data-v="'+v.replace(/"/g,'')+'">'+l+'</button>').join('');
+  chips('ch-incl',v=>{INCK=v;INCDRILL=null;renderAll();});
+})();
+CHARTS.push(function(){
+  const host=document.getElementById('t-incb'); if(!host) return;
+  const ttl=document.getElementById('incb-t'), fg=host.closest('.cfig');
+  const car=(fg&&fg.dataset.open==='false')?'&#9656;':'&#9662;';
+  const O=D.ordM, n=O.length;
+  const line=!['__tinc','ti','oi'].includes(INCK);
+  const cats=INCK==='ti'?['Revenue']:INCK==='oi'?['Other Income']:INCCATS;
+  const accs=[]; cats.forEach(c=>(D.accm[c]||[]).forEach(a=>{if(!line||a.a===INCK) accs.push({...a,cat:c});}));
+  if(INCDRILL){
+    const i0=O.indexOf(INCDRILL.m0), i1=O.indexOf(INCDRILL.m1);
+    if(i0>=0&&i1>=0){
+      const k=i1-i0+1;
+      const rows=accs.map(a=>{const per=a.v.slice(i0,i1+1).reduce((x,y)=>x+y,0), avg=a.v.slice(-12).reduce((x,y)=>x+y,0)/12*k;
+        return {a:a.a,ent:a.ent,per,avg,d:per-avg};}).filter(r=>Math.abs(r.per)>=1||Math.abs(r.avg)>=1).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d));
+      const tp=rows.reduce((x,r)=>x+r.per,0), ta=rows.reduce((x,r)=>x+r.avg,0);
+      if(ttl) ttl.innerHTML='<span class="fcar">'+car+'</span>What made up '+INCDRILL.lab+(line?' &middot; '+INCK:'');
+      let h='<p class="drillbar"><b>'+INCDRILL.lab+'</b> against the twelve month average over the same '+k+' month'+(k>1?'s':'')+'. Biggest movers first. <button class="chip" id="incdrill-clear">Clear</button></p>'
+        +'<table class="fin"><thead><tr><th class="lab">Income line</th><th class="pct">Entity</th><th>'+INCDRILL.lab+'</th><th>Twelve month average<span class="gcount">Same '+k+' month'+(k>1?'s':'')+'</span></th><th>Difference</th></tr></thead><tbody>';
+      rows.forEach(r=>{h+='<tr><td class="lab">'+r.a+'</td><td class="pct">'+r.ent+'</td><td>'+fmtT(r.per)+'</td><td>'+fmtT(r.avg)+'</td><td class="'+(r.d<0?'neg':'good2')+'">'+fmtT(r.d)+'</td></tr>';});
+      h+='<tr class="tot"><td class="lab">Total</td><td></td><td>'+fmtT(tp)+'</td><td>'+fmtT(ta)+'</td><td class="'+(tp-ta<0?'neg':'good2')+'">'+fmtT(tp-ta)+'</td></tr>';
+      host.innerHTML=h+'</tbody></table>';
+      document.getElementById('incdrill-clear').addEventListener('click',()=>{INCDRILL=null;renderAll();});
+      return;
+    }
+    INCDRILL=null;
+  }
+  const st=v=>({hist:v.reduce((a,b)=>a+b,0)/n,l12:v.slice(-12).reduce((a,b)=>a+b,0)/12,l12tot:v.slice(-12).reduce((a,b)=>a+b,0),cm:v[n-1]});
+  const rows=accs.map(a=>Object.assign({a:a.a,ent:a.ent},st(a.v))).filter(r=>Math.abs(r.hist)>=1||Math.abs(r.l12)>=1).sort((x,y)=>y.l12tot-x.l12tot);
+  const tot=rows.reduce((a,r)=>a+r.l12tot,0);
+  if(ttl) ttl.innerHTML='<span class="fcar">'+car+'</span>What makes up '+incName(INCK).toLowerCase();
+  let h='<p class="drillbar">Click any actual bar in the chart above to see what made up that period.</p>'
+    +'<table class="fin"><thead><tr><th class="lab">Income line</th><th class="pct">Entity</th>'+th('hist')+th('l12')+th('cm')+th('chg')+th('shr')+'</tr></thead><tbody>';
+  const row=(r,cls)=>{const chg=r.cm-r.l12;
+    return '<tr class="'+(cls||'')+'"><td class="lab">'+r.a+'</td><td class="pct">'+(r.ent||'')+'</td><td>'+fmtT(r.hist)+'</td><td>'+fmtT(r.l12)+'</td><td>'+fmtT(r.cm)+'</td><td class="'+(chg<0?'neg':'')+'">'+fmtT(chg)+'</td><td class="pct">'+(tot?(r.l12tot/tot*100).toFixed(1)+'%':'&mdash;')+'</td></tr>';};
+  rows.forEach(r=>h+=row(r));
+  const sum=k=>rows.reduce((a,r)=>a+r[k],0);
+  h+=row({a:incName(INCK),ent:'',hist:sum('hist'),l12:sum('l12'),cm:sum('cm'),l12tot:tot},'tot');
+  host.innerHTML=h+'</tbody></table>';
+});
+
 
 /* ===== growth over three named windows, the same table for revenue and for cost ===== */
 function growTable(hostId,key,adverseUp){
@@ -1576,7 +1693,7 @@ CHARTS.push(function(){
   set('l-ti',fmtM2(inc(f))); set('l-np',(f.np<0?'a loss of ':'a profit of ')+fmtM2(Math.abs(f.np)));
   set('l-bti',fmtM2(inc(b))); set('l-bnp',fmtM2(Math.abs(b.np)));
   set('l-var',fmtM2(f.np-b.np));
-  set('l-range','Across the four readings in section 4 the year ends anywhere from '+fmtM2(Math.min(...D.ye.sc.map(x=>x.fy.np)))+' to '+fmtM2(Math.max(...D.ye.sc.filter(x=>x.flag!=='bad').map(x=>x.fy.np)))+', and the budget as filed would have to be met in full to show a profit.');
+  set('l-range','Across the four readings in section 5 the year ends anywhere from '+fmtM2(Math.min(...D.ye.sc.map(x=>x.fy.np)))+' to '+fmtM2(Math.max(...D.ye.sc.filter(x=>x.flag!=='bad').map(x=>x.fy.np)))+', and the budget as filed would have to be met in full to show a profit.');
 });
 
 /* ================= 4. WHERE FY27 ENDS ================= */
