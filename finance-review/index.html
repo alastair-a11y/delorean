@@ -1,42 +1,50 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Refinery FY27 money check</title>
-<meta name="claude:search" content="A plain-English finance dashboard for a post-production studio group with Cape Town and Johannesburg companies, switchable between the group and each company, built from its Xero accounts. It shows revenue and profit by month against last year, where income comes from and where costs go, cash in the bank, who owes money, and an interactive year-end predictor with sliders. Styled as a blue-branded management review report.">
+<meta name="claude:search" content="A plain-English finance dashboard for a post-production studio group with Cape Town and Johannesburg companies, built from its Xero accounts and its budget sheet, in black and gold with a wolf mark. It shows December so far, a 13-week cash forecast, where cash went week by week, revenue and profit against last year, costs, who owes money and a year-end predictor. A separate incoming-jobs page has a slider per job for chance of landing and timing, feeding the forecast.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
- --brand:light-dark(#00319D,#8CA6E8);--band:light-dark(#00319D,#0B1F5E);
- --bg:light-dark(#fff,#0F131A);--bg2:light-dark(#F4F5F8,#161A22);--bg3:light-dark(#E9ECF3,#1E2430);
- --ink:light-dark(#101828,#F2F4F8);--ink2:light-dark(#475467,#B9C1D1);--ink3:light-dark(#6B7489,#8A94A6);
- --rule:light-dark(#E4E8F0,#242B38);--grid:light-dark(#DFE3EC,#2A3140);
- --last:light-dark(#B9C6E6,#3A4A72);--out:light-dark(#D96A1F,#CE7A2A);
- --good:light-dark(#0F7A5C,#5FC2A4);--warn:light-dark(#B5541A,#E0A46A);--bad:light-dark(#B42318,#F0948C)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+ --gold:#D4AF37;--gold2:#F1D77A;--brand:#D4AF37;--band:#000;
+ --bg:#0B0B0C;--bg2:#141416;--bg3:#1F1F23;
+ --ink:#F4EFE3;--ink2:#C9C2B1;--ink3:#948C7A;
+ --rule:#2A2A2F;--grid:#2A2A2F;
+ --last:#5F5333;--out:#8FA6C0;--job:#8C7428;--bidc:#4A4434;
+ --good:#62C49E;--warn:#E8954A;--bad:#F07C6E}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Urbanist,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.w{max-width:1120px;margin:0 auto;padding:0 20px}
-header{background:var(--band);color:#fff;padding:36px 0 30px}
-.ent{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.ent button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.ent button[aria-pressed=true]{background:#fff;color:#00319D;border-color:#fff}
-header .who{font-size:14px;color:#C7D3F2;margin:0 0 14px;font-weight:600}
-h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;font-weight:800;margin:0 0 14px;letter-spacing:-.02em;max-width:22ch}
-header .sub{font-size:18px;color:#DCE4F7;margin:0 0 26px;max-width:60ch}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+header{background:var(--band);border-bottom:2px solid var(--gold);padding:22px 0 30px;background-image:radial-gradient(ellipse 70% 90% at 88% 0%,rgba(212,175,55,.16),transparent 70%)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);text-decoration:none}
+.brand svg{width:46px;height:46px;flex:none}
+.brand b{display:block;font-size:20px;font-weight:900;letter-spacing:.02em;line-height:1}
+.brand span{display:block;font-size:13px;color:var(--ink3);font-weight:600;margin-top:3px}
+.ent{display:flex;flex-wrap:wrap;gap:8px}
+.ent button{background:transparent;color:var(--ink);border-color:#3A3527}
+.ent button[aria-pressed=true]{background:var(--gold);color:#000;border-color:var(--gold)}
+header .who{font-size:14px;color:var(--ink3);margin:0 0 12px;font-weight:600}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.02em;max-width:22ch;color:var(--ink)}
+header .sub{font-size:18px;color:var(--ink2);margin:0 0 26px;max-width:64ch}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tile{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:16px}
-.tile .k{font-size:14px;color:#C7D3F2;margin:0 0 6px;font-weight:600}
-.tile .v{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.tile .c{font-size:14px;color:#DCE4F7;margin:8px 0 0;line-height:1.35}
-.tile .c b{color:#fff}
+.tile{background:#111113;border:1px solid #2E2a1E;border-top:2px solid var(--gold);border-radius:10px;padding:16px}
+.tile .k{font-size:14px;color:var(--ink3);margin:0 0 6px;font-weight:600}
+.tile .v{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold2)}
+.tile .c{font-size:14px;color:var(--ink2);margin:8px 0 0;line-height:1.35}
+.tile .c b{color:var(--ink)}
 @media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.96);border-bottom:1px solid var(--rule)}
 nav .w{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
 nav a{flex:none;color:var(--ink2);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:8px}
-nav a:hover,nav a:focus-visible{background:var(--bg2);color:var(--brand)}
-section{padding:44px 0 8px}
-h2{font-size:clamp(24px,3vw,30px);line-height:1.15;font-weight:800;margin:0 0 6px;color:var(--brand);letter-spacing:-.01em}
-.lede{color:var(--ink2);margin:0 0 20px;max-width:70ch;font-size:17px}
+nav a:hover,nav a:focus-visible{background:var(--bg2);color:var(--gold)}
+nav a.go{color:#000;background:var(--gold);font-weight:800}
+section{padding:46px 0 8px}
+h2{font-size:clamp(24px,3vw,31px);line-height:1.12;font-weight:800;margin:0 0 6px;color:var(--gold);letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 10px}
+.lede{color:var(--ink2);margin:0 0 20px;max-width:72ch;font-size:17px}
 .lede b{color:var(--ink)}
 .card{background:var(--bg2);border:1px solid var(--rule);border-radius:12px;padding:20px}
 .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
@@ -47,10 +55,11 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.15;font-weight:800;margin:0 0 6p
 .checks b{display:block}
 .checks span{color:var(--ink2);font-size:15px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--brand)}
-button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--bg)}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+button,select{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+select{font-size:16px;font-weight:600;padding:8px 10px}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#000}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:0 0 8px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 svg{display:block;width:100%;overflow:visible}
@@ -58,14 +67,14 @@ svg text{font-family:inherit;fill:var(--ink3);font-size:12px}
 svg .lab{fill:var(--ink);font-weight:700;font-size:11.5px}
 svg .hit{cursor:pointer}
 svg .hit:hover rect,svg .sel rect{opacity:.85}
-.note{margin:14px 0 0;padding:14px 16px;border-left:4px solid var(--brand);background:var(--bg);border-radius:0 8px 8px 0;font-size:16px}
+.note{margin:14px 0 0;padding:14px 16px;border-left:4px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:16px}
 .note b{font-weight:800}
 .hint{font-size:14px;color:var(--ink3);margin:8px 0 0}
 .rows{display:grid;gap:12px}
 .row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 92px;gap:6px 14px;align-items:center}
 .row .n{font-weight:700;font-size:15px;line-height:1.25}
 .row .bars{display:grid;gap:3px}
-.row .bar{height:14px;border-radius:3px;background:var(--brand)}
+.row .bar{height:14px;border-radius:3px;background:var(--gold)}
 .row .bar.p{background:var(--last);height:8px}
 .row .v{font-size:14px;color:var(--ink2);line-height:1.25}
 .row .v b{color:var(--ink);font-size:15px}
@@ -75,11 +84,17 @@ svg .hit:hover rect,svg .sel rect{opacity:.85}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 72px}.row .bars{grid-column:1/-1;grid-row:2}}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.stat{background:var(--bg2);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.stat .k{margin:0;color:var(--ink3);font-size:14px;font-weight:600}
+.stat .v{font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1.05;margin:6px 0 4px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat .c{margin:0;color:var(--ink2);font-size:14px}
 .pred{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
 @media(max-width:860px){.pred{grid-template-columns:minmax(0,1fr)}}
 label{display:block;font-weight:700;margin:16px 0 4px}
 label span{font-weight:500;color:var(--ink2)}
-input[type=range]{width:100%;height:44px;accent-color:var(--brand)}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold)}
 .big{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:6px 0 4px}
 .out .k{font-size:15px;color:var(--ink2);font-weight:600;margin:0}
 .out .line{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--rule);padding:10px 0;font-size:16px}
@@ -88,30 +103,69 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:13px;color:var(--ink3);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--rule)}
 td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
-.chip.r{background:var(--bad);color:var(--bg)}.chip.a{background:var(--warn);color:var(--bg)}.chip.g{background:var(--good);color:var(--bg)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;color:#000}
+.chip.r{background:var(--bad)}.chip.a{background:var(--warn)}.chip.g{background:var(--good)}
 .client{font-weight:800}
 .sm{font-size:13.5px;color:var(--ink3)}
 details{margin-top:12px}
-summary{cursor:pointer;font-weight:700;color:var(--brand);min-height:44px;display:flex;align-items:center}
+summary{cursor:pointer;font-weight:700;color:var(--gold);min-height:44px;display:flex;align-items:center}
 dl{margin:0}dt{font-weight:800;margin-top:12px}dd{margin:2px 0 0;color:var(--ink2)}
 footer{margin-top:48px;padding:28px 0 60px;border-top:1px solid var(--rule);color:var(--ink2);font-size:15px}
 .scroll{overflow-x:auto}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;margin:6px 0;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--gold)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin:0 0 6px}
+.ctl label{margin:0;flex:1 1 220px}
+a{color:var(--gold2)}
+/* jobs page */
+.sum{position:sticky;top:0;z-index:4;background:rgba(11,11,12,.97);border-bottom:1px solid var(--rule);padding:12px 0}
+.sum .w{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline}
+@media(max-width:600px){.sum{position:static}}
+.sum b{font-size:22px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.sum span{color:var(--ink3);font-size:14px;font-weight:600}
+.mon{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:76px minmax(0,1fr) 84px;gap:12px;align-items:center;font-size:15px}
+.mrow .t{display:flex;height:20px;border-radius:4px;overflow:hidden;background:var(--bg3)}
+.mrow .t i{display:block;height:100%}
+.mrow .x{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.mrow .m{font-weight:700;color:var(--ink2)}
+.jobs{display:grid;gap:10px}
+.job{background:var(--bg2);border:1px solid var(--rule);border-left:4px solid var(--c,var(--gold));border-radius:10px;padding:14px 16px}
+.job.off{opacity:.55}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.jh .nm{font-weight:800;font-size:17px}
+.jh .ex{font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
+.jh .meta{color:var(--ink3);font-size:14px;width:100%}
+.js{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(150px,.8fr);gap:4px 16px;align-items:end}
+.js label{margin:6px 0 0;font-size:14px}
+.js input[type=range]{height:36px}
+.js select{width:100%;min-height:40px;padding:6px 8px;font-size:15px}
+@media(max-width:760px){.js{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+[hidden]{display:none!important}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink3);font-weight:600}.stack td:empty{display:none}td.num{text-align:start}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <header><div class="w">
- <div class="ent" role="group" aria-label="Which company">
-  <button id="e-group" aria-pressed="true">Whole group</button><button id="e-cpt" aria-pressed="false">Cape Town</button><button id="e-jhb" aria-pressed="false">Johannesburg</button>
+ <div class="top">
+  <a class="brand" href="#group" aria-label="The Refinery, back to the dashboard">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#D4AF37" d="M32 61 21 51 13.5 36 9 5 23 18.5 32 16.5 41 18.5 55 5 50.5 36 43 51Z"/><path fill="#000" d="M13 11 21.5 20 16.5 27ZM51 11 42.5 20 47.5 27ZM19.5 32.5 28.5 34.5 22.5 37.5ZM44.5 32.5 35.5 34.5 41.5 37.5ZM28.5 47 32 44 35.5 47 32 50.5Z"/><path fill="none" stroke="#000" stroke-width="1.6" d="M32 19v15M32 50.5v6M24 51l8 6 8-6"/></svg>
+   <span><b>THE REFINERY</b><span id="brandsub">Money check</span></span>
+  </a>
+  <div class="ent" role="group" aria-label="Which company">
+   <button id="e-group" aria-pressed="true">Whole group</button><button id="e-cpt" aria-pressed="false">Cape Town</button><button id="e-jhb" aria-pressed="false">Johannesburg</button>
+  </div>
  </div>
  <p class="who" id="who"></p>
  <h1 id="verdict">Loading the numbers…</h1>
  <p class="sub" id="verdictsub"></p>
  <div class="tiles" id="tiles"></div>
 </div></header>
+
+<div id="dash">
 <nav aria-label="Sections"><div class="w">
- <a href="#health">Quick check</a><a href="#months">Month by month</a><a href="#history">Longer view</a><a href="#income">Money in</a><a href="#costs">Money out</a><a href="#yearend">Year end</a><a href="#cash">Cash</a><a href="#owed">Who owes us</a><a href="#words">What the words mean</a>
+ <a class="go" href="#jobs" id="tojobs">Incoming jobs</a><a href="#health">Quick check</a><a href="#december">December so far</a><a href="#forecast">Next 13 weeks</a><a href="#wentto">Where cash went</a><a href="#months">Month by month</a><a href="#history">Longer view</a><a href="#income">Money in</a><a href="#costs">Money out</a><a href="#yearend">Year end</a><a href="#cash">Cash</a><a href="#owed">Who owes us</a><a href="#words">Words</a>
 </div></nav>
 <main class="w">
 
@@ -119,6 +173,42 @@ footer{margin-top:48px;padding:28px 0 60px;border-top:1px solid var(--rule);colo
  <h2>The quick check</h2>
  <p class="lede">Green is fine, amber needs watching, red needs action.</p>
  <ul class="checks" id="checks"></ul>
+</section>
+
+<section id="december">
+ <h2 id="dech">December so far</h2>
+ <p class="lede" id="declede"></p>
+ <div class="three" id="decstats"></div>
+ <div class="card"><h3>December by service line, 1 to 19 December</h3><p class="hint" style="margin:-4px 0 12px">Thick bar this year, thin bar the same 19 days last year.</p><div class="rows" id="decsvc"></div></div>
+ <p class="hint" id="decnote"></p>
+</section>
+
+<section id="forecast">
+ <h2 id="fch">The next 13 weeks of cash</h2>
+ <p class="lede" id="fclede"></p>
+ <div class="card">
+  <div class="ctl">
+   <label class="check" for="fc-late"><input type="checkbox" id="fc-late" checked> Late payers pay within four weeks</label>
+   <label class="check" for="fc-jobs"><input type="checkbox" id="fc-jobs" checked> Count expected jobs from the jobs page</label>
+  </div>
+  <label for="fc-cut">Cut running costs by <span id="fc-cutv"></span></label>
+  <input type="range" id="fc-cut" min="0" max="25" step="1" value="0">
+  <div class="key"><span><i style="background:var(--last)"></i>Only money already invoiced in Xero</span><span><i style="background:var(--gold)"></i>Plus expected jobs</span></div>
+  <svg id="fcchart" height="300" role="img" aria-label="Cash at the end of each of the next 13 weeks"></svg>
+  <div class="note" id="fcnote"></div>
+  <details><summary>Week by week</summary><div class="scroll"><table id="fctab"><thead><tr><th>Week to</th><th class="num">Invoiced coming in</th><th class="num">Expected jobs</th><th class="num">Going out</th><th class="num">Cash at end</th></tr></thead><tbody></tbody></table></div></details>
+ </div>
+ <p class="hint" id="fchint"></p>
+</section>
+
+<section id="wentto">
+ <h2 id="wth">Where the cash went</h2>
+ <p class="lede">How much cash moved each week since the end of October. Tap a week for what happened.</p>
+ <div class="card">
+  <div class="key"><span><i style="background:var(--good)"></i>Cash went up</span><span><i style="background:var(--bad)"></i>Cash went down</span></div>
+  <svg id="wtchart" height="260" role="img" aria-label="Weekly change in cash"></svg>
+  <div class="note" id="wtnote"></div>
+ </div>
 </section>
 
 <section id="months">
@@ -144,7 +234,7 @@ footer{margin-top:48px;padding:28px 0 60px;border-top:1px solid var(--rule);colo
    <button id="hv-in" aria-pressed="true">Money in</button>
    <button id="hv-pl" aria-pressed="false">Profit or loss</button>
   </div>
-  <div class="key"><span><i style="background:var(--last)"></i>FY24 and FY25</span><span><i style="background:var(--ink3)"></i>FY26</span><span><i style="background:var(--brand)"></i>FY27</span></div>
+  <div class="key"><span><i style="background:var(--last)"></i>FY24 and FY25</span><span><i style="background:var(--ink3)"></i>FY26</span><span><i style="background:var(--gold)"></i>FY27</span></div>
   <svg id="hchart" height="280" role="img" aria-label="Quarterly chart"></svg>
   <div class="note" id="hnote"></div>
  </div>
@@ -169,6 +259,7 @@ footer{margin-top:48px;padding:28px 0 60px;border-top:1px solid var(--rule);colo
  <div class="card pred">
   <div>
    <div class="btns" role="group" aria-label="Quick guesses">
+    <button id="p-jobs">From incoming jobs</button>
     <button id="p-ly">Like last Dec to Mar</button>
     <button id="p-ty">Like this year so far</button>
     <button id="p-be">Just break even</button>
@@ -194,7 +285,7 @@ footer{margin-top:48px;padding:28px 0 60px;border-top:1px solid var(--rule);colo
  <p class="lede" id="calede"></p>
  <div class="two">
   <div class="card">
-   <div class="key"><span><i style="background:var(--brand)"></i>Cash in the bank at month end</span></div>
+   <div class="key"><span><i style="background:var(--gold)"></i>Cash in the bank at month end</span></div>
    <svg id="cchart" height="260" role="img" aria-label="Cash at each month end"></svg>
   </div>
   <div class="card">
@@ -207,7 +298,7 @@ footer{margin-top:48px;padding:28px 0 60px;border-top:1px solid var(--rule);colo
 
 <section id="owed">
  <h2 id="oh">Who owes us money</h2>
- <p class="lede" id="olede">Your chase list, biggest problem first. Every unpaid invoice in Xero as at 19 December.</p>
+ <p class="lede" id="olede">Your chase list, biggest problem first. Every unpaid invoice in Xero.</p>
  <div class="card">
   <div class="btns" role="group" aria-label="Filter">
    <button id="f-all" aria-pressed="false">Everything</button>
@@ -219,8 +310,8 @@ footer{margin-top:48px;padding:28px 0 60px;border-top:1px solid var(--rule);colo
   <table class="stack" id="inv"><thead><tr><th>Client</th><th>Invoice</th><th>What for</th><th>Due</th><th>Status</th><th class="num">Amount</th></tr></thead><tbody></tbody></table>
  </div>
  <div class="two" style="margin-top:16px">
-  <div class="card"><h3 style="margin:0 0 10px;font-size:18px">Biggest clients this year</h3><div class="rows" id="top"></div><p class="hint" id="topnote"></p></div>
-  <div class="card"><h3 style="margin:0 0 10px;font-size:18px">What we owe suppliers</h3><p id="apline" style="margin:0"></p></div>
+  <div class="card"><h3>Biggest clients this year</h3><div class="rows" id="top"></div><p class="hint" id="topnote"></p></div>
+  <div class="card"><h3>What we owe suppliers</h3><p id="apline" style="margin:0"></p></div>
  </div>
 </section>
 
@@ -232,6 +323,8 @@ footer{margin-top:48px;padding:28px 0 60px;border-top:1px solid var(--rule);colo
   <dt>Profit or loss</dt><dd>Money in minus money out. A loss means the month cost more than it brought in.</dd>
   <dt>Cash in the bank</dt><dd>What's actually sitting in the accounts. Different from profit, because clients pay late and some costs (like depreciation) never leave the bank.</dd>
   <dt>Owed to us (debtors)</dt><dd>Invoices we've sent that haven't been paid. "Late" means past the due date on the invoice.</dd>
+  <dt>Expected jobs</dt><dd>Work from your budget sheet that isn't invoiced yet, multiplied by the chance you give it on the jobs page. A job at R1m with a 30% chance counts as R300k.</dd>
+  <dt>Cash forecast</dt><dd>Cash today, plus invoices as they fall due, plus expected jobs, minus what the business has been spending each month. A guide to the tight weeks, not a promise.</dd>
   <dt>Depreciation</dt><dd>An accounting charge that spreads the cost of kit over its useful life. It reduces profit but no cash leaves the bank.</dd>
   <dt>Currency swings</dt><dd>Gains or losses when foreign-currency balances change value against the rand. Not something you can manage month to month.</dd>
   <dt>FY27</dt><dd>The financial year from 1 April 2026 to 31 March 2027. FY26 is the year before.</dd>
@@ -239,241 +332,60 @@ footer{margin-top:48px;padding:28px 0 60px;border-top:1px solid var(--rule);colo
 </section>
 
 <footer>
- <p><b>Where the numbers come from.</b> Every figure is pulled from the two Xero files, Searle Street Post Production (Cape Town) and The First Order (Johannesburg), accrual basis, on 19 December 2026. FY27 here means April 2026 to March 2027 for both companies, so they line up (Johannesburg's own Xero year runs March to February). FY24 and FY25 are shown by quarter; FY26 and FY27 by month. December 2026 isn't closed, so it isn't counted yet.</p>
+ <p><b>Where the numbers come from.</b> Every figure is pulled from the two Xero files, Searle Street Post Production (Cape Town) and The First Order (Johannesburg), accrual basis, on <span id="pulled"></span>. Expected jobs come from the Incoming Revenue tab of your budget sheet, The Refinery Budget FY27 &amp; 28. FY27 here means April 2026 to March 2027 for both companies, so they line up (Johannesburg's own Xero year runs March to February). December 2026 isn't closed, so the monthly charts stop at November.</p>
  <p><b>Group view.</b> Johannesburg invoices Cape Town for work and machine rental (R955k so far this year, R2.07m by this point last year, excluding VAT). In the group view that's taken out of both money in and money out, because it's money moving between your own companies. It doesn't change group profit. The breakdown lists by service line and cost type still include it. Budgets aren't in Xero, so there's no budget comparison.</p>
+ <p><b>Cash forecast:</b> money going out is this year's average monthly spend without depreciation or currency swings (<span id="fcrun"></span>), with salaries on the 25th and everything else spread evenly. It leaves out VAT and tax payments, loan repayments and buying kit, so treat the low points as optimistic.</p>
  <p><b>Year-end guess:</b> direct job costs are assumed at this year's share of revenue (<span id="cosr"></span>), running costs at this year's monthly average (<span id="opx"></span>) less any cut you set, and other income at its regular level only (rent from sub-letting, no insurance payouts). It's a guide, not a forecast.</p>
 </footer>
 </main>
+</div>
 
-<script>
-{
-const RAW={"asof":"2026-12-19","E":{"cpt":{"name":"Cape Town","long":"Searle Street Post Production (Cape Town)","M":[{"m":"2025-04","inc":2282936,"cos":469793,"exp":2859068,"oi":0,"np":-1045925},{"m":"2025-05","inc":3127245,"cos":539114,"exp":2743960,"oi":0,"np":-155829},{"m":"2025-06","inc":3822157,"cos":475364,"exp":2721283,"oi":0,"np":625510},{"m":"2025-07","inc":5629386,"cos":424036,"exp":2670910,"oi":0,"np":2534440},{"m":"2025-08","inc":1995437,"cos":250469,"exp":2988470,"oi":0,"np":-1243502},{"m":"2025-09","inc":4708783,"cos":364521,"exp":2922384,"oi":0,"np":1421879},{"m":"2025-10","inc":6895885,"cos":2723660,"exp":2926916,"oi":0,"np":1245309},{"m":"2025-11","inc":4036792,"cos":1125507,"exp":3194843,"oi":93298,"np":-190260},{"m":"2025-12","inc":6293406,"cos":901192,"exp":3345334,"oi":0,"np":2046880},{"m":"2026-01","inc":4083257,"cos":1743332,"exp":3876420,"oi":0,"np":-1536496},{"m":"2026-02","inc":2833541,"cos":1596214,"exp":2979672,"oi":0,"np":-1742345},{"m":"2026-03","inc":2204459,"cos":781167,"exp":2738229,"oi":0,"np":-1314936},{"m":"2026-04","inc":4126150,"cos":2197368,"exp":2728201,"oi":0,"np":-799419},{"m":"2026-05","inc":3297060,"cos":473204,"exp":2649826,"oi":0,"np":174030},{"m":"2026-06","inc":3051196,"cos":896885,"exp":2732686,"oi":0,"np":-578375},{"m":"2026-07","inc":4225473,"cos":399857,"exp":2755746,"oi":0,"np":1069870},{"m":"2026-08","inc":2107891,"cos":616055,"exp":2527907,"oi":0,"np":-1036072},{"m":"2026-09","inc":2200172,"cos":238102,"exp":2180206,"oi":0,"np":-218136},{"m":"2026-10","inc":4256380,"cos":532477,"exp":2221651,"oi":0,"np":1502252},{"m":"2026-11","inc":1075899,"cos":268587,"exp":2625357,"oi":0,"np":-1818044}],"Q":[{"q":"FY24 Q1","inc":5101865,"cos":540557,"exp":4957793,"oi":0,"np":-396485},{"q":"FY24 Q2","inc":8303346,"cos":1151141,"exp":5416572,"oi":0,"np":1735634},{"q":"FY24 Q3","inc":11906579,"cos":3148225,"exp":6840659,"oi":0,"np":1917695},{"q":"FY24 Q4","inc":8469918,"cos":5525584,"exp":6234091,"oi":0,"np":-3289757},{"q":"FY25 Q1","inc":11653336,"cos":571762,"exp":8213327,"oi":53999,"np":2922246},{"q":"FY25 Q2","inc":9096996,"cos":1107771,"exp":8362072,"oi":0,"np":-372847},{"q":"FY25 Q3","inc":8971028,"cos":1110788,"exp":7932405,"oi":9250,"np":-62914},{"q":"FY25 Q4","inc":8122657,"cos":990116,"exp":8613348,"oi":0,"np":-1480807},{"q":"FY26 Q1","inc":9232338,"cos":1484271,"exp":8324311,"oi":0,"np":-576244},{"q":"FY26 Q2","inc":12333606,"cos":1039026,"exp":8581764,"oi":0,"np":2712817},{"q":"FY26 Q3","inc":17226083,"cos":4750359,"exp":9467093,"oi":93298,"np":3101929},{"q":"FY26 Q4","inc":9121257,"cos":4120713,"exp":9594321,"oi":0,"np":-4593777},{"q":"FY27 Q1","inc":10474406,"cos":3567457,"exp":8110713,"oi":0,"np":-1203764},{"q":"FY27 Q2","inc":8533536,"cos":1254014,"exp":7463859,"oi":0,"np":-184338},{"q":"FY27 Q3*","inc":5332279,"cos":801064,"exp":4847008,"oi":0,"np":-315792}],"C":[{"d":"2025-12-31","cash":11243725,"ar":1784320,"ap":994996},{"d":"2026-03-31","cash":6344834,"ar":2389739,"ap":1762337},{"d":"2026-04-30","cash":4585716,"ar":3712243,"ap":2631277},{"d":"2026-05-31","cash":3160934,"ar":3215916,"ap":1220386},{"d":"2026-06-30","cash":4301139,"ar":1446412,"ap":1109437},{"d":"2026-07-31","cash":4242214,"ar":1908397,"ap":1005483},{"d":"2026-08-31","cash":3209995,"ar":2029513,"ap":1226473},{"d":"2026-09-30","cash":3713964,"ar":843872,"ap":741035},{"d":"2026-10-31","cash":3926922,"ar":2459060,"ap":1510057},{"d":"2026-11-30","cash":2208108,"ar":2101267,"ap":1532708},{"d":"2026-12-19","cash":2159649,"ar":2509766,"ap":537934}],"svc":[{"n":"VFX","y":9461768,"p":18439426},{"n":"Editorial","y":3179943,"p":3731682},{"n":"Audio and sound","y":2813418,"p":5255824},{"n":"Colour","y":2654521,"p":5522366},{"n":"Dailies and on-set","y":2353650,"p":1199214},{"n":"Flame","y":1773088,"p":674800},{"n":"QC and deliverables","y":626331,"p":1323591},{"n":"Facility hire","y":606581,"p":107772},{"n":"Other and unsplit sales","y":838365,"p":-3895476},{"n":"Interest earned","y":32554,"p":139422}],"oiRows":[{"n":"Insurance payout","y":0,"p":93298}],"oiRun":0,"cost":[{"n":"Staff and freelancers","y":15535252,"p":19262963},{"n":"Software, kit and tech","y":2402081,"p":3073976},{"n":"Rent and building","y":2095903,"p":1948374},{"n":"Management fees","y":1920000,"p":1581349},{"n":"Depreciation (wear on kit, no cash leaves)","y":1099794,"p":1132820},{"n":"Direct job costs","y":977202,"p":453854},{"n":"Accounting, legal and admin","y":1196823,"p":1140143},{"n":"Travel, entertainment and marketing","y":868331,"p":497174},{"n":"Currency swings","y":-51271,"p":309644}],"inv":[{"c":"All Content Media Production Limited","due":"2026-12-17","no":"INV-2320","ref":"Danomilk TVC, full post, 2nd 50%","amt":22500.0,"e":"cpt"},{"c":"Beneath Series (Pty) Ltd","due":"2026-12-25","no":"INV-2175","ref":"Beneath, QC and deliveries","amt":8482.7,"e":"cpt"},{"c":"BIA 27 Productions (RF) (Pty) Ltd","due":"2026-11-16","no":"INV-2287","ref":"Boyz Trip EPK, 1st 50%","amt":34500.0,"e":"cpt"},{"c":"BIA 27 Productions (RF) (Pty) Ltd","due":"2026-11-20","no":"INV-2300","ref":"Boyz Trip VFX clean-ups, 1st 50%","amt":37588.67,"e":"cpt"},{"c":"BIA 27 Productions (RF) (Pty) Ltd","due":"2026-11-30","no":"INV-2309","ref":"Boyz Trip EPK, 2nd 50%","amt":34500.0,"e":"cpt"},{"c":"BIA 27 Productions (RF) (Pty) Ltd","due":"2026-11-27","no":"INV-2318","ref":"Boyz Trip VFX clean-ups, 2nd 50%","amt":37588.67,"e":"cpt"},{"c":"BIA 27 Productions (RF) (Pty) Ltd","due":"2026-11-30","no":"INV-2301","ref":"KS MV offline and grade","amt":64400.0,"e":"cpt"},{"c":"Bisesero Film Project","due":"2026-11-12","no":"INV-2312","ref":"Bisesero, additional AE","amt":162.55,"e":"cpt"},{"c":"Bisesero Film Project","due":"2026-12-04","no":"INV-2049","ref":"Bisesero, QC and deliveries, 1st 50%","amt":61400.0,"e":"cpt"},{"c":"Bisesero Film Project","due":"2026-12-11","no":"INV-2043","ref":"Bisesero, sound R2","amt":53331.26,"e":"cpt"},{"c":"Bisesero Film Project","due":"2026-12-11","no":"INV-2055","ref":"Bisesero, picture post","amt":171356.25,"e":"cpt"},{"c":"Bisesero Film Project","due":"2027-01-08","no":"INV-2385","ref":"Bisesero, VFX on-set supervision","amt":3450.0,"e":"cpt"},{"c":"Blue Ice Africa (Pty) Ltd","due":"2026-12-21","no":"INV-2387","ref":"The Road Home, screening","amt":15151.25,"e":"cpt"},{"c":"Darling Films","due":"2026-12-24","no":"INV-2380","ref":"Liquid Death x Ordo, grade","amt":23000.0,"e":"cpt"},{"c":"Denzel Alpha Studios","due":"2026-02-06","no":"INV-1507","ref":"Walk With Me, grade","amt":28117.5,"e":"cpt"},{"c":"HVM MOVIE (PTY) LTD","due":"2026-12-18","no":"INV-2158","ref":"High Value Makoti, titles, last 50%","amt":5750.0,"e":"cpt"},{"c":"HVM MOVIE (PTY) LTD","due":"2026-12-25","no":"INV-2159","ref":"High Value Makoti, QC and deliveries, last 50%","amt":22137.5,"e":"cpt"},{"c":"Into Deep Limited","due":"2026-10-16","no":"INV-2270","ref":"Warpath VFX shots, 1st 50%","amt":567369.36,"e":"cpt"},{"c":"Into Deep Limited","due":"2026-11-20","no":"INV-2294","ref":"Warpath VFX shots, 2nd payment","amt":443729.74,"e":"cpt"},{"c":"Into Deep Limited","due":"2026-12-11","no":"INV-2378","ref":"Warpath VFX shots, 3rd payment","amt":120873.22,"e":"cpt"},{"c":"Into Deep Limited","due":"2027-01-12","no":"INV-2388","ref":"Warpath VFX shots, 4th payment","amt":357750.18,"e":"cpt"},{"c":"Izimfihlo Zasembumbulu","due":"2026-10-18","no":"INV-1734","ref":"Izimfihlo feature R3, 3rd 25%","amt":97678.13,"e":"cpt"},{"c":"Last Paradise Productions Inc.","due":"2027-01-14","no":"INV-2391","ref":"Angel in the Rubble, ProRes UHD and unarchiving","amt":26623.78,"e":"cpt"},{"c":"Lessons TV (Pty) Ltd","due":"2026-12-11","no":"INV-2295","ref":"Lessons, test shoot and pearl extension","amt":9832.5,"e":"cpt"},{"c":"Lindt","due":"2026-10-02","no":"INV-2223","ref":"Lindt Excellence, August Telestream","amt":17454.22,"e":"cpt"},{"c":"Lindt","due":"2026-10-23","no":"INV-2272","ref":"Lindt Excellence, October Telestream","amt":4420.23,"e":"cpt"},{"c":"Reuben Odanga","due":"2026-06-07","no":"INV-1937","ref":"Tides grade and audio, 1st 50%","amt":72017.34,"e":"cpt"},{"c":"Reuben Odanga","due":"2026-10-01","no":"INV-1946","ref":"Tides grade and audio, last 50%","amt":113745.68,"e":"cpt"},{"c":"Simon Barnes (Pty) Ltd","due":"2026-12-11","no":"INV-2373","ref":"Lindt Bunny 16x9","amt":13800.0,"e":"cpt"},{"c":"Simon Barnes (Pty) Ltd","due":"2026-12-11","no":"INV-2374","ref":"Lindor digital assets restripe","amt":11500.0,"e":"cpt"},{"c":"Simon Barnes (Pty) Ltd","due":"2026-12-18","no":"INV-2386","ref":"Lindt logo animation","amt":1955.0,"e":"cpt"},{"c":"SmartGeeks","due":"2026-12-31","no":"INV-2288","ref":"Machine rental","amt":11500.0,"e":"cpt"},{"c":"Taahir Sarguro","due":"2027-01-17","no":"INV-2390","ref":"RAM TVC grade","amt":8050.0,"e":"cpt"},{"c":"Wild Cape Town","due":"2026-12-10","no":"INV-2349","ref":"Natural history series, closed captions","amt":8050.0,"e":"cpt"}],"top":[{"n":"UMOBA 2 (RF) (Pty) Ltd","v":3304870},{"n":"MPI Original Great Smoky LLC","v":3169365},{"n":"BIA 27 Productions (RF) (Pty) Ltd","v":2216677},{"n":"Bisesero Film Project","v":2206389},{"n":"The Unseen 3 (Pty) Ltd","v":1901341}],"topNote":"","ap":{"total":537934,"late":0,"who":"one bill to The Foundry, not due until 31 October 2027"}},"jhb":{"name":"Johannesburg","long":"The First Order (Johannesburg)","M":[{"m":"2025-04","inc":744774,"cos":138659,"exp":647417,"oi":40892,"np":-410},{"m":"2025-05","inc":1864343,"cos":32442,"exp":829994,"oi":40892,"np":1042799},{"m":"2025-06","inc":838466,"cos":23316,"exp":1033868,"oi":0,"np":-218717},{"m":"2025-07","inc":626299,"cos":93653,"exp":769210,"oi":40892,"np":-195672},{"m":"2025-08","inc":1728884,"cos":28810,"exp":939691,"oi":43754,"np":804137},{"m":"2025-09","inc":381834,"cos":20013,"exp":1029089,"oi":43754,"np":-623514},{"m":"2025-10","inc":1038538,"cos":276219,"exp":873830,"oi":43754,"np":-67757},{"m":"2025-11","inc":638339,"cos":210627,"exp":824490,"oi":33010,"np":-363768},{"m":"2025-12","inc":1286883,"cos":79407,"exp":989485,"oi":33010,"np":251001},{"m":"2026-01","inc":613475,"cos":51382,"exp":954717,"oi":33010,"np":-359614},{"m":"2026-02","inc":1935937,"cos":21546,"exp":1021621,"oi":33010,"np":925779},{"m":"2026-03","inc":1822118,"cos":46178,"exp":745547,"oi":230617,"np":1261011},{"m":"2026-04","inc":419139,"cos":34301,"exp":973128,"oi":33010,"np":-555280},{"m":"2026-05","inc":188108,"cos":21013,"exp":1092631,"oi":33010,"np":-892527},{"m":"2026-06","inc":807851,"cos":25455,"exp":925538,"oi":588886,"np":445743},{"m":"2026-07","inc":97708,"cos":25885,"exp":956863,"oi":33010,"np":-852030},{"m":"2026-08","inc":577218,"cos":15141,"exp":986228,"oi":33010,"np":-391142},{"m":"2026-09","inc":42294,"cos":23314,"exp":804563,"oi":610684,"np":-174900},{"m":"2026-10","inc":389856,"cos":30295,"exp":878850,"oi":203896,"np":-315394},{"m":"2026-11","inc":375945,"cos":40611,"exp":829444,"oi":69020,"np":-425091}],"Q":[{"q":"FY24 Q1","inc":1854779,"cos":401540,"exp":915513,"oi":0,"np":537725},{"q":"FY24 Q2","inc":925775,"cos":236585,"exp":958043,"oi":0,"np":-268853},{"q":"FY24 Q3","inc":4312711,"cos":592126,"exp":1291802,"oi":0,"np":2428783},{"q":"FY24 Q4","inc":4208868,"cos":930903,"exp":2368434,"oi":200000,"np":1109531},{"q":"FY25 Q1","inc":3453086,"cos":4801113,"exp":1689475,"oi":401863,"np":-2635639},{"q":"FY25 Q2","inc":1483220,"cos":353139,"exp":2539849,"oi":149053,"np":-1260716},{"q":"FY25 Q3","inc":3567144,"cos":416217,"exp":2778657,"oi":130765,"np":503035},{"q":"FY25 Q4","inc":2950808,"cos":287185,"exp":3031561,"oi":128355,"np":-239584},{"q":"FY26 Q1","inc":3447583,"cos":194417,"exp":2511279,"oi":81784,"np":823672},{"q":"FY26 Q2","inc":2737017,"cos":142476,"exp":2737990,"oi":128400,"np":-15049},{"q":"FY26 Q3","inc":2963760,"cos":566253,"exp":2687805,"oi":109774,"np":-180524},{"q":"FY26 Q4","inc":4371530,"cos":119106,"exp":2721885,"oi":296637,"np":1827176},{"q":"FY27 Q1","inc":1415098,"cos":80769,"exp":2991297,"oi":654906,"np":-1002064},{"q":"FY27 Q2","inc":717220,"cos":64340,"exp":2747654,"oi":676704,"np":-1418072},{"q":"FY27 Q3*","inc":765801,"cos":70906,"exp":1708294,"oi":272916,"np":-740485}],"C":[{"d":"2025-12-31","cash":3167145,"ar":225993,"ap":380424},{"d":"2026-03-31","cash":3432235,"ar":1269332,"ap":331654},{"d":"2026-04-30","cash":3755197,"ar":803407,"ap":268637},{"d":"2026-05-31","cash":3731539,"ar":634933,"ap":301250},{"d":"2026-06-30","cash":3591625,"ar":651863,"ap":56909},{"d":"2026-07-31","cash":3602040,"ar":681001,"ap":54194},{"d":"2026-08-31","cash":3505554,"ar":885208,"ap":133924},{"d":"2026-09-30","cash":3632105,"ar":611324,"ap":242135},{"d":"2026-10-31","cash":3524441,"ar":503165,"ap":244595},{"d":"2026-11-30","cash":3842346,"ar":449377,"ap":261692},{"d":"2026-12-19","cash":1951757,"ar":405475,"ap":24872}],"svc":[{"n":"Other and unsplit sales","y":2070508,"p":2413580},{"n":"Colour","y":416205,"p":1331024},{"n":"Audio and sound","y":302661,"p":324537},{"n":"VFX","y":67980,"p":2862405},{"n":"Interest earned","y":30507,"p":35628},{"n":"Facility hire","y":10257,"p":83194},{"n":"QC and deliverables","y":0,"p":88550},{"n":"Dailies and on-set","y":0,"p":27500},{"n":"Editorial","y":0,"p":695058}],"oiRows":[{"n":"Insurance payout","y":1285040,"p":0},{"n":"Rent from sub-letting","y":319484,"p":286948}],"oiRun":39935,"cost":[{"n":"Staff and freelancers","y":3766210,"p":3165961},{"n":"Software, kit and tech","y":636920,"p":564513},{"n":"Rent and building","y":1393051,"p":1263341},{"n":"Management fees","y":956870,"p":946674},{"n":"Depreciation (wear on kit, no cash leaves)","y":235319,"p":387460},{"n":"Direct job costs","y":137235,"p":736593},{"n":"Accounting, legal and admin","y":317344,"p":239908},{"n":"Travel, entertainment and marketing","y":290459,"p":323660},{"n":"Currency swings","y":-70146,"p":143217}],"inv":[{"c":"Black Brain Pictures CC","due":"2026-12-07","no":"INV-1687","ref":"Just Travel (SABC), additional ep 6","amt":10833.0,"e":"jhb"},{"c":"Black Brain Pictures CC","due":"2026-12-14","no":"INV-1646","ref":"Just Travel (SABC), finishing 10%","amt":37950.0,"e":"jhb"},{"c":"Black Brain Pictures CC","due":"2026-12-18","no":"INV-1691","ref":"Just Travel (SABC), additional eps 7 and 8","amt":15341.0,"e":"jhb"},{"c":"Good Problem","due":"2026-12-25","no":"INV-1694","ref":"Good Problem socials, month 2 finishing","amt":70996.76,"e":"jhb"},{"c":"Good Problem","due":"2026-12-25","no":"INV-1693","ref":"Westbrook logo build","amt":60045.51,"e":"jhb"},{"c":"Granular Film Ltd (Collective)","due":"2026-12-24","no":"INV-1688","ref":"NUFC x Knox TVC, grade","amt":7933.74,"e":"jhb"},{"c":"Iconic Digital (Pty) Ltd","due":"2026-12-15","no":"INV-1690","ref":"NBA Christmas Day, production office hire","amt":11500.0,"e":"jhb"},{"c":"IMG Productions Pty Ltd","due":"2026-08-21","no":"INV-1630","ref":"Dear Di, AI full post content","amt":34500.0,"e":"jhb"},{"c":"KAE Dear Sis Dolly RF (Pty) Ltd","due":"2026-06-20","no":"INV-1606","ref":"DSD VFX","amt":53043.75,"e":"jhb"},{"c":"KAE Dear Sis Dolly RF (Pty) Ltd","due":"2026-06-25","no":"INV-1615","ref":"DSD additionals","amt":34615.0,"e":"jhb"},{"c":"Sound & Motion Studios (Pty) Ltd","due":"2026-09-30","no":"INV-1639","ref":"Outstanding utilities","amt":41682.24,"e":"jhb"},{"c":"Ten Media Group (Until Until)","due":"2026-12-18","no":"INV-1689","ref":"Absa TV ep 3, grade","amt":11509.2,"e":"jhb"},{"c":"Until Until Group","due":"2026-12-20","no":"INV-1677","ref":"Absa beneficiary videos ep 1, grade","amt":5175.0,"e":"jhb"},{"c":"Until Until Group","due":"2026-12-10","no":"INV-1692","ref":"Absa beneficiary videos, grade 2nd 50%","amt":10350.0,"e":"jhb"}],"top":[{"n":"Sound & Motion Studios (Pty) Ltd","v":532481},{"n":"Black Brain Pictures CC","v":500739}],"topNote":"Xero also lists Cape Town (R1.10m incl. VAT), an insurance claim (R0.84m) and journals (R0.64m) as JHB \"customers\". Those aren't outside clients, so they're left out.","ap":{"total":24872,"late":25072,"who":"three MediaCloud Networks bills (R25k), due 1 October and still unpaid"}}},"icm":{"2025-04":20560,"2025-05":1020560,"2025-06":20560,"2025-07":20560,"2025-08":922910,"2025-09":20560,"2025-10":20560,"2025-11":20560,"2025-12":951660,"2026-01":20560,"2026-02":1903456,"2026-03":20560,"2026-04":20560,"2026-05":20560,"2026-06":470560,"2026-07":20560,"2026-08":230560,"2026-09":20560,"2026-10":150995,"2026-11":20560},"icq":{"FY24 Q3":1678392,"FY24 Q4":3050000,"FY25 Q2":460500,"FY25 Q3":102685,"FY25 Q4":61680}};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const R=(v,dp)=>{const a=Math.abs(v),s=v<0?'-':'';if(a>=1e6)return s+'R'+(a/1e6).toFixed(dp??(a>=1e7?1:2))+'m';if(a>=1e3)return s+'R'+Math.round(a/1e3)+'k';return s+'R'+Math.round(a)};
-const P=(a,b)=>b?Math.round((a-b)/Math.abs(b)*100):0;
-const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const MF=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const KS=['inc','cos','exp','oi','np'];
-const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
-const asof=new Date(2026,11,19);
-const out=m=>m.cos+m.exp;
-const days=i=>Math.round((asof-new Date(i.due))/864e5);
-const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-
-// ---- build the group from the two companies, taking out JHB's billing to CPT
-const C=RAW.E.cpt,J=RAW.E.jhb;
-const mergeN=(a,b)=>{const o={};[...a,...b].forEach(r=>{o[r.n]=o[r.n]||{n:r.n,y:0,p:0};o[r.n].y+=r.y;o[r.n].p+=r.p});return Object.values(o)};
-const G={name:'The group',long:'The Refinery group (Cape Town and Johannesburg together)',
- M:C.M.map((m,i)=>{const j=J.M[i],ic=RAW.icm[m.m]||0,o={m:m.m};KS.forEach(k=>o[k]=m[k]+j[k]);o.inc-=ic;o.exp-=ic;return o}),
- Q:C.Q.map((q,i)=>{const j=J.Q[i],o={q:q.q};KS.forEach(k=>o[k]=q[k]+j[k]);return o}),
- C:C.C.map((c,i)=>({d:c.d,cash:c.cash+J.C[i].cash,ar:c.ar+J.C[i].ar,ap:c.ap+J.C[i].ap})),
- svc:mergeN(C.svc,J.svc),oiRows:mergeN(C.oiRows,J.oiRows),cost:mergeN(C.cost,J.cost),oiRun:C.oiRun+J.oiRun,
- inv:[...C.inv,...J.inv],top:[...C.top,...J.top].sort((a,b)=>b.v-a.v),topNote:'Outside clients only, both companies. Cape Town billing Johannesburg work isn\'t counted.',
- ap:{total:C.ap.total+J.ap.total,late:C.ap.late+J.ap.late,who:'Cape Town owes The Foundry R538k (not due until October 2027). Johannesburg owes MediaCloud R25k, which is late'}};
-// quarterly IC: FY24/25 from invoice list, FY26/27 from months
-const icq={...RAW.icq};C.M.forEach(m=>{const y=+m.m.slice(0,4),mo=+m.m.slice(5);const fy=(mo>=4?y+1:y)-2000,q=mo>=4?Math.floor((mo-4)/3)+1:4;const key=`FY${fy} Q${q}`;icq[key]=(icq[key]||0)+(RAW.icm[m.m]||0)});
-G.Q.forEach(q=>{const ic=icq[q.q.replace('*','')]||0;q.inc-=ic;q.exp-=ic});
-const ENT={group:G,cpt:C,jhb:J};
-
-let E,ek,fy27,fy26,n,ly,Y,L,F26,rest,lastC,marC,late,lateT,debT,icY,icL;
-const T=a=>{const o={};KS.forEach(k=>o[k]=sum(a,k));return o};
-const fyM=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
-let mv='in',msel=7,hv='in',flt='late';
-
-function setEnt(k){
- ek=ENT[k]?k:'group';E=ENT[ek];
- ['group','cpt','jhb'].forEach(j=>$('e-'+j).setAttribute('aria-pressed',j===ek));
- fy27=E.M.filter(m=>m.m>='2026-04');fy26=E.M.filter(m=>m.m<'2026-04');n=fy27.length;ly=fy26.slice(0,n);
- Y=T(fy27);L=T(ly);F26=T(fy26);rest=T(fy26.slice(n));
- lastC=E.C[E.C.length-1];marC=E.C.find(c=>c.d==='2026-03-31');
- late=E.inv.filter(i=>days(i)>0);lateT=sum(late,'amt');debT=sum(E.inv,'amt');
- icY=fy27.reduce((s,m)=>s+(RAW.icm[m.m]||0),0);icL=ly.reduce((s,m)=>s+(RAW.icm[m.m]||0),0);
- msel=n-1;
- renderAll();
-}
-
-function renderAll(){
- const nm=E.name, who=ek==='group'?'Cape Town and Johannesburg together':E.long;
- $('who').textContent=`${who} · FY27 runs April 2026 to March 2027 · Xero figures to 30 November, cash and debtors to 19 December`;
- // header
- $('verdict').textContent=Y.np<0?`${nm} is ${R(-Y.np)} in the red after ${n} months of FY27.`:`${nm} is ${R(Y.np)} in profit after ${n} months of FY27.`;
- const oneOff=(E.oiRows.find(r=>r.n==='Insurance payout')||{y:0}).y;
- $('verdictsub').textContent=`Same point last year it was ${L.np<0?R(-L.np)+' down':R(L.np)+' up'}. Money in is down ${-P(Y.inc,L.inc)}% on last year; costs are ${out(Y)<out(L)?'down '+(-P(out(Y),out(L)))+'%, which isn\'t enough to cover the gap':'up '+P(out(Y),out(L))+'%'}.${oneOff>2e5?` And that's after a ${R(oneOff)} insurance payout.`:''} Cash has gone from ${R(marC.cash)} in March to ${R(lastC.cash)} today.`;
- const tiles=[
-  ['Money in, Apr to Nov',R(Y.inc),`<b>${P(Y.inc,L.inc)}%</b> on last year (${R(L.inc)})`],
-  ['Profit or loss, Apr to Nov',R(Y.np),`Last year at this point: <b>${R(L.np)}</b>`],
-  ['Cash in the bank today',R(lastC.cash),`Was <b>${R(marC.cash)}</b> at the end of March`],
-  ['Clients owe us',R(debT),`<b>${R(lateT)}</b> of it is late (${Math.round(lateT/debT*100)}%)`]];
- $('tiles').innerHTML=tiles.map(t=>`<div class="tile"><p class="k">${t[0]}</p><div class="v">${t[1]}</div><p class="c">${t[2]}</p></div>`).join('');
- checks();mdraw();hdraw();incomeCost();pset();cash();idraw();clients();
-}
-
-// ---- quick check
-const cosr=()=>Y.cos/Y.inc, opx=()=>Y.exp/n, left=()=>12-n;
-const need=cut=>(-Y.np/left()+opx()*(1-cut/100)-E.oiRun)/(1-cosr());
-function checks(){
- const svcS=E.svc.filter(s=>s.p>300000&&!/unsplit|Interest/.test(s.n));
- const worst=[...svcS].sort((a,b)=>(b.p-b.y)-(a.p-a.y))[0];
- const best=[...svcS].sort((a,b)=>P(b.y,b.p)-P(a.y,a.p))[0];
- const byC={};E.inv.forEach(i=>{byC[i.c]=(byC[i.c]||0)+i.amt});
- const bigC=Object.entries(byC).sort((a,b)=>b[1]-a[1])[0];
- const lossM=fy27.filter(m=>m.np<0).length;
- const people=E.cost.find(c=>c.n.startsWith('Staff'));
- const ins=(E.oiRows.find(r=>r.n==='Insurance payout')||{y:0}).y;
- const c=[];
- c.push([P(Y.inc,L.inc)<-15?'r':P(Y.inc,L.inc)<0?'a':'g',P(Y.inc,L.inc)<0?'Money in is down':'Money in is up',`${R(Y.inc)} so far against ${R(L.inc)} last year.${worst&&worst.p>worst.y?` ${worst.n} is the biggest drop: ${R(worst.y)}, down from ${R(worst.p)}.`:''}`]);
- c.push([lossM>n/2?'r':lossM?'a':'g',`${lossM} of ${n} months lost money`,`Running costs are about ${R(opx())} a month before job costs. ${n-lossM===1?'Only one month':'Only '+(n-lossM)+' months'} covered them.`]);
- c.push([lastC.cash<opx()*1.5?'r':lastC.cash<opx()*3?'a':'g',lastC.cash<opx()*1.5?'Cash is getting thin':'Cash is OK for now',`${R(lastC.cash)} in the bank, about ${(lastC.cash/opx()).toFixed(1)} months of running costs.`]);
- if(ek!=='cpt'&&J.C[9].cash-J.C[10].cash>1e6)c.push(['a','Johannesburg cash dropped in December',`Johannesburg went from ${R(J.C[9].cash)} on 30 November to ${R(J.C[10].cash)} on 19 December, ${R(J.C[9].cash-J.C[10].cash)} out in under three weeks. Worth asking what went out.`]);
- c.push([lateT>debT*.5?'r':'a','Late payers',`${R(lateT)} is past due. ${bigC[0]} owes the most: ${R(bigC[1])}, ${Math.round(bigC[1]/debT*100)}% of everything owed.`]);
- if(ins>2e5)c.push(['a','One-off money is flattering this',`${R(ins)} of insurance payouts came in this year. Without them the loss would be ${R(-(Y.np-ins))}.`]);
- if(ek==='jhb')c.push(['a',`${Math.round(icY/Y.inc*100)}% of JHB's sales come from Cape Town`,`${R(icY)} of Johannesburg's ${R(Y.inc)} was billed to Cape Town. Outside clients brought in just ${R(Y.inc-icY)}.`]);
- if(ek==='group')c.push([J.M.slice(-n).reduce((s,m)=>s+m.np,0)<0?'r':'g','Both companies are losing money',`Cape Town: ${R(sum(C.M.filter(m=>m.m>='2026-04'),'np'))}. Johannesburg: ${R(sum(J.M.filter(m=>m.m>='2026-04'),'np'))}. Johannesburg is losing more, on far smaller sales.`]);
- if(out(L)>out(Y))c.push(['g','Costs have come down',`Spending is ${R(out(L)-out(Y))} lower than last year${people&&people.y<people.p?`, mostly people (down ${-P(people.y,people.p)}%)`:''}.`]);
- else c.push(['r','Costs have gone up',`Spending is ${R(out(Y)-out(L))} higher than last year while money in fell.${people?` People cost ${R(people.y)}, ${P(people.y,people.p)>0?'up':'down'} ${Math.abs(P(people.y,people.p))}%.`:''}`]);
- if(best&&best.y>best.p)c.push(['g',`${best.n} is growing`,`${R(best.y)} this year against ${R(best.p)} last year, up ${P(best.y,best.p)}%.`]);
- c.push([E.ap.late?'a':'g',E.ap.late?'A supplier bill is late':'Suppliers are under control',`We owe ${R(E.ap.total)} in total: ${E.ap.who}.`]);
- c.push(['a','What break-even needs',`To finish FY27 at break-even, ${ek==='group'?'the group':E.name} needs about ${R(need(0))} a month from December to March. Last year those months averaged ${R(rest.inc/left())}.`]);
- $('checks').innerHTML=c.map(c=>`<li><span class="dot ${c[0]}" role="img" aria-label="${{g:'Good',a:'Watch',r:'Act'}[c[0]]}"></span><div><b>${esc(c[1])}</b><span>${esc(c[2])}</span></div></li>`).join('');
-}
-
-// ---- generic bar chart
-function nice(x){const p=10**Math.floor(Math.log10(x||1)),f=x/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
-function bars(svg,{labels,series,fmt=R,sel=-1,onPick,ticks=4}){
- const W=svg.clientWidth||600,H=+svg.getAttribute('height'),pl=46,pr=4,pt=18,pb=34;
- const all=series.flatMap(s=>s.vals).filter(v=>v!=null);
- let mx=Math.max(0,...all),mn=Math.min(0,...all);
- const step=nice((mx-mn)/ticks||1);mx=Math.ceil(mx/step)*step;mn=Math.floor(mn/step)*step;if(mx===mn)mx=mn+step;
- const y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb);
- const gw=(W-pl-pr)/labels.length,bw=Math.min(34,(gw*.78)/series.length);
- let s='';
- for(let v=mn;v<=mx+1;v+=step)s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'var(--ink3)':'var(--grid)'}"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${fmt(v,0)}</text>`;
- const showL=gw*.78/series.length>28, every=Math.ceil(28/gw);
- labels.forEach((l,i)=>{
-  const gx=pl+i*gw+(gw-bw*series.length)/2;
-  let g=`<g class="hit${i===sel?' sel':''}" data-i="${i}"><rect x="${pl+i*gw}" y="${pt}" width="${gw}" height="${H-pt-pb}" fill="${i===sel?'var(--bg3)':'transparent'}"/>`;
-  series.forEach((se,k)=>{const v=se.vals[i];if(v==null)return;const c=typeof se.color==='function'?se.color(v,i):se.color;
-   const y0=y(Math.max(v,0)),h=Math.max(1,Math.abs(y(v)-y(0)));
-   g+=`<rect x="${gx+k*bw+1}" y="${y0}" width="${bw-2}" height="${h}" rx="2" fill="${c}"/>`;
-   if(showL&&se.lab!==false)g+=`<text class="lab" x="${gx+k*bw+bw/2}" y="${v<0?y(v)+13:y0-5}" text-anchor="middle">${fmt(v,1).replace('R','')}</text>`});
-  if(i%every===0)g+=`<text x="${pl+i*gw+gw/2}" y="${H-pb+18}" text-anchor="middle">${esc(l)}</text>`;
-  s+=g+'</g>'});
- svg.innerHTML=s;
- svg.querySelectorAll('.hit').forEach(g=>g.onclick=()=>onPick&&onPick(+g.dataset.i));
-}
-
-// ---- monthly
-function mdraw(){
- const t=fyM.map((_,i)=>fy27[i]||null);
- let series,key;
- if(mv==='in'){series=[{vals:fy26.map(m=>m.inc),color:'var(--last)',lab:false},{vals:t.map(m=>m&&m.inc),color:'var(--brand)'}];key=[['var(--last)','Last year (FY26)'],['var(--brand)','This year (FY27)']]}
- else if(mv==='pl'){series=[{vals:t.map(m=>m&&m.np),color:v=>v<0?'var(--bad)':'var(--good)'}];key=[['var(--good)','Profit'],['var(--bad)','Loss']]}
- else{series=[{vals:t.map(m=>m&&m.inc),color:'var(--brand)'},{vals:t.map(m=>m&&out(m)),color:'var(--out)'}];key=[['var(--brand)','Money in'],['var(--out)','Money out']]}
- $('mkey').innerHTML=key.map(k=>`<span><i style="background:${k[0]}"></i>${k[1]}</span>`).join('');
- bars($('mchart'),{labels:fyM,series,sel:msel,onPick:i=>{msel=i;mdraw()}});
- const m=fy27[msel],p=fy26[msel],mo=+(p.m.slice(5))-1;
- const oi=x=>x.oi>50000?` Plus ${R(x.oi)} of other income (rent${x.oi>100000?' and insurance':''}).`:'';
- if(!m){$('mnote').innerHTML=`<b>${MF[mo]} hasn't happened yet this year.</b> Last ${MF[mo]}: ${R(p.inc)} came in, ${R(out(p))} went out, so a ${p.np<0?'loss':'profit'} of <b>${R(Math.abs(p.np))}</b>.`}
- else $('mnote').innerHTML=`<b>${MF[mo]} 2026:</b> ${R(m.inc)} came in and ${R(out(m))} went out.${oi(m)} That's a ${m.np<0?'<b class="down">loss of '+R(-m.np)+'</b>':'<b class="up">profit of '+R(m.np)+'</b>'}. Last ${MF[mo]} brought in ${R(p.inc)} (${P(m.inc,p.inc)>0?'+':''}${P(m.inc,p.inc)}%) and made a ${p.np<0?'loss':'profit'} of ${R(Math.abs(p.np))}.`;
- $('mh').textContent=`Month by month: ${fy27.filter((m,i)=>m.inc<fy26[i].inc).length} of ${n} months brought in less than last year`;
-}
-['in','pl','io'].forEach(k=>$('mv-'+k).onclick=()=>{mv=k;['in','pl','io'].forEach(j=>$('mv-'+j).setAttribute('aria-pressed',j===k));mdraw()});
-
-// ---- history
-const fyc=q=>q.startsWith('FY27')?'var(--brand)':q.startsWith('FY26')?'var(--ink3)':'var(--last)';
-function hdraw(){
- const qs=E.Q, ql=qs.map(q=>q.q.replace('FY','').replace(' Q','·Q'));
- const ft={};qs.forEach(q=>{const f=q.q.slice(0,4);ft[f]=ft[f]||{inc:0,np:0};ft[f].inc+=q.inc;ft[f].np+=q.np});
- $('hlede').innerHTML=`Full-year money in: FY24 <b>${R(ft.FY24.inc)}</b>, FY25 <b>${R(ft.FY25.inc)}</b>, FY26 <b>${R(ft.FY26.inc)}</b>. FY27 has <b>${R(ft.FY27.inc)}</b> with four months to go.`;
- bars($('hchart'),{labels:ql,series:[{vals:qs.map(q=>hv==='in'?q.inc:q.np),color:hv==='in'?(v,i)=>fyc(qs[i].q):(v,i)=>v<0?'var(--bad)':fyc(qs[i].q)}],onPick:i=>{const q=qs[i];$('hnote').innerHTML=`<b>${esc(q.q.replace('*',' (October and November only)'))}:</b> ${R(q.inc)} came in, ${R(out(q))} went out, ${q.np<0?'a loss of <b class="down">'+R(-q.np)+'</b>':'a profit of <b class="up">'+R(q.np)+'</b>'}.`}});
- const best=qs.slice(0,-1).reduce((a,b)=>b.inc>a.inc?b:a);
- $('hnote').innerHTML=hv==='in'?`The best quarter in this run was ${esc(best.q)} at ${R(best.inc)}. <span class="sm">* FY27 Q3 only has October and November so far. Tap a bar for detail.</span>`:`Profit: FY24 <b>${R(ft.FY24.np)}</b>, FY25 <b>${R(ft.FY25.np)}</b>, FY26 <b>${R(ft.FY26.np)}</b>, FY27 so far <b>${R(ft.FY27.np)}</b>. <span class="sm">Tap a bar for detail.</span>`;
-}
-['in','pl'].forEach(k=>$('hv-'+k).onclick=()=>{hv=k;['in','pl'].forEach(j=>$('hv-'+j).setAttribute('aria-pressed',j===k));hdraw()});
-
-// ---- rows
-function rows(el,list,simple){
- const mx=Math.max(1,...list.flatMap(r=>[r.y,r.p]));
- el.innerHTML=list.map(r=>{const c=r.p>0?P(r.y,r.p):null;const cls=c==null?'flat':c>2?'up':c<-2?'down':'flat';
-  return`<div class="row"><div class="n">${esc(r.n)}</div><div class="bars"><div class="bar" style="width:${Math.max(0,r.y)/mx*100}%"></div>${simple?'':`<div class="bar p" style="width:${Math.max(0,r.p)/mx*100}%"></div>`}<div class="v"><b>${R(r.y)}</b>${simple?'':` this year · ${R(r.p)} last year`}</div></div><div class="ch ${cls}">${simple?'':c==null?(r.y?'new':'n/a'):(c>0?'+':'')+c+'%'}</div></div>`}).join('');
-}
-function incomeCost(){
- const sv=E.svc.filter(s=>s.y||s.p).sort((a,b)=>b.y-a.y);
- rows($('svc'),sv);
- const oi=E.oiRows.filter(r=>r.y||r.p);
- $('oiw').innerHTML=oi.length?`<h3 style="margin:22px 0 10px;font-size:17px">Other money in (not from work)</h3><div class="rows" id="oir"></div>`:'';
- if(oi.length)rows($('oir'),oi);
- const sS=sv.filter(s=>s.p>300000&&!/unsplit|Interest/.test(s.n));
- const w=[...sS].sort((a,b)=>(b.p-b.y)-(a.p-a.y))[0];
- $('ih').textContent=w&&w.p>w.y?`Where the money comes from: ${w.n} is down ${R(w.p-w.y)}`:'Where the money comes from';
- $('icnote').textContent=ek==='cpt'?'':ek==='jhb'?`Includes ${R(icY)} billed to Cape Town this year (${R(icL)} by this point last year).`:`These lines still include ${R(icY)} Johannesburg billed Cape Town. The totals at the top of the page take it out.`;
- rows($('cost'),[...E.cost].sort((a,b)=>b.y-a.y));
- const pe=E.cost.find(c=>c.n.startsWith('Staff'));
- $('ch').textContent=`Where the money goes: ${Math.round(pe.y/E.cost.reduce((s,c)=>s+c.y,0)*100)}% is people`;
-}
-
-// ---- predictor
-let preset={};
-const snap=v=>Math.round(v/25000)*25000;
-function pset(){
- const r=$('rev');const mxr=Math.max(need(25),rest.inc/left(),Y.inc/n)*1.8;
- r.min=0;r.max=snap(mxr);r.step=25000;
- preset={ly:rest.inc/left(),ty:Y.inc/n,be:need(0),bad:Math.min(...fy27.map(m=>m.inc))};
- r.value=snap(preset.ly);$('cut').value=0;
- $('cosr').textContent=Math.round(cosr()*100)+'%';$('opx').textContent=R(opx())+' a month';
- pdraw();
-}
-function pdraw(){
- const r=+$('rev').value,cut=+$('cut').value,o=opx()*(1-cut/100),lf=left();
- const fInc=Y.inc+r*lf, fNp=Y.np+lf*(r*(1-cosr())-o+E.oiRun);
- $('revv').textContent=R(r);$('cutv').textContent=cut+'%'+(cut?` (saves ${R(opx()*cut/100)} a month)`:'');
- $('pnp').textContent=(fNp<0?'loss of ':'profit of ')+R(Math.abs(fNp));$('pnp').className='big '+(fNp<0?'down':'up');
- $('psent').textContent=fNp<F26.np?`That's ${R(F26.np-fNp)} worse than FY26, which ${F26.np<0?'lost '+R(-F26.np):'made '+R(F26.np)}.`:`That beats FY26 (${R(F26.np)}) by ${R(fNp-F26.np)}.`;
- $('plines').innerHTML=[['Money in for the year',R(fInc),`FY26: ${R(F26.inc)}`],['Money out for the year',R(fInc-fNp+Y.oi+lf*E.oiRun),`FY26: ${R(out(F26))}`],['Break-even needs',R(Math.max(0,need(cut)))+' a month',`from December to March, with a ${cut}% cost cut`]].map(l=>`<div class="line"><span>${l[0]}<br><span class="sm">${l[2]}</span></span><b>${l[1]}</b></div>`).join('');
- $('pass').textContent=`So far this year has averaged ${R(Y.inc/n)} a month. Last December to March averaged ${R(rest.inc/lf)}.`;
- Object.keys(preset).forEach(k=>$('p-'+k).setAttribute('aria-pressed',Math.abs(snap(preset[k])-r)<1&&!cut));
-}
-['ly','ty','be','bad'].forEach(k=>$('p-'+k).onclick=()=>{$('rev').value=snap(preset[k]);$('cut').value=0;pdraw()});
-$('rev').oninput=pdraw;$('cut').oninput=pdraw;
-
-// ---- cash
-function cash(){
- const cl=E.C.map(c=>{if(c.d==='2026-12-19')return'Today';const d=pd(c.d);return MN[d.getMonth()]+(d.getMonth()===11||d.getMonth()===2?" '"+String(d.getFullYear()).slice(2):'')});
- bars($('cchart'),{labels:cl,series:[{vals:E.C.map(c=>c.cash),color:(v,i)=>i===E.C.length-1?'var(--brand)':'var(--last)'}]});
- bars($('achart'),{labels:cl,series:[{vals:E.C.map(c=>c.ar),color:'var(--good)',lab:false},{vals:E.C.map(c=>c.ap),color:'var(--out)',lab:false}]});
- const d=marC.cash-lastC.cash;
- $('cah').textContent=d>0?`Cash in the bank: down ${R(d)} since March`:`Cash in the bank: up ${R(-d)} since March`;
- $('calede').innerHTML=`<b>${R(lastC.cash)}</b> today, about ${(lastC.cash/opx()).toFixed(1)} months of running costs. A year ago December closed at ${R(E.C[0].cash)}.${ek!=='cpt'?` Johannesburg's balance fell ${R(J.C[9].cash-J.C[10].cash)} between 30 November and today.`:''}`;
- $('canote').innerHTML=`<b>If the ${R(lateT)} that's late came in tomorrow, cash would be ${R(lastC.cash+lateT)}.</b> Chasing debtors is the quickest cash you'll find. The list is below.`;
-}
-
-// ---- debtors
-function idraw(){
- const list=E.inv.filter(i=>flt==='all'||(flt==='late'?days(i)>0:days(i)>30));
- const g={};list.forEach(i=>{(g[i.c]=g[i.c]||[]).push(i)});
- const cs=Object.entries(g).sort((a,b)=>sum(b[1],'amt')-sum(a[1],'amt'));
- $('fsum').textContent=`${list.length} invoices, ${cs.length} clients, ${R(sum(list,'amt'))} in total.`;
- $('inv').tBodies[0].innerHTML=cs.map(([c,is])=>is.sort((a,b)=>days(b)-days(a)).map((i,k)=>{const d=days(i),ch=d>60?'r':d>0?'a':'g',dd=pd(i.due);
-  return`<tr><td class="client">${k?'':esc(c)+(ek==='group'?`<div class="sm">${i.e==='cpt'?'Cape Town':'Johannesburg'}${is.length>1?`, ${is.length} invoices, ${R(sum(is,'amt'))}`:''}</div>`:is.length>1?`<div class="sm">${is.length} invoices, ${R(sum(is,'amt'))}</div>`:'')}</td><td>${esc(i.no)}</td><td>${esc(i.ref)}</td><td class="num">${dd.getDate()} ${MN[dd.getMonth()]}</td><td><span class="chip ${ch}">${d>0?d+' days late':d===0?'Due today':'Due in '+(-d)+' days'}</span></td><td class="num">${R(i.amt)}</td></tr>`}).join('')).join('');
- $('oh').textContent=`Who owes us money: ${R(lateT)} is late`;
- return cs;
-}
-['all','late','60'].forEach(k=>$('f-'+k).onclick=()=>{flt=k;['all','late','60'].forEach(j=>$('f-'+j).setAttribute('aria-pressed',j===k));idraw()});
-$('copy').onclick=async()=>{const cs=idraw();const t=cs.map(([c,is])=>`${c}: ${R(sum(is,'amt'))}\n`+is.map(i=>`  ${i.no} ${i.ref}, ${R(i.amt)}, ${days(i)>0?days(i)+' days late':'not yet due'}`).join('\n')).join('\n\n');
- try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy blocked here'}setTimeout(()=>$('copy').textContent='Copy chase list',2000)};
-function clients(){
- rows($('top'),E.top.map(t=>({n:t.n,y:t.v,p:0})),true);
- $('topnote').textContent='Revenue April to November 2026, from Xero. '+E.topNote;
- $('apline').innerHTML=`<b>${R(E.ap.total)}</b>. ${esc(E.ap.who)}.`;
-}
-
-addEventListener('claude:export',e=>e.detail.setRows('#inv',E.inv.map(i=>({Company:i.e==='cpt'?'Cape Town':'Johannesburg',Client:i.c,Invoice:i.no,'What for':i.ref,Due:i.due,'Days late':Math.max(0,days(i)),Amount:Math.round(i.amt)}))));
-['group','cpt','jhb'].forEach(k=>$('e-'+k).onclick=()=>{history.replaceState(null,'','#'+k);setEnt(k)});
-addEventListener('hashchange',()=>setEnt(location.hash.slice(1)));
-const ro=new ResizeObserver(()=>{if(E){mdraw();hdraw();cash()}});ro.observe($('mchart'));
-setEnt(location.hash.slice(1));
-}
-</script>
-
+<div id="jobsv" hidden>
+<div class="sum"><div class="w">
+ <a class="back" href="#group" id="backdash">← Dashboard</a>
+ <div><b id="s-fy">R0</b> <span>expected Dec to Mar</span></div>
+ <div><b id="s-28">R0</b> <span>expected Apr to Sep 2027</span></div>
+ <div><b id="s-cash">R0</b> <span>lowest cash, next 13 weeks</span></div>
+</div></div>
+<main class="w">
+ <section id="jobstop" style="padding-top:30px">
+  <h2 id="jh">Incoming jobs</h2>
+  <p class="lede">Every job from your budget sheet that isn't invoiced yet. Move the sliders to say how likely each one is and when the money lands. Everything on the dashboard (cash forecast and year end) updates as you go, and your settings are kept in this browser.</p>
+  <div class="btns" role="group" aria-label="Set every chance at once">
+   <button id="pr-low">Cautious (60% of sheet)</button>
+   <button id="pr-def">As the sheet says</button>
+   <button id="pr-high">Hopeful (130%)</button>
+   <button id="pr-reset">Reset everything</button>
+   <button id="pr-copy">Copy job list</button>
+  </div>
+  <div class="three" id="jstats"></div>
+  <div class="card">
+   <h3>Expected money in, month by month</h3>
+   <div class="key"><span><i style="background:var(--gold)"></i>Scheduled in your sheet</span><span><i style="background:var(--job)"></i>Won, not scheduled</span><span><i style="background:var(--bidc)"></i>Still bidding</span></div>
+   <div class="mon" id="jmon"></div>
+   <div class="note" id="jnote"></div>
+  </div>
+ </section>
+ <section id="j-sched">
+  <h2>Scheduled in your sheet</h2>
+  <p class="lede">Jobs with a month-by-month plan on the Cash Flow Estimates. Set the chance and push the money back if it's running late. November and earlier are left out because they've passed.</p>
+  <div class="jobs" id="jl-sched"></div>
+ </section>
+ <section id="j-won">
+  <h2>Won, but not scheduled yet</h2>
+  <p class="lede" id="wonlede">Marked "In" on your job list with no cash plan. Pick when the money starts and how many months it's spread over.</p>
+  <div class="jobs" id="jl-won"></div>
+ </section>
+ <section id="j-bid">
+  <h2>Still bidding</h2>
+  <p class="lede">Quotes out. Each one starts at a modest chance, with money from April 2027 (next financial year). Move it up or earlier when it firms.</p>
+  <div class="jobs" id="jl-bid"></div>
+ </section>
+ <footer>
+  <p><b>Studio.</b> Your sheet only says which studio for a couple of jobs. Set it on each job and the Cape Town and Johannesburg views pick it up. Jobs left on "Not set" count in the whole-group view only.</p>
+  <p><b>Starting chances</b> come from the sheet's notes: scheduled jobs 100%, won 90% (60% if marked soft confirm), bidding 25% (30% if followed up, 10% if early days, 5% if unlikely). Amounts are taken as the sheet has them; check whether they include VAT. December's scheduled amounts may overlap invoices already raised this month and sitting in "owed to us", so turn those down if they're already invoiced.</p>
+ </footer>
+</main>
+</div>
+<script src="app.js"></script>
 </body></html>
