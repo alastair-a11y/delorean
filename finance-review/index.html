@@ -512,15 +512,18 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
    <span>Year end 31 March</span>
    <span>Actuals to 30 November 2026</span>
    <span id="m-bank">Bank from Xero</span>
-   <span>Debtors at 9 December 2026</span>
+   <span id="m-ar">Debtors from Xero</span>
    <span>ZAR</span>
   </div>
   <div class="hbtns">
    <a class="hbtn" href="jobs.html">Incoming jobs &rarr;</a>
+   <a class="hbtn ghost" href="#month">This month so far</a>
    <a class="hbtn ghost" href="#income">Income trend</a>
    <a class="hbtn ghost" href="#sim">Year-end sliders</a>
    <a class="hbtn ghost" href="#projects">Potential projects</a>
+   <a class="hbtn ghost" href="#trk">Jobs in progress</a>
    <a class="hbtn ghost" href="#runway">Runway</a>
+   <a class="hbtn ghost" href="#software">Software payments</a>
    <a class="hbtn ghost" href="#people">Salaries and headcount</a>
   </div>
  </div>
@@ -774,8 +777,28 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 </section>
 <hr>
 
+<section class="sec" data-open="true" id="month">
+ <h2 class="stog"><span class="snum">6</span>This month so far<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <p class="lede" id="mtd-lede"></p>
+  <div class="kpi4" id="mtd-tiles" style="margin-top:0;margin-bottom:22px"></div>
+  <div class="grid2">
+   <figure>
+    <p class="fig-t">Money in, by line</p>
+    <p class="fig-s" id="mtd-s1"></p>
+    <div id="t-mtdi"></div>
+   </figure>
+   <figure>
+    <p class="fig-t">Costs booked so far</p>
+    <p class="fig-s">Salaries, rent and management fees usually go in at month end, so this list is short until then.</p>
+    <div id="t-mtdc"></div>
+   </figure>
+  </div>
+ </div>
+</section>
+<hr>
 <section class="sec" data-open="true">
- <h2 class="stog"><span class="snum">6</span>Cash on hand<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">7</span>Cash on hand<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <figure>
    <p class="fig-t">Total cash on hand</p>
@@ -787,7 +810,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 <hr>
 
 <section class="sec" data-open="true">
- <h2 class="stog"><span class="snum">7</span>Accounts receivable<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">8</span>Accounts receivable<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <figure>
    <p class="fig-t">Invoiced, paid and still outstanding, by invoice month</p>
@@ -807,12 +830,20 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
    <p class="fig-t"><span class="fcar">&#9656;</span>Full age analysis</p>
    <div class="fbody"><div id="t-arage"></div></div>
   </figure>
+  <figure class="cfig" data-open="true" style="margin-top:26px">
+   <p class="fig-t"><span class="fcar">&#9662;</span>Chase list, with notes from the Invoicing Tracker</p>
+   <div class="fbody"><p class="fig-s">From the "Ingrids Most Wanted" tab, checked against what Xero still shows as unpaid today.</p><div id="t-chase"></div></div>
+  </figure>
+  <figure class="cfig" data-open="false" style="margin-top:26px">
+   <p class="fig-t"><span class="fcar">&#9656;</span>Bills we owe</p>
+   <div class="fbody"><p class="fig-s" id="ap-s"></p><div id="t-ap"></div></div>
+  </figure>
  </div>
 </section>
 <hr>
 
 <section class="sec" data-open="true">
- <h2 class="stog"><span class="snum">8</span>FY27 predicted year end<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">9</span>FY27 predicted year end<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <figure>
    <p class="fig-t">FY26 actual, FY27 predicted and FY27 budget</p>
@@ -828,7 +859,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 
 <hr>
 <section class="sec" data-open="true" id="projects">
- <h2 class="stog"><span class="snum">9</span>Potential projects<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">10</span>Potential projects<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede" id="pp-lede"></p>
   <div class="kpi4" id="pp-tiles" style="margin-top:0;margin-bottom:22px"></div>
@@ -844,8 +875,25 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
  </div>
 </section>
 <hr>
+<section class="sec" data-open="true" id="trk">
+ <h2 class="stog"><span class="snum">11</span>Jobs in progress<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <p class="lede" id="trk-lede"></p>
+  <div class="kpi4" id="trk-tiles" style="margin-top:0;margin-bottom:22px"></div>
+  <figure>
+   <p class="fig-t">Every job on the Invoicing Tracker, most still to come in first</p>
+   <p class="fig-s">Amounts include VAT, as the tracker keeps them. Jobs in dollars or pounds are turned into rand at the tracker's own rates. Costs are what the tracker has logged against the job.</p>
+   <div class="chips" id="trk-f" style="margin-bottom:14px">
+    <button class="chip on" data-v="open">Still money to come</button><button class="chip" data-v="all">All jobs</button>
+   </div>
+   <div id="t-trk"></div>
+   <p class="fig-s" id="trk-skip" style="margin-top:10px"></p>
+  </figure>
+ </div>
+</section>
+<hr>
 <section class="sec" data-open="true" id="runway">
- <h2 class="stog"><span class="snum">10</span>Runway<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">12</span>Runway<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede">How long the money lasts if nothing else comes in: what's in the bank, plus invoices and the jobs marked In, divided by what we spend each month. Tick what to count and move the spend sliders.</p>
   <div class="big-rw" id="rw-big"></div>
@@ -872,8 +920,32 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
  </div>
 </section>
 <hr>
+<section class="sec" data-open="true" id="software">
+ <h2 class="stog"><span class="snum">13</span>Software payments<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <p class="lede" id="sw-lede"></p>
+  <figure>
+   <p class="fig-t">Software due each month, in rand</p>
+   <p class="fig-s" id="sw-s"></p>
+   <div id="c-sw"></div>
+  </figure>
+  <div class="grid2" style="margin-top:20px">
+   <figure>
+    <p class="fig-t">The big ones</p>
+    <p class="fig-s">Every payment over R20,000 from this month on.</p>
+    <div id="t-swbig"></div>
+   </figure>
+   <figure>
+    <p class="fig-t">Not in the totals</p>
+    <p class="fig-s">Amounts the IT sheet doesn't have yet, and licences on hold or being dropped.</p>
+    <div id="t-swtbc"></div>
+   </figure>
+  </div>
+ </div>
+</section>
+<hr>
 <section class="sec" data-open="true" id="people">
- <h2 class="stog"><span class="snum">11</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">14</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede" id="p-lede"></p>
   <figure>
@@ -1846,6 +1918,141 @@ CHARTS.push(function(){
     C.map(k=>[(t[k]/t.tot*100).toFixed(1)+'%','']),[['100.0%','']])});
   arTab(host,['Customer'].concat(AR.cols.map(c=>c[1]),['Total']),rows);
 });
+
+
+/* ================= this month so far, chase list, bills, jobs in progress ================= */
+(function(){
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  const tile=(k,v,c)=>'<div class="tile"><p class="k">'+k+'</p><div class="v">'+v+'</div><p class="c">'+c+'</p></div>';
+  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const dd=s=>{if(!s)return '';const d=new Date(s+'T00:00:00');return d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'})+' '+d.getFullYear();};
+  const pc=(a,b)=>b?Math.round((a/b-1)*100):null;
+  const chg=(a,b)=>{const p=pc(a,b);return p===null?'':(p>=0?'+':'')+p+'%';};
+  if(D.ar) set('m-ar','Debtors at '+D.ar.asAt);
+
+  const M=D.mtd;
+  if(M){
+    const E=M.ent, ks=Object.keys(E);
+    const sum=f=>ks.reduce((a,k)=>a+f(E[k]),0);
+    const inc=sum(e=>e.inc), cost=sum(e=>e.cost), np=sum(e=>e.np);
+    const linc=sum(e=>e.ly.inc), lcost=sum(e=>e.ly.cost);
+    const days=new Date(M.to+'T00:00:00').getDate();
+    const mn=new Date(M.from+'T00:00:00').toLocaleString('en-GB',{month:'long'});
+    const bi=M.bud?M.bud.inc:0;
+    set('mtd-lede','From Xero, 1 to '+days+' '+mn+'. <b>'+fmtM2(inc)+'</b> invoiced so far, against <b>'+fmtM2(linc)+'</b> in the same days last year ('+chg(inc,linc)+').'
+      +(bi?' The budget for the whole of '+mn+' is <b>'+fmtM2(bi)+'</b>, so '+fmtM2(Math.max(bi-inc,0))+' more needs to be invoiced in the rest of the month to hit it.':'')
+      +' Costs look low because salaries, rent and management fees are only booked at month end'+(M.bud?': the budget has '+fmtM2(M.bud.cost)+' of costs for the month.':'.'));
+    set('mtd-tiles',
+      tile('Invoiced so far',fmtM2(inc),'CPT '+fmtM2(E.CPT.inc)+' · JHB '+fmtM2(E.JHB.inc))
+     +tile('Same days last year',fmtM2(linc),chg(inc,linc)+' on last year')
+     +tile('Costs booked so far',fmtM2(cost),'last year by now '+fmtM2(lcost))
+     +tile('Budget for the month',bi?fmtM2(bi):'—',bi?Math.round(inc/bi*100)+'% invoiced so far':''));
+    const merge=key=>{const m={};ks.forEach(k=>E[k][key].forEach(([n,a,b])=>{n=n.replace(/^Colour \/ Online$/,'Colour');const x=m[n]||(m[n]={n,a:0,b:0,c:0,j:0});x.a+=a;x.b+=b;if(k==='CPT')x.c+=a;else x.j+=a;}));return Object.values(m);};
+    const I=merge('income').filter(x=>x.a||x.b).sort((p,q)=>q.a-p.a);
+    set('mtd-s1','This year against the same '+days+' days last year, both companies.');
+    table(document.getElementById('t-mtdi'),['Line','CPT','JHB','So far','Last year'],
+      I.map(x=>[x.n,fmtT(x.c),fmtT(x.j),'<b>'+fmtT(x.a)+'</b>',fmtT(x.b)])
+      .concat([['<b>Total</b>',fmtT(E.CPT.inc),fmtT(E.JHB.inc),'<b>'+fmtT(inc)+'</b>',fmtT(linc)]]));
+    const C=merge('costs').filter(x=>Math.abs(x.a)>=1).sort((p,q)=>Math.abs(q.a)-Math.abs(p.a));
+    table(document.getElementById('t-mtdc'),['Account','So far','Last year'],
+      C.map(x=>[x.n,'<b>'+fmtT(x.a)+'</b>',fmtT(x.b)])
+      .concat([['<b>Total</b>','<b>'+fmtT(cost)+'</b>',fmtT(lcost)]]));
+  }
+
+  /* chase list: the tracker's notes, matched to Xero's unpaid invoices */
+  const T=D.trk||{};
+  const open={}; ((D.ar&&D.ar.inv)||[]).forEach(i=>open[i.inv]=i);
+  const ch=T.chase||[];
+  if(ch.length){
+    table(document.getElementById('t-chase'),['Client','Job','Invoice','Due','Tracker amount','Xero says still owed','Note'],
+      ch.map(c=>{const x=open[c.inv];return[esc(c.client.replace(/\d{4}\/\d+\/\d+$/,'')),esc(c.job),c.inv,dd(c.due),fmtT(c.amt),
+        x?'<b>'+fmtT(x.tot)+'</b>':'<span style="color:var(--ink-3)">not in Xero\'s unpaid list</span>',esc(c.note)];}));
+  } else set('t-chase','<p class="fig-s">No chase list in the tracker.</p>');
+
+  /* bills we owe */
+  const AP=D.ap;
+  if(AP){
+    set('ap-s','From Xero at '+AP.asAt+': '+fmtM2(AP.tot)+' in bills entered, '+fmtR(Math.round(AP.over))+' of it overdue. Most costs are paid straight from the bank rather than entered as bills, so this list is short.');
+    table(document.getElementById('t-ap'),['Company','Supplier','Bill date','Due','Amount','Overdue'],
+      AP.bills.map(b=>[b.ent,esc(b.sup),dd(b.d),dd(b.due),fmtT(b.tot),b.over?'<b>'+fmtT(b.over)+'</b>':'']));
+  }
+
+  /* jobs in progress, from the Invoicing Tracker */
+  const J=T.jobs||[];
+  if(J.length){
+    const togo=J.reduce((a,j)=>a+j.togo,0), tot=J.reduce((a,j)=>a+j.tot,0), cost=J.reduce((a,j)=>a+j.cost,0);
+    const nOpen=J.filter(j=>j.togo>1).length;
+    const xeroOwed=D.ar?D.ar.tot.tot:0;
+    set('trk-lede','From the Invoicing Tracker'+(T.pulled?', read '+dd(T.pulled):'')+'. Across '+J.length+' jobs the tracker has <b>'+fmtM2(togo)+'</b> still to come in. '
+      +'Part of that is already invoiced and sitting in what clients owe us (Xero has '+fmtM2(xeroOwed)+' unpaid in all), and the rest is invoices still to be sent. '
+      +'It overlaps with the jobs marked In on the lead list, so don\'t add the two together.');
+    set('trk-tiles',tile('Still to come in',fmtM2(togo),nOpen+' jobs with money outstanding')
+      +tile('Value of these jobs',fmtM2(tot),'everything the tracker lists, incl VAT')
+      +tile('Costs logged',fmtM2(cost),'against those jobs')
+      +tile('Biggest still to come',esc(J[0].job),fmtM2(J[0].togo)));
+    let F='open';
+    const draw=()=>{
+      const L=J.filter(j=>F==='all'||j.togo>1);
+      table(document.getElementById('t-trk'),['Job','JN','Job value','Received','Still to come in','Costs so far','Margin'],
+        L.map(j=>[esc(j.job)+(j.cur!=='ZAR'?' <span style="color:var(--ink-3)">(foreign)</span>':''),j.jn||'',fmtT(j.tot),fmtT(j.paid),
+          '<b>'+fmtT(j.togo)+'</b>',j.cost?fmtT(j.cost):'<span style="color:var(--ink-3)">none logged</span>',j.cost&&j.tot?Math.round(j.margin/j.tot*100)+'%':'']));
+    };
+    document.querySelectorAll('#trk-f .chip').forEach(b=>b.addEventListener('click',()=>{
+      F=b.dataset.v; document.querySelectorAll('#trk-f .chip').forEach(x=>x.classList.toggle('on',x===b)); draw();}));
+    draw();
+    if((T.skipped||[]).length) set('trk-skip','Not counted, because the tab has no working Summary block: '+T.skipped.map(esc).join(', ')+'.');
+  } else set('trk-lede','The Invoicing Tracker hasn\'t been read yet.');
+})();
+
+
+/* ================= software payments, from the IT team's payment schedule ================= */
+(function(){
+  const W=D.sw; if(!W)return;
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const lab=k=>MN[+k.slice(5)-1]+" '"+k.slice(2,4);
+  const dd=s=>{const d=new Date(s+'T00:00:00');return d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear();};
+  const today=(D.refreshed||W.pulled||'').slice(0,10)||new Date().toISOString().slice(0,10);
+  const m0=today.slice(0,7);
+  const M=W.months.filter(m=>m.k>=m0);
+  const bud=((D.ser2||[]).find(r=>r.k===m0)||{})['Subscription & Softwares']||0;
+  const toMar=M.filter(m=>m.k<='2027-03'), sMar=toMar.reduce((a,m)=>a+m.zar,0);
+  const peak=M.slice().sort((a,b)=>b.zar-a.zar)[0];
+  set('sw-lede','From the IT team\'s Software Licences &amp; Payment Schedule'+(W.pulled?', read '+dd(W.pulled):'')+'. Between now and March, <b>'+fmtM2(sMar)+'</b> of software is due. '
+    +'Most months are R40k to R70k of debit orders, but every three months the Foundry (Nuke) and FilmLight (Baselight) instalments land together, and the biggest month is <b>'+lab(peak.k)+' at '+fmtM2(peak.zar)+'</b>. '
+    +(bud?'For comparison, the budget allows '+fmtM2(bud)+' a month for software and subscriptions. ':'')
+    +'Foreign amounts are in rand at the sheet\'s own rates (US$1 = R'+W.fx.USD.toFixed(2)+', €1 = R'+W.fx.EUR.toFixed(2)+', £1 = R'+W.fx.GBP.toFixed(2)+').');
+  set('sw-s','Only payments with a known amount. Hover a bar to see what\'s in it.');
+  const host=document.getElementById('c-sw');
+  CHARTS.push(function(){
+    if(!host)return;
+    const Wd=940,PL=70,PR=20,PT=30,PB=40,H=300,BH=H-PB-PT;
+    const s=svg(host,Wd,H); s.classList.add('hoverable');
+    const mx=Math.max(...M.map(m=>m.zar),bud||0);
+    const bt=ticks(0,mx,5); const Y=v=>PT+BH*((bt.hi-v)/((bt.hi-bt.lo)||1));
+    bt.vals.forEach(v=>{s.appendChild(E('line',{x1:PL,y1:Y(v),x2:Wd-PR,y2:Y(v),class:'gl'}));txt(s,PL-10,Y(v)+4,fmtAx(v),'tl','end');});
+    const gw=(Wd-PL-PR)/M.length, bw=Math.min(44,gw*0.6);
+    M.forEach((m,i)=>{
+      const cx=PL+i*gw+gw/2;
+      const big=m.zar>=150000;
+      const b=vbar(s,cx-bw/2,Y(m.zar),bw,Y(0)-Y(m.zar),col(big?'--brand':'--s3'),3);
+      const items=W.pays.filter(p=>p.d.slice(0,7)===m.k).sort((a,b)=>b.zar-a.zar);
+      hook(b,'<b>'+lab(m.k)+' · '+fmtR(Math.round(m.zar))+'</b><br>'+items.slice(0,6).map(p=>esc(p.v)+' '+fmtR(Math.round(p.zar))).join('<br>')+(items.length>6?'<br><span class="r">and '+(items.length-6)+' smaller</span>':''));
+      txt(s,cx,Y(m.zar)-6,fmtAx(m.zar),'tl','middle');
+      txt(s,cx,H-18,lab(m.k),'tl','middle');
+    });
+    if(bud){const y=Y(bud);s.appendChild(E('line',{x1:PL,y1:y,x2:Wd-PR,y2:y,stroke:col('--ink-3'),'stroke-dasharray':'5 4','stroke-width':1.5}));
+      txt(s,Wd-PR,y-6,'Budget '+fmtAx(bud)+' a month','tl','end');}
+  });
+  const big=W.pays.filter(p=>p.d.slice(0,7)>=m0&&p.zar>=20000).sort((a,b)=>a.d<b.d?-1:1);
+  table(document.getElementById('t-swbig'),['Due','Vendor','What','Amount'],
+    big.map(p=>[dd(p.d),esc(p.v),esc(p.p),'<b>'+fmtT(Math.round(p.zar))+'</b>'+(p.cur!=='ZAR'?'<br><span style="color:var(--ink-3)">'+p.cur+' '+grp(p.amt)+'</span>':'')]));
+  const sk={};W.skip.forEach(p=>{const k=p.v+'|'+p.p;if(!sk[k])sk[k]=p;});
+  table(document.getElementById('t-swtbc'),['Vendor','What','Why'],
+    W.tbc.map(p=>[esc(p.v),esc(p.p),'Amount still to confirm'])
+    .concat(Object.values(sk).map(p=>[esc(p.v),esc(p.p),esc(p.st)+(p.zar?' ('+fmtR(Math.round(p.zar))+')':'')])));
+})();
 
 /* ================= footer ================= */
 document.getElementById('foot-note').innerHTML='The group is consolidated from two Xero organisations: Searle Street Post Production (Pty) Ltd trading as The Refinery, shown here as CPT, and The First Order (Pty) Ltd trading as The Refinery, shown as JHB. Both are reported on the Searle Street financial year, April to March, as a single group entity, so FY26 is the twelve months to 31 March 2026 and FY27 closes on 31 March 2027. All figures come from the monthly Xero profit and loss and balance sheet for each entity, pulled on 9 December 2026 into the group\u2019s own reporting workbooks. Every account in both ledgers is allocated to one of the nine categories the group uses. No new accounts appeared in this export, so the allocation is unchanged from the October pack; Admin Fees in The First Order stays in other fixed costs and is nil in every period. FY25 and FY26 reconcile to the October pack on every line. One consolidation adjustment has been made: April 2024 carried a R3,000,000 intercompany charge from Searle Street to The First Order, which appears as Sales revenue in CPT and Production Costs in JHB. Both legs are removed, so FY25 revenue and cost of sales are each R3,000,000 lower than the sum of the two ledgers and FY25 net profit is unchanged. Trailing periods end on the closing month, so trailing twelve months is '+D.tr12.win+' and trailing three months is '+D.tr3.win+'. Comparative periods start in April 2024 because the Searle Street export begins there. Cost of goods sold and gross profit are not shown: every cost category sits in one expense block beneath total income, and total income is revenue plus other income, which is the group\u2019s own rolled up layout. Cash on hand is the total bank line from each balance sheet, added without elimination, with the live position at 2 December 2026 taken from the group\u2019s own cash flow summary. Every month end bank balance to October agrees with the October pack. Since the October pack Xero has restated two earlier months by small amounts: CPT office expenses for May 2026 are R193 higher and JHB production costs for October 2026 are R312 lower, so October net profit is now R657,815 against R657,502 shown before; the current export is used throughout. The planning file carries two parallel budgets. Its Budget tab now carries salaries to March 2027 and agrees with the re-forecast for December to March; it is used for April to November, where it is the original budget that actual is measured against. The four remaining months come from its '+D.meta.budTab+' tab, which is the re-forecast: salaries run to March at R'+fmtN(D.ye.wage)+' a month and facility, staff, equipment and other fixed costs are updated. That tab backfills actuals over the elapsed months, which is why it is not used for them. No payroll restatement is applied this month. FY27 predicted is the eight months of actual to November plus those four re-forecast months, and nothing else. The four readings of December to March in section 4 all carry that same cost base; only revenue changes between them. Committed work is the Total Remaining (ZAR) column of the incoming revenue tab in the budget file, summed over the jobs marked In, R'+fmtN(D.pipe.commit)+', and spread evenly over the four months, with nothing assumed to convert. Kings of Durban (R3,000,000) and Stained Glass Telenovela The Royal Mistress (R2,700,000) are now marked In, against Bidding in the October pack, and make up most of that figure. No intercompany trading eliminations beyond the April 2024 item have been processed. Receivables are the two Xero Aged Receivables Detail reports at '+D.ar.asAt+', one for each entity, aged by due date in monthly periods. Current is what is not yet due, one month is up to a month overdue, two months the next, three months the one after that, and Xero\u2019s four months and older columns are added into a single four months and older column carrying R'+fmtN(D.ar.tot.p4p)+'. The October pack aged at 30 November on Xero\u2019s calendar month buckets; the two are close but not identical at the edges. The book is R'+fmtN(D.ar.tot.tot)+' across '+D.ar.n+' customers and '+D.ar.nInv+' open invoices. Xero\u2019s export gives no invoice line for balances in its older column, R171,436 in CPT and R87,030 in JHB. Those that match an old invoice in the October pack (Denzel Alpha Studios, Reuben Odanga, KAE Dear Sis Dolly) are placed in that invoice\u2019s month; the rest is currency revaluation on open foreign invoices (Into Deep Limited R62,178, Lindt R983, Good Problem less R628) and is spread over that customer\u2019s open invoices, so every rand is attributed to a month and a bucket. The JHB book carries R23,644 owed by Searle Street, which is intercompany and would eliminate on consolidation against a matching payable in CPT; it is left in because the matching payable has not been confirmed, and it is 0.9% of the book. Invoiced value a month comes from the two account transaction ledgers, approved invoices posted to accounts receivable, gross of value added tax, so invoiced and outstanding sit on the same basis. Invoices deleted or voided in Xero since the October pack drop out of earlier months, which moves September to November slightly. The ledgers and the ageing both run to 9 December, so December is a part month and is marked as in progress. Every chart has a data table beneath it.';

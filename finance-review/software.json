@@ -1,0 +1,2733 @@
+{
+ "pulled": "2026-12-19",
+ "fx": {
+  "ZAR": 1.0,
+  "USD": 17.4,
+  "EUR": 18.92,
+  "GBP": 22.67
+ },
+ "pays": [
+  {
+   "d": "2026-11-01",
+   "v": "Foundry",
+   "p": "Nuke maintenance and subscriptions (annual cycle)",
+   "amt": 10102.5,
+   "cur": "USD",
+   "st": "Paid",
+   "zar": 175783.5
+  },
+  {
+   "d": "2026-11-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 438.0
+  },
+  {
+   "d": "2026-11-03",
+   "v": "Ftrack (Backlight)",
+   "p": "Ftrack / Backlight monthly invoice",
+   "amt": 2244.84,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 2244.84
+  },
+  {
+   "d": "2026-11-03",
+   "v": "Ftrack (Backlight)",
+   "p": "Ftrack / Backlight monthly invoice",
+   "amt": 897.94,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 897.94
+  },
+  {
+   "d": "2026-11-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 438.0
+  },
+  {
+   "d": "2026-11-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 290.85
+  },
+  {
+   "d": "2026-11-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 658.0
+  },
+  {
+   "d": "2026-11-11",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Paid",
+   "zar": 3727.24
+  },
+  {
+   "d": "2026-11-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 11814.0
+  },
+  {
+   "d": "2026-11-12",
+   "v": "Ftrack (Backlight)",
+   "p": "Ftrack / Backlight monthly invoice",
+   "amt": 991.3,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 991.3
+  },
+  {
+   "d": "2026-11-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 129.57
+  },
+  {
+   "d": "2026-11-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 1297.0
+  },
+  {
+   "d": "2026-11-14",
+   "v": "Mailchimp",
+   "p": "Mailchimp",
+   "amt": 1009.93,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 1009.93
+  },
+  {
+   "d": "2026-11-15",
+   "v": "FilmLight",
+   "p": "Baselight User Support",
+   "amt": 1600.0,
+   "cur": "GBP",
+   "st": "Paid",
+   "zar": 36272.0
+  },
+  {
+   "d": "2026-11-18",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1144.13,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 1144.13
+  },
+  {
+   "d": "2026-11-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 438.0
+  },
+  {
+   "d": "2026-11-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 438.0
+  },
+  {
+   "d": "2026-11-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 9231.76,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 9231.76
+  },
+  {
+   "d": "2026-11-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 303.82
+  },
+  {
+   "d": "2026-11-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 2990.0
+  },
+  {
+   "d": "2026-11-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 990.0
+  },
+  {
+   "d": "2026-11-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Paid",
+   "zar": 3727.24
+  },
+  {
+   "d": "2026-11-24",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Paid",
+   "zar": 696.0
+  },
+  {
+   "d": "2026-11-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Paid",
+   "zar": 724.04
+  },
+  {
+   "d": "2026-12-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2026-12-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2026-12-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2026-12-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2026-12-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2026-12-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2026-12-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2026-12-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2026-12-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2026-12-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2026-12-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2026-12-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2026-12-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2026-12-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2026-12-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2026-12-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2026-12-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2026-12-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-01-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-01-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-01-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-01-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-01-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-01-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-01-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-01-15",
+   "v": "Lucid Software Inc.",
+   "p": "Lucid (Lucidchart/Lucid suite \u2014 not LucidLink)",
+   "amt": 6106.28,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 6106.28
+  },
+  {
+   "d": "2027-01-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-01-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-01-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-01-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-01-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-01-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-01-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-01-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-01-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-01-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-01-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-01-29",
+   "v": "KitBash3D",
+   "p": "KitBash 3D annual",
+   "amt": 1188.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 20671.2
+  },
+  {
+   "d": "2027-02-01",
+   "v": "Foundry",
+   "p": "Nuke maintenance and subscriptions (annual cycle)",
+   "amt": 10102.5,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 175783.5
+  },
+  {
+   "d": "2027-02-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-02-04",
+   "v": "Foundry",
+   "p": "NukeX Annual Subscription floating RLM",
+   "amt": 5219.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 90810.6
+  },
+  {
+   "d": "2027-02-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-02-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-02-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-02-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-02-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-02-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-02-15",
+   "v": "FilmLight",
+   "p": "Baselight User Support",
+   "amt": 1600.0,
+   "cur": "GBP",
+   "st": "Upcoming",
+   "zar": 36272.0
+  },
+  {
+   "d": "2027-02-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-02-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-02-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-02-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-02-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-02-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-02-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-02-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-02-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-02-24",
+   "v": "Touchvision Solutions (Mocha)",
+   "p": "Mocha Pro",
+   "amt": 43312.5,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 43312.5
+  },
+  {
+   "d": "2027-02-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-02-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-02-27",
+   "v": "Action VFX",
+   "p": "Action VFX",
+   "amt": 4921.59,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 4921.59
+  },
+  {
+   "d": "2027-03-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-03-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-03-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-03-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-03-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-03-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-03-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-03-13",
+   "v": "ColourlabAI",
+   "p": "Colourlab AI",
+   "amt": 3362.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 3362.82
+  },
+  {
+   "d": "2027-03-13",
+   "v": "Waves",
+   "p": "Waves plugins",
+   "amt": 4203.35,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 4203.35
+  },
+  {
+   "d": "2027-03-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-03-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-03-19",
+   "v": "Louper",
+   "p": "Louper (quarterly; monthly cost USD 308)",
+   "amt": 924.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 16077.6
+  },
+  {
+   "d": "2027-03-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-03-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-03-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-03-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-03-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-03-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-03-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-03-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-03-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-04-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-04-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-04-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-04-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-04-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-04-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-04-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-04-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-04-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-04-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-04-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-04-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-04-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-04-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-04-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-04-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-04-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-04-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-05-01",
+   "v": "Foundry",
+   "p": "Nuke maintenance and subscriptions (annual cycle)",
+   "amt": 10102.5,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 175783.5
+  },
+  {
+   "d": "2027-05-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-05-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-05-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-05-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-05-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-05-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-05-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-05-15",
+   "v": "FilmLight",
+   "p": "Baselight User Support",
+   "amt": 1600.0,
+   "cur": "GBP",
+   "st": "Upcoming",
+   "zar": 36272.0
+  },
+  {
+   "d": "2027-05-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-05-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-05-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-05-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-05-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-05-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-05-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-05-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-05-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-05-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-05-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-05-31",
+   "v": "KeenTools",
+   "p": "KeenTools",
+   "amt": 1148.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 21720.16
+  },
+  {
+   "d": "2027-06-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-06-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-06-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-06-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-06-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-06-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-06-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-06-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-06-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-06-19",
+   "v": "Louper",
+   "p": "Louper (quarterly; monthly cost USD 308)",
+   "amt": 924.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 16077.6
+  },
+  {
+   "d": "2027-06-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-06-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-06-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-06-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-06-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-06-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-06-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-06-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-06-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-07-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-07-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-07-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-07-10",
+   "v": "Mediafour",
+   "p": "Mediafour",
+   "amt": 2188.33,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2188.33
+  },
+  {
+   "d": "2027-07-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-07-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-07-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-07-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-07-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-07-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-07-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-07-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-07-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-07-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-07-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-07-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-07-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-07-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-07-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-08-01",
+   "v": "Foundry",
+   "p": "Nuke maintenance and subscriptions (annual cycle)",
+   "amt": 10102.5,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 175783.5
+  },
+  {
+   "d": "2027-08-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-08-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-08-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-08-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-08-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-08-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-08-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-08-15",
+   "v": "FilmLight",
+   "p": "Baselight User Support",
+   "amt": 1600.0,
+   "cur": "GBP",
+   "st": "Upcoming",
+   "zar": 36272.0
+  },
+  {
+   "d": "2027-08-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-08-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-08-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-08-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-08-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-08-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-08-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-08-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-08-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-08-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-08-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-09-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-09-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-09-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-09-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-09-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-09-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-09-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-09-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-09-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-09-19",
+   "v": "Louper",
+   "p": "Louper (quarterly; monthly cost USD 308)",
+   "amt": 924.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 16077.6
+  },
+  {
+   "d": "2027-09-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-09-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-09-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-09-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-09-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-09-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-09-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-09-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-09-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-10-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-10-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-10-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-10-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-10-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-10-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-10-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-10-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-10-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-10-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-10-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-10-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-10-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-10-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-10-20",
+   "v": "SideFX",
+   "p": "Houdini Core Local Access License 1 Year Rental",
+   "amt": 2195.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 38193.0
+  },
+  {
+   "d": "2027-10-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-10-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-10-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-10-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-11-01",
+   "v": "Foundry",
+   "p": "Nuke maintenance and subscriptions (annual cycle)",
+   "amt": 10102.5,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 175783.5
+  },
+  {
+   "d": "2027-11-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-11-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-11-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-11-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-11-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-11-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-11-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-11-15",
+   "v": "FilmLight",
+   "p": "Baselight User Support",
+   "amt": 1600.0,
+   "cur": "GBP",
+   "st": "Upcoming",
+   "zar": 36272.0
+  },
+  {
+   "d": "2027-11-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-11-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-11-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-11-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-11-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-11-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-11-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-11-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-11-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-11-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-11-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-12-03",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-12-06",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line)",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-12-07",
+   "v": "Zoom",
+   "p": "Zoom Video Communications",
+   "amt": 290.85,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 290.85
+  },
+  {
+   "d": "2027-12-11",
+   "v": "Adobe",
+   "p": "Adobe subscription (R658 line)",
+   "amt": 658.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 658.0
+  },
+  {
+   "d": "2027-12-12",
+   "v": "Adobe",
+   "p": "Adobe Creative Cloud / team suites",
+   "amt": 11814.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 11814.0
+  },
+  {
+   "d": "2027-12-12",
+   "v": "OpenAI",
+   "p": "OpenAI subscription",
+   "amt": 129.57,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 129.57
+  },
+  {
+   "d": "2027-12-13",
+   "v": "Adobe",
+   "p": "Adobe subscription (R1,297 line)",
+   "amt": 1297.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1297.0
+  },
+  {
+   "d": "2027-12-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 first of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-12-19",
+   "v": "Adobe",
+   "p": "Individual / Acrobat-type seat (R438 line) \u2014 second of two same-day charges",
+   "amt": 438.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 438.0
+  },
+  {
+   "d": "2027-12-19",
+   "v": "Louper",
+   "p": "Louper (quarterly; monthly cost USD 308)",
+   "amt": 924.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 16077.6
+  },
+  {
+   "d": "2027-12-19",
+   "v": "Reemo",
+   "p": "Reemo monthly subscription",
+   "amt": 552.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 10443.84
+  },
+  {
+   "d": "2027-12-19",
+   "v": "Soundly AS",
+   "p": "Soundly",
+   "amt": 303.82,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 303.82
+  },
+  {
+   "d": "2027-12-19",
+   "v": "Xero South Africa",
+   "p": "Xero (observed account)",
+   "amt": 1004.31,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 1004.31
+  },
+  {
+   "d": "2027-12-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R2,990 line)",
+   "amt": 2990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 2990.0
+  },
+  {
+   "d": "2027-12-20",
+   "v": "Civitas Network",
+   "p": "Civitas (R990 line)",
+   "amt": 990.0,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 990.0
+  },
+  {
+   "d": "2027-12-23",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 1 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  },
+  {
+   "d": "2027-12-23",
+   "v": "Snipe-IT",
+   "p": "Snipe-IT monthly subscription",
+   "amt": 40.0,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": 696.0
+  },
+  {
+   "d": "2027-12-25",
+   "v": "Simple Pay",
+   "p": "Simple Pay payroll",
+   "amt": 724.04,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": 724.04
+  },
+  {
+   "d": "2027-12-26",
+   "v": "Schneider & Sassenberg (3Dequalizer)",
+   "p": "3Dequalizer (charge 2 of 2)",
+   "amt": 197.0,
+   "cur": "EUR",
+   "st": "Upcoming",
+   "zar": 3727.24
+  }
+ ],
+ "months": [
+  {
+   "k": "2026-11",
+   "zar": 256675.16,
+   "n": 24
+  },
+  {
+   "k": "2026-12",
+   "zar": 40547.91,
+   "n": 18
+  },
+  {
+   "k": "2027-01",
+   "zar": 67325.39,
+   "n": 20
+  },
+  {
+   "k": "2027-02",
+   "zar": 391648.1,
+   "n": 23
+  },
+  {
+   "k": "2027-03",
+   "zar": 64191.68,
+   "n": 21
+  },
+  {
+   "k": "2027-04",
+   "zar": 40547.91,
+   "n": 18
+  },
+  {
+   "k": "2027-05",
+   "zar": 274323.57,
+   "n": 21
+  },
+  {
+   "k": "2027-06",
+   "zar": 56625.51,
+   "n": 19
+  },
+  {
+   "k": "2027-07",
+   "zar": 42736.24,
+   "n": 19
+  },
+  {
+   "k": "2027-08",
+   "zar": 252603.41,
+   "n": 20
+  },
+  {
+   "k": "2027-09",
+   "zar": 56625.51,
+   "n": 19
+  },
+  {
+   "k": "2027-10",
+   "zar": 78740.91,
+   "n": 19
+  },
+  {
+   "k": "2027-11",
+   "zar": 252603.41,
+   "n": 20
+  },
+  {
+   "k": "2027-12",
+   "zar": 56625.51,
+   "n": 19
+  }
+ ],
+ "tbc": [
+  {
+   "d": "2026-11-17",
+   "v": "Frame.io",
+   "p": "Frame.io subscription",
+   "amt": null,
+   "cur": "USD",
+   "st": "Paid",
+   "zar": null
+  },
+  {
+   "d": "2026-12-02",
+   "v": "Ftrack (Backlight)",
+   "p": "Ftrack monthly invoices (combined reminder)",
+   "amt": null,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": null
+  },
+  {
+   "d": "2026-12-03",
+   "v": "Avid (Digital River / Dri* Avid Tech)",
+   "p": "Avid subscriptions (multiple charges)",
+   "amt": null,
+   "cur": "ZAR",
+   "st": "Upcoming",
+   "zar": null
+  },
+  {
+   "d": "2027-01-15",
+   "v": "Foundry",
+   "p": "Nuke Render Annual Subscription floating RLM (x5)",
+   "amt": null,
+   "cur": "USD",
+   "st": "Upcoming",
+   "zar": null
+  }
+ ],
+ "skip": [
+  {
+   "d": "2026-12-11",
+   "v": "SideFX",
+   "p": "Houdini FX Local Access License 1 Year Rental",
+   "amt": 5480.0,
+   "cur": "USD",
+   "st": "On hold",
+   "zar": 95352.0
+  },
+  {
+   "d": "2026-12-12",
+   "v": "Ftrack (Backlight)",
+   "p": "Ftrack annual licence",
+   "amt": null,
+   "cur": "USD",
+   "st": "Not renewing",
+   "zar": null
+  },
+  {
+   "d": "2026-12-19",
+   "v": "Louper",
+   "p": "Louper (quarterly; monthly cost USD 308)",
+   "amt": 924.0,
+   "cur": "USD",
+   "st": "On hold",
+   "zar": 16077.6
+  },
+  {
+   "d": "2026-12-31",
+   "v": "Autodesk",
+   "p": "Maya",
+   "amt": null,
+   "cur": "ZAR",
+   "st": "On hold",
+   "zar": null
+  },
+  {
+   "d": "2027-01-16",
+   "v": "Farmerswife",
+   "p": "Farmerswife scheduling software",
+   "amt": 266588.79,
+   "cur": "ZAR",
+   "st": "Not renewing",
+   "zar": 266588.79
+  },
+  {
+   "d": "2027-01-31",
+   "v": "Autodesk",
+   "p": "Maya",
+   "amt": null,
+   "cur": "ZAR",
+   "st": "On hold",
+   "zar": null
+  },
+  {
+   "d": "2027-03-05",
+   "v": "Animbot",
+   "p": "Animbot",
+   "amt": 2426.9,
+   "cur": "ZAR",
+   "st": "No longer used",
+   "zar": 2426.9
+  },
+  {
+   "d": "2027-05-31",
+   "v": "Autodesk",
+   "p": "Flame",
+   "amt": 98650.35,
+   "cur": "ZAR",
+   "st": "No longer used",
+   "zar": 98650.35
+  },
+  {
+   "d": "2027-06-09",
+   "v": "Avid (via Harambe Technologies)",
+   "p": "Nexis F2 ExpertPlus hardware SLA",
+   "amt": 177039.28,
+   "cur": "ZAR",
+   "st": "Not renewing",
+   "zar": 177039.28
+  },
+  {
+   "d": "2027-12-11",
+   "v": "SideFX",
+   "p": "Houdini FX Local Access License 1 Year Rental",
+   "amt": 5480.0,
+   "cur": "USD",
+   "st": "On hold",
+   "zar": 95352.0
+  }
+ ]
+}

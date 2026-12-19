@@ -8,9 +8,12 @@ Reads:
   jobs.json    incoming revenue, from tools/sheet_import.py
   budget.json  budget and salaries, from tools/sheet_import.py
   cash.json    today's bank balances from Xero
+  tracker.json the Invoicing Tracker, from tools/tracker_import.py (optional)
+  software.json the software payment schedule, from tools/software_import.py (optional)
 """
 import datetime as dt
 import json
+import os
 
 PRE = "const D="
 
@@ -69,6 +72,10 @@ def main():
     D["budNet"] = bud["budNet"]
     D["refreshed"] = dt.date.today().isoformat()
 
+    if os.path.exists("software.json"):
+        D["sw"] = json.load(open("software.json"))
+    if os.path.exists("tracker.json"):
+        D["trk"] = json.load(open("tracker.json"))
     open("data.js", "w").write(PRE + json.dumps(D, separators=(",", ":")) + ";\n")
     print("In", commit, "Bidding", by.get("Bidding"), "cash", tot, "commit FY np",
           [s["fy"]["np"] for s in ye["sc"] if s["k"] == "commit"])
