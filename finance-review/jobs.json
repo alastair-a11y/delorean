@@ -1,378 +1,297 @@
 {
- "source": "The Refinery Budget FY27 & 28, Incoming Revenue tab",
+ "source": "The Refinery Budget FY27 & 28, Incoming Revenue tab (top block)",
  "pulled": "2026-12-19",
- "sched": [
+ "summary": [
   {
-   "n": "Bisesero sound",
-   "m": {
-    "2026-11": 450000,
-    "2026-12": 125000
-   },
-   "e": "cpt"
+   "n": "In",
+   "v": 24430000.0
   },
   {
-   "n": "Bisesero pic",
-   "m": {
-    "2026-11": 450000,
-    "2026-12": 125000,
-    "2027-01": 250000,
-    "2027-02": 250000,
-    "2027-07": 130000,
-    "2027-08": 130000,
-    "2027-09": 130000
-   },
-   "e": "cpt"
+   "n": "Bidding",
+   "v": 63114500.0
   },
   {
-   "n": "Sky Nines",
-   "m": {
-    "2026-11": 900000,
-    "2026-12": 444000,
-    "2027-01": 500000
-   },
-   "e": ""
+   "n": "Unlikely",
+   "v": 0.0
   },
   {
-   "n": "Lukas",
-   "m": {
-    "2026-11": 130000,
-    "2026-12": 130000,
-    "2027-01": 130000,
-    "2027-02": 130000,
-    "2027-03": 130000,
-    "2027-04": 130000,
-    "2027-05": 130000,
-    "2027-06": 130000
-   },
-   "e": ""
-  },
-  {
-   "n": "Neighbour",
-   "m": {
-    "2026-11": 135000,
-    "2026-12": 135000,
-    "2027-01": 150000,
-    "2027-05": 1700000
-   },
-   "e": ""
-  },
-  {
-   "n": "HVM",
-   "m": {
-    "2026-11": 85000,
-    "2026-12": 85000
-   },
-   "e": ""
-  },
-  {
-   "n": "Beneath",
-   "m": {
-    "2026-11": 200000,
-    "2026-12": 200000,
-    "2027-01": 200000,
-    "2027-02": 200000,
-    "2027-03": 100000
-   },
-   "e": "cpt"
-  },
-  {
-   "n": "Dani",
-   "m": {
-    "2026-11": 70000
-   },
-   "e": ""
-  },
-  {
-   "n": "BB SABC",
-   "m": {
-    "2026-12": 170000
-   },
-   "e": ""
-  },
-  {
-   "n": "Cecilia",
-   "m": {
-    "2026-11": 150000,
-    "2026-12": 150000
-   },
-   "e": ""
-  },
-  {
-   "n": "Dischem",
-   "m": {
-    "2026-10": 77000,
-    "2026-11": 77000
-   },
-   "e": ""
-  },
-  {
-   "n": "Rent",
-   "m": {
-    "2026-11": 50000,
-    "2026-12": 50000,
-    "2027-01": 50000,
-    "2027-02": 50000,
-    "2027-03": 50000
-   },
-   "e": ""
-  },
-  {
-   "n": "Sundowns",
-   "m": {
-    "2026-11": 150000
-   },
-   "e": ""
-  },
-  {
-   "n": "Vigil Aunties",
-   "m": {
-    "2027-01": 200000,
-    "2027-02": 200000,
-    "2027-03": 200000
-   },
-   "e": ""
-  },
-  {
-   "n": "Vlokkie",
-   "m": {
-    "2027-01": 600000,
-    "2027-02": 600000
-   },
-   "e": ""
-  },
-  {
-   "n": "SkyForce",
-   "m": {
-    "2026-11": 100000
-   },
-   "e": ""
-  },
-  {
-   "n": "ABSA",
-   "m": {
-    "2026-12": 50000
-   },
-   "e": ""
-  },
-  {
-   "n": "Netflix Edit",
-   "m": {
-    "2026-11": 171000,
-    "2026-12": 171000,
-    "2027-01": 171000,
-    "2027-02": 171000
-   },
-   "e": ""
-  },
-  {
-   "n": "Misc",
-   "m": {
-    "2026-11": 50000,
-    "2026-12": 50000,
-    "2027-01": 50000,
-    "2027-02": 50000,
-    "2027-03": 20000,
-    "2027-07": 1700000
-   },
-   "e": ""
-  },
-  {
-   "n": "Strong Island",
-   "m": {
-    "2027-05": 3000000
-   },
-   "e": ""
-  },
-  {
-   "n": "Sticky",
-   "m": {
-    "2027-04": 750000,
-    "2027-05": 750000
-   },
-   "e": ""
-  },
-  {
-   "n": "Runz",
-   "m": {
-    "2027-01": 100000
-   },
-   "e": ""
-  },
-  {
-   "n": "Marked 2",
-   "m": {
-    "2027-07": 1800000
-   },
-   "e": ""
+   "n": "Not Bid Yet",
+   "v": 0.0
   }
  ],
- "won": [
+ "invoiced": [
+  {
+   "n": "JHB Invoices",
+   "st": "In",
+   "v": 270000.0
+  },
+  {
+   "n": "CT Invoices",
+   "st": "In",
+   "v": 2500000.0
+  },
+  {
+   "n": "Approved Invoices",
+   "st": "In",
+   "v": 3200000.0
+  },
+  {
+   "n": "Draft Invoices CT",
+   "st": "In",
+   "v": 2800000.0
+  },
+  {
+   "n": "JHB Bank",
+   "st": "",
+   "v": 3787000.0
+  },
+  {
+   "n": "CPT Bank",
+   "st": "",
+   "v": 2132000.0
+  },
+  {
+   "n": "DEBTORS",
+   "st": "In",
+   "v": -2000000.0
+  },
+  {
+   "n": "Bank Total",
+   "st": "In",
+   "v": 5500000.0
+  }
+ ],
+ "jobs": [
   {
    "n": "Warpath",
+   "st": "In",
    "v": 910000.0,
    "note": "",
    "e": ""
   },
   {
+   "n": "SkyForce",
+   "st": "In",
+   "v": 100000.0,
+   "note": "",
+   "e": ""
+  },
+  {
+   "n": "Rent",
+   "st": "In",
+   "v": 250000.0,
+   "note": "",
+   "e": ""
+  },
+  {
+   "n": "Vlokkie VFX",
+   "st": "In",
+   "v": 250000.0,
+   "note": "",
+   "e": ""
+  },
+  {
+   "n": "Lukas Job",
+   "st": "In",
+   "v": 198000.0,
+   "note": "",
+   "e": ""
+  },
+  {
+   "n": "Sundowns Socials",
+   "st": "In",
+   "v": 150000.0,
+   "note": "",
+   "e": ""
+  },
+  {
+   "n": "Cecilia",
+   "st": "In",
+   "v": 100000.0,
+   "note": "",
+   "e": ""
+  },
+  {
    "n": "Night Garden",
+   "st": "In",
    "v": 32000.0,
    "note": "",
    "e": ""
   },
   {
+   "n": "ABSA",
+   "st": "In",
+   "v": 30000.0,
+   "note": "",
+   "e": ""
+  },
+  {
    "n": "Homing Song",
+   "st": "In",
    "v": 300000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Heaven's Gate Crashes",
+   "st": "In",
    "v": 1500000.0,
    "note": "soft confirm",
    "e": ""
   },
   {
-   "n": "Kings of Durban",
-   "v": 5800000.0,
-   "note": "Followed Up soft confirm",
-   "e": ""
-  },
-  {
-   "n": "Stained Glass Telenovela The Royal Mistress",
-   "v": 2700000.0,
-   "note": "Followed Up soft confirm",
-   "e": ""
-  }
- ],
- "bid": [
-  {
    "n": "2Prod",
+   "st": "Bidding",
    "v": 4800000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Chronos",
+   "st": "Bidding",
    "v": 1000000.0,
    "note": "Followed Up",
    "e": ""
   },
   {
    "n": "Mto Job",
+   "st": "Bidding",
    "v": 400000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Scholars",
+   "st": "Bidding",
    "v": 900000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Cremer 1",
+   "st": "Bidding",
    "v": 2800000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Cremer 2",
+   "st": "Bidding",
    "v": 2800000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Durbanites",
+   "st": "Bidding",
    "v": 2000000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Repins",
+   "st": "Bidding",
    "v": 4000000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "SkyForce",
+   "st": "Bidding",
    "v": 2500000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Patrick Job",
+   "st": "Bidding",
    "v": 752000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Tshedza Pictures",
+   "st": "Bidding",
    "v": 2500000.0,
    "note": "Followed Up",
    "e": ""
   },
   {
    "n": "Tshedza Pictures VFX",
+   "st": "Bidding",
    "v": 4000000.0,
    "note": "Followed Up",
    "e": ""
   },
   {
    "n": "Mariki SABC Stellies",
+   "st": "Bidding",
    "v": 6000000.0,
    "note": "Followed Up Unlikely",
    "e": ""
   },
   {
+   "n": "Kings of Durban",
+   "st": "In",
+   "v": 5800000.0,
+   "note": "Followed Up soft confirm",
+   "e": ""
+  },
+  {
+   "n": "Stained Glass Telenovela The Royal Mistress",
+   "st": "In",
+   "v": 2700000.0,
+   "note": "Followed Up soft confirm",
+   "e": ""
+  },
+  {
    "n": "Netflix Interns",
+   "st": "Bidding",
    "v": 600000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Neil/Joel Movie Quote",
+   "st": "Bidding",
    "v": 10000000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Black Spartans",
+   "st": "Bidding",
    "v": 9170000.0,
    "note": "Rebate $131000",
    "e": ""
   },
   {
    "n": "Graham Reality",
+   "st": "Bidding",
    "v": 2300000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Ofay",
+   "st": "Bidding",
    "v": 3692500.0,
    "note": "Rebate $52000",
    "e": ""
   },
   {
    "n": "Graeme LG",
+   "st": "Bidding",
    "v": 1200000.0,
    "note": "",
    "e": ""
   },
   {
    "n": "Kyle 3",
+   "st": "Bidding",
    "v": 1700000.0,
    "note": "early days",
    "e": ""
   }
- ],
- "dup": [
-  "SkyForce",
-  "Rent",
-  "Vlokkie VFX",
-  "Lukas Job",
-  "Sundowns Socials",
-  "Cecilia",
-  "ABSA"
  ]
 }

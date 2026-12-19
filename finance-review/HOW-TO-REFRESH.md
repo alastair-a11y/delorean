@@ -1,40 +1,34 @@
 # Refreshing the money check
 
-The page (`index.html` + `app.js`) never needs editing for a refresh. All the numbers live in two files:
+The page is Performance Factory's FY27 group review layout in black and gold, plus
+year-end sliders, a salaries section and a separate incoming jobs page.
 
-| File | What's in it | Where it comes from |
-|---|---|---|
-| `data.json` | Monthly and quarterly P&L, month-end and weekly cash, debtors, payables, December so far, recurring invoices | Xero, both companies (Cape Town and Johannesburg) |
-| `jobs.json` | Incoming jobs: scheduled cash, won jobs, bids | The **Incoming Revenue** tab of *The Refinery Budget FY27 & 28* |
+Files that go into the artifact:
 
-## The easy way
+- `index.html`: the main page (layout only, no numbers)
+- `jobs.html`: the incoming jobs page, with a slider per job and CT/JHB buttons
+- `data.js`: every number the two pages show
+- `logo.png`: The Refinery logo in gold
 
-Open a Claude session on this repo and say **"refresh the dashboard"**. Claude re-pulls Xero for both companies, downloads the budget sheet, rebuilds both files and republishes the page.
+## Daily: incoming jobs from the budget sheet
 
-## Jobs only (no Xero needed)
+Incoming revenue only ever comes from the top block of the **Incoming Revenue** tab
+(Lead List Summary, Invoiced, and the Studio / Job Name / Status / Total Remaining list).
+Nothing else in the sheet feeds the forecast.
 
-1. Download the budget sheet from Google Sheets as .xlsx.
-2. Run:
+1. Download the budget sheet as .xlsx (Google Drive export).
+2. `python3 -I tools/sheet_import.py "<the xlsx>" .` writes `jobs.json` and `budget.json`.
+3. Put today's bank balances from Xero (cash position report, both companies) in `cash.json`.
+4. `python3 -I tools/refresh_data.py` folds all three into `data.js`.
+5. Republish index.html, jobs.html, data.js and logo.png.
 
-```bash
-python3 -I finance-review/tools/sheet_jobs.py "The Refinery Budget FY27 & 28.xlsx" > finance-review/jobs.json
-```
+## Monthly: actuals
 
-3. Republish the artifact with the new `jobs.json`.
+The monthly actuals, budget against actual and receivables in `data.js` are Performance
+Factory's figures to 30 November 2026. They match Xero to the rand every month from
+April 2025 to September 2026. October and November have since moved in Xero (about
+R460k better for the year so far). Re-pulling those from Xero means rebuilding the
+per-account monthly figures in `data.js`.
 
-Slider settings on the jobs page are kept in each person's browser, matched by job name, so they survive a refresh. A renamed job starts again from its default chance.
-
-## What a Xero refresh pulls
-
-For each company (Cape Town `70d7ae1b-…`, Johannesburg `76bec4bd-…`):
-
-- Profit and loss for each closed month since April 2025, plus FY24 and FY25 by quarter
-- Profit and loss for this month so far, against the same days last year
-- Cash position at each month end and each Saturday for the last seven weeks
-- Balance sheet for the last two weeks (to explain big cash moves, such as loan repayments)
-- Aged receivables (every unpaid invoice) and aged payables
-- Top customers this financial year
-- Repeating invoices and bills
-- Johannesburg invoices to Searle Street (billing between the companies, taken out of group totals)
-
-When the financial year rolls over (1 April 2027), the month lists in `data.json` move on a year and `FYEND` in `app.js` changes to `2028-03`.
+`tools/make_page.py` is the one-off script that turned Performance Factory's HTML into
+`index.html` (gold theme, logo, sliders, salaries). Only needed if they send a new template.

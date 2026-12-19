@@ -1,391 +1,1751 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Refinery FY27 money check</title>
-<meta name="claude:search" content="A plain-English finance dashboard for a post-production studio group with Cape Town and Johannesburg companies, built from its Xero accounts and its budget sheet, in black and gold with a wolf mark. It shows December so far, a 13-week cash forecast, where cash went week by week, revenue and profit against last year, costs, who owes money and a year-end predictor. A separate incoming-jobs page has a slider per job for chance of landing and timing, feeding the forecast.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;
- --gold:#D4AF37;--gold2:#F1D77A;--brand:#D4AF37;--band:#000;
- --bg:#0B0B0C;--bg2:#141416;--bg3:#1F1F23;
- --ink:#F4EFE3;--ink2:#C9C2B1;--ink3:#948C7A;
- --rule:#2A2A2F;--grid:#2A2A2F;
- --last:#5F5333;--out:#8FA6C0;--job:#8C7428;--bidc:#4A4434;
- --good:#62C49E;--warn:#E8954A;--bad:#F07C6E}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Urbanist,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.w{max-width:1160px;margin:0 auto;padding:0 20px}
-header{background:var(--band);border-bottom:2px solid var(--gold);padding:22px 0 30px;background-image:radial-gradient(ellipse 70% 90% at 88% 0%,rgba(212,175,55,.16),transparent 70%)}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--gold);text-decoration:none}
-.brand svg{width:46px;height:46px;flex:none}
-.brand b{display:block;font-size:20px;font-weight:900;letter-spacing:.02em;line-height:1}
-.brand span{display:block;font-size:13px;color:var(--ink3);font-weight:600;margin-top:3px}
-.ent{display:flex;flex-wrap:wrap;gap:8px}
-.ent button{background:transparent;color:var(--ink);border-color:#3A3527}
-.ent button[aria-pressed=true]{background:var(--gold);color:#000;border-color:var(--gold)}
-header .who{font-size:14px;color:var(--ink3);margin:0 0 12px;font-weight:600}
-h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.02em;max-width:22ch;color:var(--ink)}
-header .sub{font-size:18px;color:var(--ink2);margin:0 0 26px;max-width:64ch}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tile{background:#111113;border:1px solid #2E2a1E;border-top:2px solid var(--gold);border-radius:10px;padding:16px}
-.tile .k{font-size:14px;color:var(--ink3);margin:0 0 6px;font-weight:600}
-.tile .v{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold2)}
-.tile .c{font-size:14px;color:var(--ink2);margin:8px 0 0;line-height:1.35}
-.tile .c b{color:var(--ink)}
-@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-nav{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.96);border-bottom:1px solid var(--rule)}
-nav .w{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
-nav a{flex:none;color:var(--ink2);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:8px}
-nav a:hover,nav a:focus-visible{background:var(--bg2);color:var(--gold)}
-nav a.go{color:#000;background:var(--gold);font-weight:800}
-section{padding:46px 0 8px}
-h2{font-size:clamp(24px,3vw,31px);line-height:1.12;font-weight:800;margin:0 0 6px;color:var(--gold);letter-spacing:-.01em}
-h3{font-size:18px;margin:0 0 10px}
-.lede{color:var(--ink2);margin:0 0 20px;max-width:72ch;font-size:17px}
-.lede b{color:var(--ink)}
-.card{background:var(--bg2);border:1px solid var(--rule);border-radius:12px;padding:20px}
-.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
-@media(max-width:720px){.checks{grid-template-columns:minmax(0,1fr)}}
-.checks li{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
-.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:5px}
-.g{background:var(--good)}.a{background:var(--warn)}.r{background:var(--bad)}
-.checks b{display:block}
-.checks span{color:var(--ink2);font-size:15px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-button,select{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-select{font-size:16px;font-weight:600;padding:8px 10px}
-button:hover{border-color:var(--gold)}
-button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#000}
-:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:0 0 8px}
-.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-svg{display:block;width:100%;overflow:visible}
-svg text{font-family:inherit;fill:var(--ink3);font-size:12px}
-svg .lab{fill:var(--ink);font-weight:700;font-size:11.5px}
-svg .hit{cursor:pointer}
-svg .hit:hover rect,svg .sel rect{opacity:.85}
-.note{margin:14px 0 0;padding:14px 16px;border-left:4px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:16px}
-.note b{font-weight:800}
-.hint{font-size:14px;color:var(--ink3);margin:8px 0 0}
-.rows{display:grid;gap:12px}
-.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 92px;gap:6px 14px;align-items:center}
-.row .n{font-weight:700;font-size:15px;line-height:1.25}
-.row .bars{display:grid;gap:3px}
-.row .bar{height:14px;border-radius:3px;background:var(--gold)}
-.row .bar.p{background:var(--last);height:8px}
-.row .v{font-size:14px;color:var(--ink2);line-height:1.25}
-.row .v b{color:var(--ink);font-size:15px}
-.row .ch{font-weight:800;font-size:15px;text-align:right}
-.up{color:var(--good)}.down{color:var(--bad)}.flat{color:var(--ink3)}
-.costs .up{color:var(--bad)}.costs .down{color:var(--good)}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 72px}.row .bars{grid-column:1/-1;grid-row:2}}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
-@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
-.stat{background:var(--bg2);border:1px solid var(--rule);border-radius:12px;padding:16px}
-.stat .k{margin:0;color:var(--ink3);font-size:14px;font-weight:600}
-.stat .v{font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1.05;margin:6px 0 4px;color:var(--gold2);font-variant-numeric:tabular-nums}
-.stat .c{margin:0;color:var(--ink2);font-size:14px}
-.pred{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
-@media(max-width:860px){.pred{grid-template-columns:minmax(0,1fr)}}
-label{display:block;font-weight:700;margin:16px 0 4px}
-label span{font-weight:500;color:var(--ink2)}
-input[type=range]{width:100%;height:44px;accent-color:var(--gold)}
-.big{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:6px 0 4px}
-.out .k{font-size:15px;color:var(--ink2);font-weight:600;margin:0}
-.out .line{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--rule);padding:10px 0;font-size:16px}
-.out .line b{font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:13px;color:var(--ink3);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--rule)}
-td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;color:#000}
-.chip.r{background:var(--bad)}.chip.a{background:var(--warn)}.chip.g{background:var(--good)}
-.client{font-weight:800}
-.sm{font-size:13.5px;color:var(--ink3)}
-details{margin-top:12px}
-summary{cursor:pointer;font-weight:700;color:var(--gold);min-height:44px;display:flex;align-items:center}
-dl{margin:0}dt{font-weight:800;margin-top:12px}dd{margin:2px 0 0;color:var(--ink2)}
-footer{margin-top:48px;padding:28px 0 60px;border-top:1px solid var(--rule);color:var(--ink2);font-size:15px}
-.scroll{overflow-x:auto}
-.check{display:flex;align-items:center;gap:10px;font-weight:600;margin:6px 0;min-height:44px;cursor:pointer}
-.check input{width:22px;height:22px;accent-color:var(--gold)}
-.ctl{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin:0 0 6px}
-.ctl label{margin:0;flex:1 1 220px}
-a{color:var(--gold2)}
-/* jobs page */
-.sum{position:sticky;top:0;z-index:4;background:rgba(11,11,12,.97);border-bottom:1px solid var(--rule);padding:12px 0}
-.sum .w{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline}
-@media(max-width:600px){.sum{position:static}}
-.sum b{font-size:22px;color:var(--gold2);font-variant-numeric:tabular-nums}
-.sum span{color:var(--ink3);font-size:14px;font-weight:600}
-.mon{display:grid;gap:8px}
-.mrow{display:grid;grid-template-columns:76px minmax(0,1fr) 84px;gap:12px;align-items:center;font-size:15px}
-.mrow .t{display:flex;height:20px;border-radius:4px;overflow:hidden;background:var(--bg3)}
-.mrow .t i{display:block;height:100%}
-.mrow .x{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
-.mrow .m{font-weight:700;color:var(--ink2)}
-.jobs{display:grid;gap:10px}
-.job{background:var(--bg2);border:1px solid var(--rule);border-left:4px solid var(--c,var(--gold));border-radius:10px;padding:14px 16px}
-.job.off{opacity:.55}
-.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
-.jh .nm{font-weight:800;font-size:17px}
-.jh .ex{font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
-.jh .meta{color:var(--ink3);font-size:14px;width:100%}
-.js{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(150px,.8fr);gap:4px 16px;align-items:end}
-.js label{margin:6px 0 0;font-size:14px}
-.js input[type=range]{height:36px}
-.js select{width:100%;min-height:40px;padding:6px 8px;font-size:15px}
-@media(max-width:760px){.js{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
-[hidden]{display:none!important}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink3);font-weight:600}.stack td:empty{display:none}td.num{text-align:start}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head><body>
-<header><div class="w">
- <div class="top">
-  <a class="brand" href="#group" aria-label="The Refinery, back to the dashboard">
-   <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#D4AF37" d="M32 61 21 51 13.5 36 9 5 23 18.5 32 16.5 41 18.5 55 5 50.5 36 43 51Z"/><path fill="#000" d="M13 11 21.5 20 16.5 27ZM51 11 42.5 20 47.5 27ZM19.5 32.5 28.5 34.5 22.5 37.5ZM44.5 32.5 35.5 34.5 41.5 37.5ZM28.5 47 32 44 35.5 47 32 50.5Z"/><path fill="none" stroke="#000" stroke-width="1.6" d="M32 19v15M32 50.5v6M24 51l8 6 8-6"/></svg>
-   <span><b>THE REFINERY</b><span id="brandsub">Money check</span></span>
-  </a>
-  <div class="ent" role="group" aria-label="Which company">
-   <button id="e-group" aria-pressed="true">Whole group</button><button id="e-cpt" aria-pressed="false">Cape Town</button><button id="e-jhb" aria-pressed="false">Johannesburg</button>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Refinery &middot; FY27 money check &middot; November 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
+:root{
+  --brand:#00319D; --brand-ink:#00319D; --grey:#F4F5F8;
+  --surface:#FFFFFF; --surface-2:#F4F5F8; --surface-3:#E9ECF3;
+  --ink:#101828; --ink-2:#475467; --ink-3:#79839B;
+  --s1:#2F58C6; --s2:#D96A1F; --s3:#118A6E; --s4:#6E4FC4; --s5:#7E6A10; --s6:#A8386B;
+  --grid:#DFE3EC; --axis:#C3CAD9;
+  --warn:#B5541A; --bad:#9E2B23; --good:#0F6B52;
+  --rule:#E4E8F0;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    --brand:#8CA6E8; --brand-ink:#A8BCEF; --grey:#1E2430;
+    --surface:#0F131A; --surface-2:#161A22; --surface-3:#1E2430;
+    --ink:#F2F4F8; --ink-2:#B9C1D1; --ink-3:#8A94A6;
+    --s1:#5C86E6; --s2:#CE7A2A; --s3:#1F9C7B; --s4:#9A82E4; --s5:#A78A2E; --s6:#D06694; --s4:#9A82E4; --s5:#A78A2E; --s6:#D06694;
+    --grid:#2A3140; --axis:#3A4354;
+    --warn:#E0A46A; --bad:#E88C84; --good:#5FC2A4;
+    --rule:#242B38;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --brand:#8CA6E8; --brand-ink:#A8BCEF; --grey:#1E2430;
+  --surface:#0F131A; --surface-2:#161A22; --surface-3:#1E2430;
+  --ink:#F2F4F8; --ink-2:#B9C1D1; --ink-3:#8A94A6;
+  --s1:#5C86E6; --s2:#CE7A2A; --s3:#1F9C7B; --s4:#9A82E4; --s5:#A78A2E; --s6:#D06694;
+  --grid:#2A3140; --axis:#3A4354;
+  --warn:#E0A46A; --bad:#E88C84; --good:#5FC2A4;
+  --rule:#242B38;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);
+  font-family:"Urbanist",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 72px}
+/* ---- header ---- */
+header{background:#00319D;color:#fff;padding:44px 0 38px;margin-bottom:0}
+:root[data-theme="dark"] header{background:#0B1F5E}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) header{background:#0B1F5E}}
+.hin{max-width:1080px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#B9C8EE;margin:0 0 10px}
+h1{font-size:40px;line-height:1.1;font-weight:800;margin:0 0 12px;letter-spacing:-.02em}
+.sub{font-size:16.5px;font-weight:400;color:#D8E1F5;margin:0;max-width:62ch}
+.meta{margin-top:22px;font-size:12.5px;color:#A9BCE9;display:flex;flex-wrap:wrap;gap:6px 22px}
+/* ---- sections ---- */
+section{padding-top:44px}
+.snum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:5px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:800;margin-right:11px;flex:none}
+:root[data-theme="dark"] .snum{color:#0F131A}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .snum{color:#0F131A}}
+h2{font-size:23px;font-weight:800;color:var(--brand-ink);margin:0 0 8px;letter-spacing:-.01em;display:flex;align-items:center}
+.lede{font-size:15.5px;color:var(--ink-2);margin:0 0 24px;max-width:76ch}
+.lede b{color:var(--ink);font-weight:700}
+hr{border:0;border-top:1px solid var(--rule);margin:48px 0 0}
+/* ---- tiles ---- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-26px;position:relative;z-index:2}
+.tile{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:18px 18px 16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 20px rgba(16,24,40,.06)}
+.tile .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--ink-3);margin:0 0 8px}
+.tile .v{font-size:31px;font-weight:800;color:var(--brand-ink);letter-spacing:-.025em;line-height:1;font-variant-numeric:tabular-nums}
+.tile .c{font-size:12.5px;color:var(--ink-2);margin-top:7px;line-height:1.35}
+/* ---- callout ---- */
+.callout{border-left:3px solid var(--brand);background:var(--surface-2);border-radius:0 8px 8px 0;
+  padding:16px 20px;margin:22px 0 0;font-size:14.5px;color:var(--ink)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.bad{border-left-color:var(--bad)}
+.callout .ct{font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px}
+.callout p{margin:0}
+.callout p+p{margin-top:9px}
+/* ---- figure ---- */
+figure{margin:0;background:var(--surface-2);border:1px solid var(--rule);border-radius:10px;padding:20px 22px 16px}
+.fig-t{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 3px}
+.fig-s{font-size:12.5px;color:var(--ink-3);margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.gl{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--axis);stroke-width:1}
+text{font-family:"Urbanist",-apple-system,"Segoe UI",Roboto,sans-serif}
+.tl{fill:var(--ink-3);font-size:11px;font-weight:500}
+.vl{fill:var(--ink);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.vl2{fill:var(--ink-2);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{transition:opacity .12s}
+.hoverable:hover .bar{opacity:.45}
+.bar:hover{opacity:1 !important}
+details{margin-top:14px;border-top:1px solid var(--rule);padding-top:10px}
+summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--brand-ink)}
+details[open] summary::before{content:"▾ "}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{background:#00319D;color:#fff;font-weight:700;text-align:right;padding:7px 9px;font-size:11.5px;white-space:nowrap}
+:root[data-theme="dark"] th{background:#0B1F5E}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) th{background:#0B1F5E}}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+tbody tr:nth-child(odd) td{background:var(--surface-3)}
+/* ---- tooltip ---- */
+#tt{position:fixed;pointer-events:none;opacity:0;transition:opacity .1s;z-index:99;
+  background:var(--ink);color:var(--surface);border-radius:7px;padding:9px 12px;font-size:12.5px;
+  line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.22);max-width:230px}
+#tt b{font-weight:800;font-size:13px}
+#tt .r{color:var(--surface);opacity:.75}
+.flags{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+/* ---- asks ---- */
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:6px}
+.ask{padding:17px 20px;border-bottom:1px solid var(--rule)}
+.ask:nth-child(odd){border-right:1px solid var(--rule)}
+.ask:nth-last-child(1),.ask:nth-last-child(2){border-bottom:0}
+.ask .f{font-weight:800;color:var(--brand-ink);font-size:14px;margin-bottom:3px}
+.ask .w{font-size:12.5px;color:var(--ink-2);line-height:1.42}
+footer{margin-top:52px;padding-top:22px;border-top:2px solid var(--brand);font-size:12px;color:var(--ink-3);line-height:1.6}
+.toggle{position:fixed;top:16px;right:16px;z-index:60;background:rgba(255,255,255,.14);color:#fff;
+  border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:6px 14px;font-size:11.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;letter-spacing:.04em}
+.toggle:hover{background:rgba(255,255,255,.24)}
+@media(max-width:900px){
+  .tiles,.grid3,.grid2,.flags,.asks{grid-template-columns:1fr}
+  h1{font-size:30px}.tiles{margin-top:20px}
+  .ask:nth-child(odd){border-right:0}
+}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+.kpi .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 16px;
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px}
+.kpi .row .l{font-size:13px;color:var(--ink-2)}
+.kpi .row .v{font-size:16px;font-weight:800;color:var(--brand-ink);font-variant-numeric:tabular-nums;white-space:nowrap}.pill.md{background:#FDF0DF;color:#8A5218}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .pill.hi{background:#123328;color:#5FC2A4}}
+@media(max-width:900px){.kpi{grid-template-columns:1fr}}
+
+/* ---- controls ---- */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 16px;
+  padding:12px 14px;background:var(--surface-3);border-radius:8px;font-size:12.5px}
+.ctrl .cl{font-weight:700;color:var(--ink-2);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.ctrl select,.ctrl input[type=number]{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:5px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:inherit;font-size:12px;font-weight:700;padding:5px 11px;border-radius:20px;cursor:pointer;
+  border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);transition:all .12s}
+.chip:hover{border-color:var(--s1)}
+.chip.on{background:var(--s1);border-color:var(--s1);color:#fff}
+:root[data-theme="dark"] .chip.on{color:#0F131A}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chip.on{color:#0F131A}}
+/* ---- financial table ---- */
+.fin{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums;margin-top:4px}
+.fin th{background:var(--surface-3);color:var(--brand-ink);font-weight:800;padding:8px 12px;text-align:right;
+  border-bottom:1px solid var(--rule);white-space:nowrap;font-size:12px}
+.fin th.grp{text-align:center;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.fin th.lab,.fin td.lab{text-align:left}
+.fin td{padding:7px 12px;text-align:right;border-bottom:1px solid var(--rule);color:var(--ink)}
+.fin td.lab{color:var(--ink-2)}
+.fin tr.sub td{font-weight:800;background:var(--surface-2);color:var(--brand-ink)}
+.fin tr.hd td{font-weight:800;color:var(--brand-ink);background:var(--surface-3);font-size:11.5px;
+  text-transform:uppercase;letter-spacing:.06em}
+.fin tr.grp-h{cursor:pointer}
+.fin tr.grp-h:hover td{background:var(--rule)}
+.fin .caret{display:inline-block;width:15px;color:var(--s1);font-size:11px}
+.fin .gcount{float:right;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink-3);font-size:11px}
+.fin tr.ind td.lab{padding-left:34px;color:var(--ink-2)}
+.fin tr.ind td{background:var(--surface)}
+.fin tr.tot td{border-top:2px solid var(--brand);background:var(--surface-3)}
+.fin td.neg{color:var(--bad);font-weight:800}
+.fin td.pct{color:var(--ink-3);font-size:11.5px}
+.fin td.mid{border-left:1px solid var(--rule)}
+.fin td.mid2{border-right:1px solid var(--rule)}
+.annot{color:var(--warn);font-weight:700;cursor:help;font-size:10.5px;letter-spacing:.02em;white-space:nowrap;display:inline;border:0;padding:0;background:none}
+/* ---- sortable source table ---- */
+.srct{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.srct th{background:#00319D;color:#fff;padding:7px 9px;text-align:right;font-size:11.5px;font-weight:700;
+  white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:0;z-index:2;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.18)}
+:root[data-theme="dark"] .srct th{background:#0B1F5E}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .srct th{background:#0B1F5E}}
+.srct th:first-child,.srct td:first-child{text-align:left}
+.srct th.sorted::after{content:" \2193"}
+.srct td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--rule);color:var(--ink-2);white-space:nowrap;background:var(--surface)}
+.srct th{white-space:nowrap}
+.srct td.nm{white-space:normal;min-width:180px;line-height:1.25}
+.sub2{display:block;font-size:10.5px;font-weight:600;color:var(--ink-3);margin-top:1px}
+.srct tbody tr:nth-child(odd) td{background:var(--surface-3)}
+.srct tbody tr:hover td{background:var(--surface-2)}
+.srct tbody tr:hover td{background:var(--surface-2)}
+.srct td.nm{color:var(--ink);font-weight:600}
+.tw{max-height:560px;overflow:auto;border:1px solid var(--rule);border-radius:8px}
+.tw::-webkit-scrollbar{height:9px;width:9px}
+.tw::-webkit-scrollbar-thumb{background:var(--axis);border-radius:6px}
+.up{color:var(--good);font-weight:700}.dn{color:var(--bad);font-weight:700}
+.mini{font-size:11px;color:var(--ink-3)}
+
+/* ---- collapsible sections & figures ---- */
+h2.stog{cursor:pointer;user-select:none;justify-content:flex-start}
+h2.stog .scar{margin-left:12px;font-size:15px;color:var(--ink-3);font-weight:700;transition:transform .15s}
+h2.stog:hover .scar{color:var(--s1)}
+.sec[data-open="false"] .sbody{display:none}
+.sec[data-open="false"] h2.stog{margin-bottom:0}
+.sec[data-open="false"] .lede{display:none}
+.cfig .fig-t{cursor:pointer;user-select:none}
+.cfig .fig-t .fcar{color:var(--ink-3);font-weight:700;margin-right:8px;font-size:12px}
+.cfig .fig-t:hover .fcar{color:var(--s1)}
+.cfig[data-open="false"] .fbody{display:none}
+.cfig[data-open="false"] .fig-s{display:none}
+.legend .swatch.ln{height:3px;border-radius:2px;width:16px}
+@media print{.toggle{display:none}body{background:#fff}details{display:none}}
+
+/* ---- PF additions ---- */
+:root{--pri:#B9C9ED; --fc:#00319D; --bud:#22A971;}
+:root[data-theme="dark"]{--pri:#5C6E9E; --fc:#7E9BE8; --bud:#3FBE88;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--pri:#5C6E9E; --fc:#7E9BE8; --bud:#3FBE88;}}
+.kpi4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-26px;position:relative;z-index:2}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:11px;
+  background:var(--surface-3);color:var(--ink-2);white-space:nowrap}
+.pill.hi{background:#E3F3EC;color:#0F6B52}
+.pill.md{background:#FDF0DF;color:#8A5218}
+.pill.lo{background:#FBE6E4;color:#9E2B23}
+:root[data-theme="dark"] .pill.hi{background:#123328;color:#5FC2A4}
+:root[data-theme="dark"] .pill.md{background:#332412;color:#E0A46A}
+:root[data-theme="dark"] .pill.lo{background:#331A18;color:#E88C84}
+@media (prefers-color-scheme:dark){
+ :root:where(:not([data-theme="light"])) .pill.hi{background:#123328;color:#5FC2A4}
+ :root:where(:not([data-theme="light"])) .pill.md{background:#332412;color:#E0A46A}
+ :root:where(:not([data-theme="light"])) .pill.lo{background:#331A18;color:#E88C84}}
+.fin tr.tsub td{font-weight:700;background:var(--surface-2);color:var(--ink)}
+.fin td.dim{color:var(--ink-3)}
+.fin col.hl{background:var(--surface-2)}
+.eq{background:var(--surface-3);border-radius:7px;padding:12px 15px;font-size:12.5px;color:var(--ink-2);margin-top:14px;line-height:1.6}
+.eq b{color:var(--brand-ink);font-weight:800}
+.note{font-size:11.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.45}
+.grid2 > *, .grid3 > *, .tiles > *, .kpi4 > *{min-width:0}
+figure > div[id^="t-"], figure > div[id^="tbl-"], details > div{overflow-x:auto}
+table.fin{min-width:520px}
+.fin td,.fin th{padding:6px 10px}
+.srct{min-width:0;font-size:11.5px}
+.srct th{font-size:10.5px;padding:6px 7px}
+.srct td{padding:5px 7px}
+.srct td.nm{min-width:130px;font-size:11.5px;color:var(--ink);font-weight:600}
+.grid2.wide{grid-template-columns:1.18fr .82fr}
+.bridge{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.bridge .b{background:var(--surface-2);border:1px solid var(--rule);border-radius:9px;padding:13px 15px}
+.bridge .b .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-3);margin:0 0 5px}
+.bridge .b .v{font-size:20px;font-weight:800;color:var(--brand-ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bridge .b .v.bad{color:var(--bad)}.bridge .b .v.good{color:var(--good)}
+.bridge .b .c{font-size:11.5px;color:var(--ink-2);margin-top:5px;line-height:1.35}
+@media(max-width:900px){.kpi4,.grid2.wide{grid-template-columns:1fr}}
+
+.runbar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.runbar .b{background:var(--surface);border:1px solid var(--rule);border-radius:9px;padding:14px 16px}
+.runbar .b .k{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--ink-3);margin:0 0 6px}
+.runbar .b .v{font-size:23px;font-weight:800;color:var(--brand-ink);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.runbar .b .v.bad{color:var(--bad)}
+.runbar .b .v.good{color:var(--good)}
+.runbar .b .c{font-size:11.5px;color:var(--ink-2);margin-top:6px;line-height:1.35}
+@media(max-width:900px){.runbar{grid-template-columns:1fr}}
+
+.fin td.good2{color:var(--good);font-weight:700}
+
+.fin th .gcount{font-size:10px;letter-spacing:0;white-space:nowrap}
+.fin td.lab,.fin th.lab{max-width:210px}
+table.fin{min-width:0}
+.fin td,.fin th{padding:6px 8px}
+
+/* ================= table style, matched to the house pack ================= */
+.fin{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums;margin-top:2px}
+.fin thead th{background:var(--surface-3);color:var(--brand-ink);font-weight:800;padding:11px 12px 9px;
+  text-align:right;border:0;font-size:12.5px;white-space:nowrap;vertical-align:bottom}
+.fin thead th .gcount{display:block;float:none;font-weight:600;color:var(--ink-3);font-size:10.5px;
+  margin-top:3px;letter-spacing:0;text-transform:none;white-space:nowrap}
+.fin th.lab,.fin td.lab{text-align:left}
+.fin th.lab{font-size:12.5px}
+.fin td{padding:8px 12px;text-align:right;color:var(--ink);border:0;background:var(--surface);font-weight:500}
+.fin tbody tr:nth-child(odd) td{background:var(--surface)}
+.fin tr.spacer td{height:13px;padding:0;background:var(--surface-3)}
+.fin tr.hd td{background:var(--surface-3);color:var(--brand-ink);font-weight:800;font-size:11px;
+  text-transform:uppercase;letter-spacing:.09em;padding:8px 12px}
+.fin tr.sub td{background:var(--surface-3);color:var(--brand-ink);font-weight:800;font-size:15.5px;padding:10px 12px}
+.fin tr.tsub td{background:var(--surface-2);font-weight:800;color:var(--brand-ink);font-size:14px}
+.fin tr.tot td{background:var(--surface-3);font-weight:800;color:var(--brand-ink);font-size:15.5px;
+  border-top:2px solid var(--brand);padding:10px 12px}
+.fin tr.pctrow td{color:var(--ink-3);font-size:11.5px;background:var(--surface-2);font-weight:600}
+.fin td.neg{color:var(--bad);font-weight:700}
+.fin td.pct{color:var(--ink-3);font-size:11.5px;font-weight:600}
+.fin td.dim{color:var(--ink-3)}
+.fin th.act{box-shadow:inset 0 -3px 0 var(--brand)}
+.fin th.fut{box-shadow:inset 0 -3px 0 var(--bud)}
+.fin td.mid{border-left:1px solid var(--rule)}
+.fin th.grp{text-align:center;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+table.fin{min-width:0}
+.units{font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:3px}
+
+.fin tr.sub td.neg,.fin tr.tsub td.neg,.fin tr.tot td.neg{color:var(--bad)}
+.fin th.act{box-shadow:none}
+.fin th.fut{box-shadow:inset 0 -2px 0 var(--bud)}
+.fin tr.pctrow td.lab{color:var(--ink-3)}
+
+.ctrl .cg input[type=text]{margin-left:2px}
+.ctrl .cg{gap:8px}
+
+/* ===================== TABLE: matched to the client's pack ===================== */
+:root{
+  --tbl-item:#FFFFFF;   /* item rows */
+  --tbl-sub:#F2F3F7;    /* subtotal rows */
+  --tbl-band:#E6E9F1;   /* header, spacers, percentage rows */
+  --tbl-rule:#E0E5EE;   /* 1px row separator */
+  --tbl-navy:#002B92;   /* header and subtotal text */
+  --tbl-ink:#181E2A;    /* item text */
+  --tbl-grey:#6E7890;   /* sub labels */
+  --tbl-neg:#942620;    /* negatives */
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  --tbl-item:#0F131A; --tbl-sub:#171C25; --tbl-band:#1E2430; --tbl-rule:#293141;
+  --tbl-navy:#A8BCEF; --tbl-ink:#EDF0F6; --tbl-grey:#8A94A6; --tbl-neg:#E88C84;}}
+:root[data-theme="dark"]{
+  --tbl-item:#0F131A; --tbl-sub:#171C25; --tbl-band:#1E2430; --tbl-rule:#293141;
+  --tbl-navy:#A8BCEF; --tbl-ink:#EDF0F6; --tbl-grey:#8A94A6; --tbl-neg:#E88C84;}
+
+table.fin{border-collapse:collapse;border-spacing:0;width:100%;min-width:0;
+  font-size:13px;font-variant-numeric:tabular-nums;margin:0}
+.fin thead th{background:var(--tbl-band);color:var(--tbl-navy);font-weight:800;
+  padding:15px 14px 13px;text-align:right;font-size:13px;white-space:nowrap;
+  vertical-align:bottom;border:0;border-bottom:1px solid var(--tbl-rule)}
+.fin thead th .gcount{display:block;float:none;font-weight:500;color:var(--tbl-grey);
+  font-size:11px;margin-top:5px;letter-spacing:0;text-transform:none;white-space:nowrap}
+.fin th.lab,.fin td.lab{text-align:left}
+.fin tbody td{padding:9px 14px;text-align:right;color:var(--tbl-ink);font-weight:500;
+  background:var(--tbl-item);border:0;border-bottom:1px solid var(--tbl-rule)}
+.fin tbody tr:nth-child(odd) td{background:var(--tbl-item)}
+.fin tr.spacer td{height:30px;padding:0;background:var(--tbl-band)}
+.fin tr.hd td{background:var(--tbl-band);color:var(--tbl-navy);font-weight:800;font-size:11px;
+  text-transform:uppercase;letter-spacing:.1em;padding:10px 14px}
+.fin tr.sub td,.fin tr.tsub td{background:var(--tbl-sub);color:var(--tbl-navy);
+  font-weight:800;font-size:15px;padding:12px 14px}
+.fin tr.tot td{background:var(--tbl-sub);color:var(--tbl-navy);font-weight:800;font-size:15px;
+  padding:12px 14px;border-top:2px solid var(--brand)}
+.fin tr.pctrow td{background:var(--tbl-band);color:var(--tbl-ink);font-size:12.5px;font-weight:600;padding:9px 14px}
+.fin td.neg{color:var(--tbl-neg);font-weight:700}
+.fin tr.sub td.neg,.fin tr.tsub td.neg,.fin tr.tot td.neg{color:var(--tbl-neg)}
+.fin td.pct{color:var(--tbl-grey);font-size:12px;font-weight:600}
+.fin td.dim{color:var(--tbl-grey)}
+.fin th.act,.fin th.fut{box-shadow:none}
+.fin th.fut{color:var(--tbl-navy)}
+.fin th.fut .gcount{color:var(--bud)}
+.fin td.mid{border-left:1px solid var(--tbl-rule)}
+.fin th.grp{text-align:center;border-left:1px solid var(--tbl-rule);border-right:1px solid var(--tbl-rule)}
+.units{display:none}
+figure > div[id^="t-"], figure > div[id^="tbl-"], details > div{overflow-x:auto}
+
+.fin thead th.act,.fin thead th.fut{border-bottom:1px solid var(--tbl-rule);box-shadow:none}
+.fin thead th.fut .gcount{color:var(--tbl-grey)}
+
+/* ===================== additions: growth blocks, chart axis labels ===================== */
+.ab{fill:var(--tbl-grey);font-size:10px;font-weight:800;letter-spacing:.11em}
+.tlb{fill:var(--tbl-grey);font-size:11px;font-weight:600;font-style:italic}
+.vin{fill:#fff;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+.yl{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+
+.fin.gtb tbody td{padding:14px}
+.fin.gtb tbody tr:nth-child(even) td{background:var(--tbl-sub)}
+.fin.gtb tbody td.lab{color:var(--tbl-ink);font-weight:700;font-size:13.5px;line-height:1.3}
+.fin.gtb tbody tr.sub td{font-size:13.5px}
+.fin.gtb tbody tr.sub td.lab{font-size:13.5px}
+.fin .sub3{display:block;font-size:11px;font-weight:500;color:var(--tbl-grey);margin-top:3px;letter-spacing:0}
+.fin.gtb .big{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.fin.gtb .big.gpos{color:var(--tbl-navy)}
+.fin.gtb .big.gneg{color:var(--tbl-neg)}
+.fin.gtb .small{display:block;font-size:11.5px;font-weight:600;color:var(--tbl-grey);margin-top:3px}
+.fin.gtb td.pct{font-size:13px;color:var(--tbl-grey);font-weight:600}
+
+.cfig .fig-t{cursor:pointer;user-select:none;display:flex;align-items:center;gap:2px}
+.cfig .fig-t .fcar{color:var(--tbl-navy);font-weight:700;font-size:11px;width:16px;display:inline-block}
+.cfig .fig-t:hover{color:var(--s1)}
+.cfig[data-open="false"] .fbody{display:none}
+.cfig[data-open="false"] .fig-s{display:none}
+.cfig[data-open="false"] .fig-t{margin-bottom:0}
+#exp-t{cursor:default}
+
+.fin.gtb .pv{display:block;font-size:14px;font-weight:800;color:var(--tbl-ink);letter-spacing:-.005em}
+.fin.gtb .small{font-weight:500}
+.fin td.pct{white-space:nowrap}
+.fin td.lab{max-width:none}
+.fin.gtb td.lab{min-width:190px}
+#t-bucket .fin td.lab{min-width:150px;white-space:nowrap}
+#t-bucket .fin th.lab{min-width:150px}
+#t-bucket .fin td,#t-bucket .fin th{padding:8px 11px}
+
+footer details.meth{border-top:0;margin-top:10px;padding-top:0}
+footer details.meth summary{font-size:11px;letter-spacing:.09em}
+footer details.meth p{margin:12px 0 0}
+
+.fin thead th .gcount{white-space:normal}
+#t-bucket .fin td.lab{min-width:0;white-space:normal}
+#t-bucket .fin th.lab{min-width:0}
+#t-bucket .fin td,#t-bucket .fin th{padding:7px 9px}
+#t-bucket .fin thead th{font-size:12px}
+.drillbar{font-size:12px;color:var(--tbl-grey);margin:0 0 11px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.drillbar b{color:var(--tbl-navy)}
+.drillbar .chip{padding:3px 10px;font-size:11px}
+#c-exp .bar{transition:opacity .12s}
+
+/* ---- section 3 scenario chart: larger type so the labels stay readable
+       when the chart scales down on a narrow window ---- */
+.lbl1{fill:var(--ink);font-size:15px;font-weight:800}
+.lbl2{fill:var(--ink-2);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.lbl3{fill:var(--ink-3);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.lblv{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+/* the past due table carries ten columns; tighten it so nothing is cut off */
+#t-arpast td,#t-arpast th{padding:6px 6px}
+#t-arpast td:first-child,#t-arpast th:first-child{padding-left:9px}
+
+/* ================= accounts receivable ================= */
+:root{--arpaid:#0A6B4A; --arout:#9E2B23; --arline:#D9542A; --arred:#942620;
+      --artot:#EDF1FA; --arplate:#FFFFFF; --arplateb:#C9D2E4;}
+:root[data-theme="dark"]{--arpaid:#2FA07C; --arout:#C2544C; --arline:#E8865C; --arred:#E88C84;
+      --artot:#18223A; --arplate:#0F131A; --arplateb:#3A4354;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  --arpaid:#2FA07C; --arout:#C2544C; --arline:#E8865C; --arred:#E88C84;
+  --artot:#18223A; --arplate:#0F131A; --arplateb:#3A4354;}}
+.legend.lgt{margin:0 0 10px}
+.legend .swatch.dsh{height:3px;border-radius:2px;width:18px;
+  background-image:linear-gradient(90deg,currentColor 0 60%,transparent 60% 100%);background-size:7px 3px}
+/* the balances past due and age analysis tables */
+#t-arpast table,#t-arage table{font-size:12px}
+#t-arpast td,#t-arpast th{padding:7px 6px}
+#t-arage td,#t-arage th{padding:7px 7px}
+#t-arpast td:first-child,#t-arpast th:first-child,
+#t-arage td:first-child,#t-arage th:first-child{padding-left:10px}
+#t-arpast tbody tr td,#t-arage tbody tr td{background:var(--surface)}
+#t-arpast tbody tr:nth-child(odd) td,#t-arage tbody tr:nth-child(odd) td{background:var(--surface-2)}
+#t-arpast td.v,#t-arage td.v{color:var(--arred)}
+#t-arpast td.c,#t-arage td.c{color:var(--ink-2)}
+#t-arpast tr.tot td,#t-arage tr.tot td{color:var(--brand-ink);font-weight:800;
+  background:var(--artot);border-bottom:1px solid var(--rule)}
+#t-arpast tr.tot td.v,#t-arage tr.tot td.v{color:var(--brand-ink)}
+.arpl{fill:var(--ink);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+</style><style>
+/* ---- The Refinery: black and gold (layout by Performance Factory) ---- */
+:root,:root[data-theme="dark"]{
+  --brand:#D4AF37;--brand-ink:#E9C95A;--grey:#1A1A1D;
+  --surface:#0B0B0C;--surface-2:#141416;--surface-3:#1F1F23;
+  --ink:#F4EFE3;--ink-2:#C9C2B0;--ink-3:#958E7C;
+  --s1:#D4AF37;--s2:#E8954A;--s3:#62C49E;--s4:#B99CE0;--s5:#8FA6C0;--s6:#E07CA0;
+  --grid:#26262A;--axis:#3A3A40;--warn:#E8954A;--bad:#F07C6E;--good:#62C49E;--rule:#2A2A2F;
+  --pri:#6B6250;--fc:#D4AF37;--bud:#62C49E;
+  --tbl-item:#0F0F11;--tbl-sub:#161618;--tbl-band:#1F1F23;--tbl-rule:#2A2A2F;
+  --tbl-navy:#E9C95A;--tbl-ink:#F4EFE3;--tbl-grey:#958E7C;--tbl-neg:#F07C6E;
+  --arpaid:#62C49E;--arout:#F07C6E;--arline:#E8954A;--arred:#F07C6E;--artot:#1F1F23;--arplate:#0B0B0C;--arplateb:#3A3A40;
+  color-scheme:dark}
+header,:root[data-theme="dark"] header{background:#000;border-bottom:2px solid #D4AF37}
+th,:root[data-theme="dark"] th,.srct th,:root[data-theme="dark"] .srct th{background:#1F1F23;color:#E9C95A}
+.snum,:root[data-theme="dark"] .snum{color:#0B0B0C}
+.chip.on,:root[data-theme="dark"] .chip.on{color:#0B0B0C}
+.toggle{display:none}
+.eyebrow{color:#D4AF37}.sub{color:#C9C2B0}.meta{color:#958E7C}
+h1{color:#F4EFE3}
+.logo{display:block;height:54px;width:auto;margin:0 0 22px}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hbtn{display:inline-flex;align-items:center;gap:8px;background:#D4AF37;color:#0B0B0C;font-weight:800;font-size:14px;
+  text-decoration:none;padding:10px 16px;border-radius:8px}
+.hbtn.ghost{background:transparent;color:#E9C95A;border:1px solid #6B5A22}
+.hbtn:hover{filter:brightness(1.08)}
+.sim{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}
+.sim label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:14px 0 6px}
+.sim label b{float:right;color:var(--brand-ink);font-size:15px}
+.sim input[type=range]{width:100%;accent-color:#D4AF37;height:28px}
+.sim .pres{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sim .out{background:var(--surface-3);border-radius:10px;padding:18px 20px}
+.sim .big{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sim .ln{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink-2);padding:6px 0;border-bottom:1px solid var(--rule)}
+.sim .ln b{color:var(--ink);font-variant-numeric:tabular-nums}
+.plain{font-size:14px;color:var(--ink);margin:12px 0 0}
+@media(max-width:900px){.sim{grid-template-columns:1fr}.logo{height:42px}}
+</style></head><body>
+<button class="toggle" id="tg">Dark mode</button>
+<div id="tt" role="status" aria-live="polite"></div>
+<header>
+ <div class="hin">
+  <img class="logo" src="logo.png" alt="The Refinery">
+  <p class="eyebrow">Confidential &nbsp;·&nbsp; The Refinery Group, Cape Town and Johannesburg</p>
+  <h1>FY27 money check</h1>
+  <p class="sub">Where the group has come from, what was budgeted, and where FY27 lands. Play with the sliders in section 4 to see how the year ends.</p>
+  <div class="meta">
+   <span>Group: CPT and JHB consolidated</span>
+   <span>Year end 31 March</span>
+   <span>Actuals to 30 November 2026</span>
+   <span id="m-bank">Bank from Xero</span>
+   <span>Debtors at 9 December 2026</span>
+   <span>ZAR</span>
+  </div>
+  <div class="hbtns">
+   <a class="hbtn" href="jobs.html">Incoming jobs &rarr;</a>
+   <a class="hbtn ghost" href="#sim">Year-end sliders</a>
+   <a class="hbtn ghost" href="#people">Salaries and headcount</a>
   </div>
  </div>
- <p class="who" id="who"></p>
- <h1 id="verdict">Loading the numbers…</h1>
- <p class="sub" id="verdictsub"></p>
- <div class="tiles" id="tiles"></div>
-</div></header>
+</header>
 
-<div id="dash">
-<nav aria-label="Sections"><div class="w">
- <a class="go" href="#jobs" id="tojobs">Incoming jobs</a><a href="#health">Quick check</a><a href="#december">December so far</a><a href="#forecast">Next 13 weeks</a><a href="#wentto">Where cash went</a><a href="#months">Month by month</a><a href="#history">Longer view</a><a href="#income">Money in</a><a href="#costs">Money out</a><a href="#yearend">Year end</a><a href="#cash">Cash</a><a href="#owed">Who owes us</a><a href="#words">Words</a>
-</div></nav>
-<main class="w">
+<div class="wrap">
 
-<section id="health">
- <h2>The quick check</h2>
- <p class="lede">Green is fine, amber needs watching, red needs action.</p>
- <ul class="checks" id="checks"></ul>
-</section>
+<div class="kpi4">
+ <div class="tile"><p class="k">FY26 actual</p><div class="v" id="k-fy26">&mdash;</div><p class="c" id="k-fy26c">&mdash;</p></div>
+ <div class="tile"><p class="k">FY27 predicted</p><div class="v" id="k-ti">&mdash;</div><p class="c" id="k-tic">&mdash;</p></div>
+ <div class="tile"><p class="k">Cash on hand</p><div class="v" id="k-cash">&mdash;</div><p class="c" id="k-cashc">&mdash;</p></div>
+ <div class="tile"><p class="k">Debtors</p><div class="v" id="k-ar">&mdash;</div><p class="c" id="k-arc">&mdash;</p></div>
+</div>
 
-<section id="december">
- <h2 id="dech">December so far</h2>
- <p class="lede" id="declede"></p>
- <div class="three" id="decstats"></div>
- <div class="card"><h3>December by service line, 1 to 19 December</h3><p class="hint" style="margin:-4px 0 12px">Thick bar this year, thin bar the same 19 days last year.</p><div class="rows" id="decsvc"></div></div>
- <p class="hint" id="decnote"></p>
-</section>
-
-<section id="forecast">
- <h2 id="fch">The next 13 weeks of cash</h2>
- <p class="lede" id="fclede"></p>
- <div class="card">
-  <div class="ctl">
-   <label class="check" for="fc-late"><input type="checkbox" id="fc-late" checked> Late payers pay within four weeks</label>
-   <label class="check" for="fc-jobs"><input type="checkbox" id="fc-jobs" checked> Count expected jobs from the jobs page</label>
-  </div>
-  <label for="fc-cut">Cut running costs by <span id="fc-cutv"></span></label>
-  <input type="range" id="fc-cut" min="0" max="25" step="1" value="0">
-  <div class="key"><span><i style="background:var(--last)"></i>Only money already invoiced in Xero</span><span><i style="background:var(--gold)"></i>Plus expected jobs</span></div>
-  <svg id="fcchart" height="300" role="img" aria-label="Cash at the end of each of the next 13 weeks"></svg>
-  <div class="note" id="fcnote"></div>
-  <details><summary>Week by week</summary><div class="scroll"><table id="fctab"><thead><tr><th>Week to</th><th class="num">Invoiced coming in</th><th class="num">Expected jobs</th><th class="num">Going out</th><th class="num">Cash at end</th></tr></thead><tbody></tbody></table></div></details>
- </div>
- <p class="hint" id="fchint"></p>
-</section>
-
-<section id="wentto">
- <h2 id="wth">Where the cash went</h2>
- <p class="lede">How much cash moved each week since the end of October. Tap a week for what happened.</p>
- <div class="card">
-  <div class="key"><span><i style="background:var(--good)"></i>Cash went up</span><span><i style="background:var(--bad)"></i>Cash went down</span></div>
-  <svg id="wtchart" height="260" role="img" aria-label="Weekly change in cash"></svg>
-  <div class="note" id="wtnote"></div>
- </div>
-</section>
-
-<section id="months">
- <h2 id="mh">Month by month</h2>
- <p class="lede">Tap any month to see what happened in plain English.</p>
- <div class="card">
-  <div class="btns" role="group" aria-label="What to show">
-   <button id="mv-in" aria-pressed="true">Money in, this year vs last</button>
-   <button id="mv-pl" aria-pressed="false">Profit or loss each month</button>
-   <button id="mv-io" aria-pressed="false">Money in vs money out</button>
-  </div>
-  <div class="key" id="mkey"></div>
-  <svg id="mchart" height="300" role="img" aria-label="Monthly chart"></svg>
-  <div class="note" id="mnote"></div>
- </div>
-</section>
-
-<section id="history">
- <h2>The longer view: every quarter since April 2023</h2>
- <p class="lede" id="hlede"></p>
- <div class="card">
-  <div class="btns" role="group" aria-label="What to show">
-   <button id="hv-in" aria-pressed="true">Money in</button>
-   <button id="hv-pl" aria-pressed="false">Profit or loss</button>
-  </div>
-  <div class="key"><span><i style="background:var(--last)"></i>FY24 and FY25</span><span><i style="background:var(--ink3)"></i>FY26</span><span><i style="background:var(--gold)"></i>FY27</span></div>
-  <svg id="hchart" height="280" role="img" aria-label="Quarterly chart"></svg>
-  <div class="note" id="hnote"></div>
- </div>
-</section>
-
-<section id="income">
- <h2 id="ih">Where the money comes from</h2>
- <p class="lede">April to November this year (thick bar) against April to November last year (thin bar).</p>
- <div class="card"><div class="rows" id="svc"></div><div id="oiw"></div></div>
- <p class="hint" id="icnote"></p>
-</section>
-
-<section id="costs">
- <h2 id="ch">Where the money goes</h2>
- <p class="lede">All costs, grouped so they make sense. April to November this year (thick bar) against the same months last year (thin bar). Here green means spending went down.</p>
- <div class="card costs"><div class="rows" id="cost"></div></div>
-</section>
-
-<section id="yearend">
- <h2>Where will FY27 end?</h2>
- <p class="lede">Eight months are done. Pick a guess for December to March and see where the year lands. Costs follow what they've actually been running at this year.</p>
- <div class="card pred">
-  <div>
-   <div class="btns" role="group" aria-label="Quick guesses">
-    <button id="p-jobs">From incoming jobs</button>
-    <button id="p-ly">Like last Dec to Mar</button>
-    <button id="p-ty">Like this year so far</button>
-    <button id="p-be">Just break even</button>
-    <button id="p-bad">A slow patch</button>
+<section class="sec" data-open="true">
+ <h2 class="stog"><span class="snum">1</span>Revenue trend<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <figure>
+   <div class="ctrl">
+    <span class="cl">Period</span>
+    <div class="chips" id="ch-rev">
+     <button class="chip" data-v="m">Monthly</button>
+     <button class="chip on" data-v="q">Quarterly</button>
+    </div>
+    <span class="cl">Range</span>
+    <div class="chips" id="ch-rng">
+     <button class="chip on" data-v="all">All history</button>
+     <button class="chip" data-v="fy25">FY25</button>
+     <button class="chip" data-v="fy26">FY26</button>
+     <button class="chip" data-v="fy27">FY27</button>
+    </div>
+    <span class="cl">Forward budget</span>
+    <div class="chips" id="ch-fwd">
+     <button class="chip on" data-v="inc">Include</button>
+     <button class="chip" data-v="exc">Exclude</button>
+    </div>
    </div>
-   <label for="rev">Money in each month, Dec to Mar <span id="revv"></span></label>
-   <input type="range" id="rev" min="1000000" max="7000000" step="50000">
-   <label for="cut">Cut running costs by <span id="cutv"></span></label>
-   <input type="range" id="cut" min="0" max="25" step="1" value="0">
-   <p class="hint" id="pass"></p>
-  </div>
-  <div class="out">
-   <p class="k">FY27 would finish with a</p>
-   <div class="big" id="pnp"></div>
-   <p id="psent" style="margin:0 0 14px"></p>
-   <div id="plines"></div>
-  </div>
+   <p class="fig-t">Revenue, actual then budget</p>
+   <div id="c-rev"></div>
+   <div class="legend">
+    <span><i class="swatch" style="background:var(--fc)"></i>Actual</span>
+    <span><i class="swatch" style="background:var(--bud)"></i>Budget</span>
+    <span><i class="swatch ln" style="background:var(--ink-3)"></i>Linear trend</span>
+   </div>
+   <details><summary>Data table</summary><div id="t-rev"></div></details>
+  </figure>
+  <figure class="cfig" data-open="false" style="margin-top:22px">
+   <p class="fig-t"><span class="fcar">&#9656;</span>How revenue has moved</p>
+   <div class="fbody"><div id="t-growrev"></div></div>
+  </figure>
+ </div>
+</section>
+<hr>
+
+<section class="sec" data-open="true">
+ <h2 class="stog"><span class="snum">2</span>Summarised income statement<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <figure>
+   <div class="ctrl">
+    <span class="cl">View</span>
+    <div class="chips" id="ch-is">
+     <button class="chip on" data-v="cm">Closing month and trailing</button>
+     <button class="chip" data-v="ytd">Year to date and full year</button>
+    </div>
+    <span class="cl">Detail</span>
+    <div class="chips" id="ch-isd">
+     <button class="chip on" data-v="sum">Summary</button>
+     <button class="chip" data-v="det">Detailed</button>
+    </div>
+   </div>
+   <div id="t-is"></div>
+  </figure>
+  <figure class="cfig" data-open="false" style="margin-top:22px">
+   <p class="fig-t"><span class="fcar">&#9656;</span>The two entities</p>
+   <div class="fbody">
+    <div class="ctrl">
+     <span class="cl">Detail</span>
+     <div class="chips" id="ch-entd">
+      <button class="chip on" data-v="sum">Summary</button>
+      <button class="chip" data-v="det">Detailed</button>
+     </div>
+    </div>
+    <div id="t-ent"></div>
+   </div>
+  </figure>
+  <figure class="cfig" data-open="false" style="margin-top:22px">
+   <p class="fig-t"><span class="fcar">&#9656;</span>Historic revenue, CPT against JHB</p>
+   <div class="fbody">
+    <div class="ctrl">
+     <span class="cl">Period</span>
+     <div class="chips" id="ch-entp">
+      <button class="chip" data-v="m">Monthly</button>
+      <button class="chip on" data-v="q">Quarterly</button>
+     </div>
+     <span class="cl">Range</span>
+     <div class="chips" id="ch-entr">
+      <button class="chip on" data-v="all">All history</button>
+      <button class="chip" data-v="fy25">FY25</button>
+      <button class="chip" data-v="fy26">FY26</button>
+      <button class="chip" data-v="fy27">FY27</button>
+     </div>
+    </div>
+    <div id="c-ent"></div>
+    <div class="legend">
+     <span><i class="swatch ln" style="background:var(--fc)"></i>CPT, Searle Street</span>
+     <span><i class="swatch ln" style="background:var(--s3)"></i>JHB, The First Order</span>
+     <span><i class="swatch ln" style="background:var(--fc);opacity:.45"></i>CPT trend</span>
+     <span><i class="swatch ln" style="background:var(--s3);opacity:.45"></i>JHB trend</span>
+    </div>
+    <details><summary>Data table</summary><div id="t-entser"></div></details>
+   </div>
+  </figure>
+ </div>
+</section>
+<hr>
+
+<section class="sec" data-open="true">
+ <h2 class="stog"><span class="snum">3</span>Expense trend<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <figure>
+   <div class="ctrl">
+    <span class="cl">Period</span>
+    <div class="chips" id="ch-exp">
+     <button class="chip" data-v="m">Monthly</button>
+     <button class="chip on" data-v="q">Quarterly</button>
+    </div>
+    <span class="cl">Range</span>
+    <div class="chips" id="ch-rng2">
+     <button class="chip on" data-v="all">All history</button>
+     <button class="chip" data-v="fy25">FY25</button>
+     <button class="chip" data-v="fy26">FY26</button>
+     <button class="chip" data-v="fy27">FY27</button>
+    </div>
+    <span class="cl">Forward budget</span>
+    <div class="chips" id="ch-fwd2">
+     <button class="chip on" data-v="inc">Include</button>
+     <button class="chip" data-v="exc">Exclude</button>
+    </div>
+    <span class="cl">Category</span>
+    <div class="chips" id="ch-cat"></div>
+   </div>
+   <p class="fig-t" id="exp-t">Total expenses, actual then budget</p>
+   <div id="c-exp"></div>
+   <div class="legend">
+    <span><i class="swatch" style="background:var(--s2)"></i><span id="exp-lg">Total expenses, actual</span></span>
+    <span><i class="swatch" style="background:var(--bud)"></i>Budget</span>
+    <span><i class="swatch ln" style="background:var(--ink-3)"></i>Linear trend</span>
+   </div>
+   <details><summary>Data table</summary><div id="t-exp"></div></details>
+  </figure>
+  <figure class="cfig" data-open="false" style="margin-top:22px">
+   <p class="fig-t" id="bucket-t"><span class="fcar">&#9656;</span>What makes up total expenses</p>
+   <div class="fbody"><div id="t-bucket"></div></div>
+  </figure>
+  <figure class="cfig" data-open="false" style="margin-top:22px">
+   <p class="fig-t" id="growexp-t"><span class="fcar">&#9656;</span>How total cost has moved</p>
+   <div class="fbody"><div id="t-growexp"></div></div>
+  </figure>
+ </div>
+</section>
+<hr>
+
+<section class="sec" data-open="true">
+ <h2 class="stog"><span class="snum">4</span>Where FY27 ends<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <figure id="sim" style="margin-bottom:26px">
+   <p class="fig-t">Try it yourself: December to March</p>
+   <p class="fig-s">Move the sliders. Costs start from the budget for those four months, R<span id="s-costm"></span> a month.</p>
+   <div class="sim">
+    <div>
+     <label>Money in each month <b id="s-revv"></b></label>
+     <input type="range" id="s-rev" min="0" max="8000000" step="50000">
+     <div class="pres" id="s-pres"></div>
+     <label>Costs <b id="s-cutv"></b></label>
+     <input type="range" id="s-cut" min="-30" max="20" step="1" value="0">
+     <div class="pres">
+      <button class="chip" data-cut="0">Budget costs</button>
+      <button class="chip" data-cut="-10">Cut 10%</button>
+      <button class="chip" data-cut="-20">Cut 20%</button>
+     </div>
+    </div>
+    <div class="out">
+     <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">FY27 ends at</div>
+     <div class="big" id="s-np"></div>
+     <div style="margin-top:12px">
+      <div class="ln"><span>Already lost, April to November</span><b id="s-ytd"></b></div>
+      <div class="ln"><span>December to March, money in</span><b id="s-in"></b></div>
+      <div class="ln"><span>December to March, costs</span><b id="s-out"></b></div>
+      <div class="ln"><span>Against the budget of <span id="s-bud"></span></span><b id="s-vb"></b></div>
+     </div>
+     <p class="plain" id="s-say"></p>
+    </div>
+   </div>
+  </figure>
+  <figure>
+   <p class="fig-t">FY27 net profit on four readings of December to March</p>
+   <div id="c-ye"></div>
+   <div id="t-ye" style="margin-top:14px"></div>
+  </figure>
+  <figure class="cfig" data-open="false" style="margin-top:26px">
+   <p class="fig-t"><span class="fcar">&#9656;</span>Budget against actual</p>
+   <div class="fbody">
+    <div class="ctrl">
+     <span class="cl">Compare</span>
+     <div class="chips" id="ch-bud">
+      <button class="chip on" data-v="jul">November 2026 only</button>
+      <button class="chip" data-v="ytd">Year to date, April to November</button>
+      <button class="chip" data-v="ye">Full year to March 2027</button>
+     </div>
+     <span class="cl">Detail</span>
+     <div class="chips" id="ch-budd">
+      <button class="chip on" data-v="sum">Summary</button>
+      <button class="chip" data-v="det">Detailed</button>
+     </div>
+    </div>
+    <div id="t-bva"></div>
+   </div>
+  </figure>
+ </div>
+</section>
+<hr>
+
+<section class="sec" data-open="true">
+ <h2 class="stog"><span class="snum">5</span>Cash on hand<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <figure>
+   <p class="fig-t">Total cash on hand</p>
+   <div id="c-wf"></div>
+   <details><summary>Data table</summary><div id="t-wf"></div></details>
+  </figure>
+ </div>
+</section>
+<hr>
+
+<section class="sec" data-open="true">
+ <h2 class="stog"><span class="snum">6</span>Accounts receivable<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <figure>
+   <p class="fig-t">Invoiced, paid and still outstanding, by invoice month</p>
+   <div class="legend lgt">
+    <span><i class="swatch" style="background:var(--arpaid)"></i>Paid</span>
+    <span><i class="swatch" style="background:var(--arout)"></i>Still outstanding</span>
+    <span><i class="swatch dsh" style="background:var(--arline)"></i>Percentage unpaid, right axis</span>
+   </div>
+   <div id="c-ar"></div>
+   <details><summary>Data table</summary><div id="t-ar"></div></details>
+  </figure>
+  <figure class="cfig" data-open="true" style="margin-top:26px">
+   <p class="fig-t"><span class="fcar">&#9662;</span>Balances past due</p>
+   <div class="fbody"><div id="t-arpast"></div></div>
+  </figure>
+  <figure class="cfig" data-open="false" style="margin-top:26px">
+   <p class="fig-t"><span class="fcar">&#9656;</span>Full age analysis</p>
+   <div class="fbody"><div id="t-arage"></div></div>
+  </figure>
+ </div>
+</section>
+<hr>
+
+<section class="sec" data-open="true">
+ <h2 class="stog"><span class="snum">7</span>FY27 predicted year end<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <figure>
+   <p class="fig-t">FY26 actual, FY27 predicted and FY27 budget</p>
+   <div id="c-head"></div>
+   <div class="legend">
+    <span><i class="swatch" style="background:var(--pri)"></i>FY26 actual</span>
+    <span><i class="swatch" style="background:var(--fc)"></i>FY27 predicted</span>
+    <span><i class="swatch" style="background:var(--bud)"></i>FY27 budget, re-forecast</span>
+   </div>
+  </figure>
  </div>
 </section>
 
-<section id="cash">
- <h2 id="cah">Cash in the bank</h2>
- <p class="lede" id="calede"></p>
- <div class="two">
-  <div class="card">
-   <div class="key"><span><i style="background:var(--gold)"></i>Cash in the bank at month end</span></div>
-   <svg id="cchart" height="260" role="img" aria-label="Cash at each month end"></svg>
-  </div>
-  <div class="card">
-   <div class="key"><span><i style="background:var(--good)"></i>Owed to us</span><span><i style="background:var(--out)"></i>We owe suppliers</span></div>
-   <svg id="achart" height="260" role="img" aria-label="Owed to us and owed by us"></svg>
-  </div>
+<hr>
+<section class="sec" data-open="true" id="people">
+ <h2 class="stog"><span class="snum">8</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <p class="lede" id="p-lede"></p>
+  <figure>
+   <p class="fig-t">Salary budget each month, FY27</p>
+   <p class="fig-s">From the Salaries Budget tab. Team totals only, no names.</p>
+   <div id="c-sal"></div>
+  </figure>
+  <figure style="margin-top:26px">
+   <p class="fig-t">People by team</p>
+   <div id="t-heads"></div>
+  </figure>
  </div>
- <div class="note" id="canote"></div>
-</section>
-
-<section id="owed">
- <h2 id="oh">Who owes us money</h2>
- <p class="lede" id="olede">Your chase list, biggest problem first. Every unpaid invoice in Xero.</p>
- <div class="card">
-  <div class="btns" role="group" aria-label="Filter">
-   <button id="f-all" aria-pressed="false">Everything</button>
-   <button id="f-late" aria-pressed="true">Late only</button>
-   <button id="f-60" aria-pressed="false">More than 30 days late</button>
-   <button id="copy">Copy chase list</button>
-  </div>
-  <p class="hint" id="fsum" style="margin:0 0 10px"></p>
-  <table class="stack" id="inv"><thead><tr><th>Client</th><th>Invoice</th><th>What for</th><th>Due</th><th>Status</th><th class="num">Amount</th></tr></thead><tbody></tbody></table>
- </div>
- <div class="two" style="margin-top:16px">
-  <div class="card"><h3>Biggest clients this year</h3><div class="rows" id="top"></div><p class="hint" id="topnote"></p></div>
-  <div class="card"><h3>What we owe suppliers</h3><p id="apline" style="margin:0"></p></div>
- </div>
-</section>
-
-<section id="words">
- <h2>What the words mean</h2>
- <div class="card"><dl>
-  <dt>Money in (revenue)</dt><dd>Everything invoiced for work in that month, whether or not the client has paid yet.</dd>
-  <dt>Money out (costs)</dt><dd>Everything it cost to run the business that month: salaries, freelancers, rent, software, kit and so on.</dd>
-  <dt>Profit or loss</dt><dd>Money in minus money out. A loss means the month cost more than it brought in.</dd>
-  <dt>Cash in the bank</dt><dd>What's actually sitting in the accounts. Different from profit, because clients pay late and some costs (like depreciation) never leave the bank.</dd>
-  <dt>Owed to us (debtors)</dt><dd>Invoices we've sent that haven't been paid. "Late" means past the due date on the invoice.</dd>
-  <dt>Expected jobs</dt><dd>Work from your budget sheet that isn't invoiced yet, multiplied by the chance you give it on the jobs page. A job at R1m with a 30% chance counts as R300k.</dd>
-  <dt>Cash forecast</dt><dd>Cash today, plus invoices as they fall due, plus expected jobs, minus what the business has been spending each month. A guide to the tight weeks, not a promise.</dd>
-  <dt>Depreciation</dt><dd>An accounting charge that spreads the cost of kit over its useful life. It reduces profit but no cash leaves the bank.</dd>
-  <dt>Currency swings</dt><dd>Gains or losses when foreign-currency balances change value against the rand. Not something you can manage month to month.</dd>
-  <dt>FY27</dt><dd>The financial year from 1 April 2026 to 31 March 2027. FY26 is the year before.</dd>
- </dl></div>
 </section>
 
 <footer>
- <p><b>Where the numbers come from.</b> Every figure is pulled from the two Xero files, Searle Street Post Production (Cape Town) and The First Order (Johannesburg), accrual basis, on <span id="pulled"></span>. Expected jobs come from the Incoming Revenue tab of your budget sheet, The Refinery Budget FY27 &amp; 28. FY27 here means April 2026 to March 2027 for both companies, so they line up (Johannesburg's own Xero year runs March to February). December 2026 isn't closed, so the monthly charts stop at November.</p>
- <p><b>Group view.</b> Johannesburg invoices Cape Town for work and machine rental (R955k so far this year, R2.07m by this point last year, excluding VAT). In the group view that's taken out of both money in and money out, because it's money moving between your own companies. It doesn't change group profit. The breakdown lists by service line and cost type still include it. Budgets aren't in Xero, so there's no budget comparison.</p>
- <p><b>Cash forecast:</b> money going out is this year's average monthly spend without depreciation or currency swings (<span id="fcrun"></span>), with salaries on the 25th and everything else spread evenly. It leaves out VAT and tax payments, loan repayments and buying kit, so treat the low points as optimistic.</p>
- <p><b>Year-end guess:</b> direct job costs are assumed at this year's share of revenue (<span id="cosr"></span>), running costs at this year's monthly average (<span id="opx"></span>) less any cut you set, and other income at its regular level only (rent from sub-letting, no insurance payouts). It's a guide, not a forecast.</p>
+ <p><strong style="color:var(--brand-ink)">Confidential</strong> &nbsp;·&nbsp; The Refinery Group &nbsp;·&nbsp; Layout by Performance Factory. Numbers from Xero and the budget sheet; refreshed <span id="f-ref"></span>.</p>
+ <details class="meth"><summary>Methodology</summary><p id="foot-note"></p></details>
 </footer>
-</main>
-</div>
 
-<div id="jobsv" hidden>
-<div class="sum"><div class="w">
- <a class="back" href="#group" id="backdash">← Dashboard</a>
- <div><b id="s-fy">R0</b> <span>expected Dec to Mar</span></div>
- <div><b id="s-28">R0</b> <span>expected Apr to Sep 2027</span></div>
- <div><b id="s-cash">R0</b> <span>lowest cash, next 13 weeks</span></div>
-</div></div>
-<main class="w">
- <section id="jobstop" style="padding-top:30px">
-  <h2 id="jh">Incoming jobs</h2>
-  <p class="lede">Every job from your budget sheet that isn't invoiced yet. Move the sliders to say how likely each one is and when the money lands. Everything on the dashboard (cash forecast and year end) updates as you go, and your settings are kept in this browser.</p>
-  <div class="btns" role="group" aria-label="Set every chance at once">
-   <button id="pr-low">Cautious (60% of sheet)</button>
-   <button id="pr-def">As the sheet says</button>
-   <button id="pr-high">Hopeful (130%)</button>
-   <button id="pr-reset">Reset everything</button>
-   <button id="pr-copy">Copy job list</button>
-  </div>
-  <div class="three" id="jstats"></div>
-  <div class="card">
-   <h3>Expected money in, month by month</h3>
-   <div class="key"><span><i style="background:var(--gold)"></i>Scheduled in your sheet</span><span><i style="background:var(--job)"></i>Won, not scheduled</span><span><i style="background:var(--bidc)"></i>Still bidding</span></div>
-   <div class="mon" id="jmon"></div>
-   <div class="note" id="jnote"></div>
-  </div>
- </section>
- <section id="j-sched">
-  <h2>Scheduled in your sheet</h2>
-  <p class="lede">Jobs with a month-by-month plan on the Cash Flow Estimates. Set the chance and push the money back if it's running late. November and earlier are left out because they've passed.</p>
-  <div class="jobs" id="jl-sched"></div>
- </section>
- <section id="j-won">
-  <h2>Won, but not scheduled yet</h2>
-  <p class="lede" id="wonlede">Marked "In" on your job list with no cash plan. Pick when the money starts and how many months it's spread over.</p>
-  <div class="jobs" id="jl-won"></div>
- </section>
- <section id="j-bid">
-  <h2>Still bidding</h2>
-  <p class="lede">Quotes out. Each one starts at a modest chance, with money from April 2027 (next financial year). Move it up or earlier when it firms.</p>
-  <div class="jobs" id="jl-bid"></div>
- </section>
- <footer>
-  <p><b>Studio.</b> Your sheet only says which studio for a couple of jobs. Set it on each job and the Cape Town and Johannesburg views pick it up. Jobs left on "Not set" count in the whole-group view only.</p>
-  <p><b>Starting chances</b> come from the sheet's notes: scheduled jobs 100%, won 90% (60% if marked soft confirm), bidding 25% (30% if followed up, 10% if early days, 5% if unlikely). Amounts are taken as the sheet has them; check whether they include VAT. December's scheduled amounts may overlap invoices already raised this month and sitting in "owed to us", so turn those down if they're already invoiced.</p>
- </footer>
-</main>
 </div>
-<script src="app.js"></script>
-</body></html>
+<script src="data.js"></script><script>const NS='http://www.w3.org/2000/svg', tt=document.getElementById('tt');
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const CHARTS=[];
+/* locale independent thousands grouping: some browsers return a narrow no-break
+   space for en-ZA, which the old replace missed and left gaps in every figure. */
+const grp=n=>String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const fmtR=v=>(v<0?'-R':'R')+grp(v);
+const fmtT=v=>(v===null||v===undefined)?'—':(v<0?'(R':'R')+grp(v)+(v<0?')':'');
+const fmtM=v=>(v===null||v===undefined)?'':(v<0?'-R':'R')+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toFixed(1)+'m':Math.abs(v)>=1000?Math.round(Math.abs(v)/1000)+'k':Math.round(Math.abs(v)));
+const fmtM2=v=>(v<0?'-R':'R')+(Math.abs(v)/1e6).toFixed(2)+'m';
+const fmtK=v=>grp(v/1000);
+const fmtP=v=>(v===null||v===undefined)?'—':(v>=0?'+':'')+(v*100).toFixed(1)+'%';
+const fmtP0=v=>(v===null||v===undefined)?'—':(v>=0?'+':'')+Math.round(v*100)+'%';
+const fmtP2=v=>(v===null||v===undefined)?'—':(v>=0?'+':'')+(v*100).toFixed(2)+'%';
+const fmtN=v=>(v<0?'-':'')+grp(v);
+const E=(t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+function txt(p,x,y,s,cls,anch='start'){const t=E('text',{x,y,class:cls,'text-anchor':anch});t.textContent=s;p.appendChild(t);return t;}
+function chip(p,x,y,s,fill,anch='middle'){
+  const g=E('g'); const t=E('text',{x,y,class:'vl','text-anchor':anch}); t.textContent=s;
+  const w=s.length*6.6+10, h=15;
+  const x0=anch==='middle'?x-w/2:anch==='end'?x-w:x;
+  g.appendChild(E('rect',{x:x0,y:y-11,width:w,height:h,rx:4,fill,opacity:.94}));
+  g.appendChild(t); t.setAttribute('fill','#fff'); p.appendChild(g); return g;
+}
+function hook(el,html){
+  el.addEventListener('mouseenter',()=>{tt.innerHTML=html;tt.style.opacity=1;});
+  el.addEventListener('mousemove',e=>{const w=tt.offsetWidth,h=tt.offsetHeight;
+    let x=e.clientX+14,y=e.clientY-h-12;
+    if(x+w>innerWidth-8)x=e.clientX-w-14; if(y<8)y=e.clientY+18;
+    tt.style.left=x+'px';tt.style.top=y+'px';});
+  el.addEventListener('mouseleave',()=>tt.style.opacity=0);
+}
+function svg(host,w,h){host.innerHTML='';const s=E('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'});host.appendChild(s);return s;}
+function vbar(p,x,y,w,hh,fill,r=3){if(hh<=0.5)hh=0.5;const rr=Math.min(r,w/2,hh);
+  p.appendChild(E('path',{d:`M${x},${y+hh} L${x},${y+rr} Q${x},${y} ${x+rr},${y} L${x+w-rr},${y} Q${x+w},${y} ${x+w},${y+rr} L${x+w},${y+hh} Z`,fill,class:'bar'}));
+  return p.lastChild;}
+function hbar(p,x,y,ww,h,fill,r=3){if(ww<=0.5)ww=0.5;const rr=Math.min(r,h/2,ww);
+  p.appendChild(E('path',{d:`M${x},${y} L${x+ww-rr},${y} Q${x+ww},${y} ${x+ww},${y+rr} L${x+ww},${y+h-rr} Q${x+ww},${y+h} ${x+ww-rr},${y+h} L${x},${y+h} Z`,fill,class:'bar'}));
+  return p.lastChild;}
+function table(host,cols,rows){
+  if(!host)return;
+  host.innerHTML='<table><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'
+   +rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</tbody></table>';}
+function wireCollapse(){
+  document.querySelectorAll('.sec > h2.stog').forEach(h=>{
+    if(h.dataset.wired)return; h.dataset.wired='1';
+    h.addEventListener('click',()=>{
+      const sec=h.closest('.sec'), open=sec.dataset.open!=='false';
+      sec.dataset.open=open?'false':'true';
+      h.querySelector('.scar').innerHTML=open?'&#9656;':'&#9662;';
+      if(!open) renderAll();
+    });
+  });
+}
+function wireFig(){
+  document.querySelectorAll('.cfig > .fig-t').forEach(h=>{
+    if(h.dataset.wired)return; h.dataset.wired='1';
+    h.setAttribute('role','button'); h.setAttribute('tabindex','0');
+    const go=()=>{const f=h.closest('.cfig'), open=f.dataset.open!=='false';
+      f.dataset.open=open?'false':'true';
+      const c=h.querySelector('.fcar'); if(c) c.innerHTML=open?'&#9656;':'&#9662;';
+      if(!open) renderAll();};
+    h.addEventListener('click',go);
+    h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+}
+function chips(id,cb){
+  const host=document.getElementById(id); if(!host||host.dataset.wired)return; host.dataset.wired='1';
+  host.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b)return;
+    [...host.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('on',x===b));
+    cb(b.dataset.v);});
+}
+const CATS=D.cats, OPEXC=D.opexCats, SALC=D.salCats, FY=D.fy, RR=D.rr, MET=D.meta;
+const V=id=>{const e=document.getElementById(id); return e?+e.value:0;};
+
+/* ===== one income statement specification, used everywhere =====
+   income at the top, every expense at the bottom, no cost of goods sold and no
+   gross profit, matching the group's own rolled up layout. */
+const AK={'__ti':'ti','__cogs':'cogs','__gp':'gp','__opex':'opex','__sal':'sal','__noi':'noi','__np':'np','__texp':'texp','__oi':'oi'};
+const ISPEC=[
+ ['Revenue','Revenue','item',1],
+ ['Other Income','Other income','item',1],
+ ['__tinc','Total income','sub',1],
+ ['Subscription & Softwares','Subscriptions and software','item',-1],
+ ['Equipment Rental','Equipment rental','item',-1],
+ ['Facility Costs','Facility costs','item',-1],
+ ['Other Fixed Costs','Other fixed costs','item',-1],
+ ['Other Staff Costs','Other staff costs','item',-1],
+ ['Payroll','Payroll and freelancers','item',-1],
+ ['Currency Gains/Losses','Currency gains and losses','item',-1],
+ ['__texp','Total expenses','tsub',-1],
+ ['__np','Net profit','tot',1]];
+const ISPEC_SUM=[
+ ['Revenue','Revenue','item',1],
+ ['Other Income','Other income','item',1],
+ ['__tinc','Total income','sub',1],
+ ['Payroll','Payroll and freelancers','item',-1],
+ ['__nonpay','All other expenses','item',-1],
+ ['__texp','Total expenses','tsub',-1],
+ ['__np','Net profit','tot',1]];
+function isRaw(o,k){
+  if(!o) return null;
+  if(AK[k]!==undefined) return o[AK[k]]===undefined?null:o[AK[k]];
+  if(o[k]!==undefined) return o[k];
+  if(o.groups && o.groups[k]!==undefined) return o.groups[k];
+  return null;
+}
+function isGet(o,k){
+  if(!o) return null;
+  if(k==='__tinc'){const a=isRaw(o,'__ti'), b=isRaw(o,'Other Income');
+    return (a===null&&b===null)?null:(a||0)+(b||0);}
+  if(k==='__nonpay'){const t=isRaw(o,'__texp'), p=isRaw(o,'Payroll');
+    return t===null?null:t-(p||0);}
+  return isRaw(o,k);
+}
+/* cols: [{label, sub, cls, get(rowKey)->value|null, pct:bool, dir:bool}] */
+function renderIS(host, title, cols, opts={}){
+  if(!host)return;
+  const SPEC=opts.spec||ISPEC;
+  const nc=cols.length+1;
+  let h='<table class="fin"><thead><tr><th class="lab">'+title+'</th>'
+   +cols.map(c=>`<th class="${c.cls||''}">${c.label}${c.sub?`<span class="gcount">${c.sub}</span>`:''}</th>`).join('')
+   +'</tr></thead><tbody>';
+  SPEC.forEach(([k,lab,kind,dir])=>{
+    if(kind==='gap')return;
+    if(kind==='hd'){h+=`<tr class="hd"><td class="lab" colspan="${nc}">${lab}</td></tr>`;return;}
+    const cls=kind==='sub'?'sub':kind==='tsub'?'tsub':kind==='tot'?'tot':'';
+    h+=`<tr class="${cls}"><td class="lab">${lab}</td>`;
+    cols.forEach(c=>{
+      const v=c.get(k,dir||1);
+      if(c.pct){h+=`<td class="pct">${v===null||v===undefined?'—':(typeof v==='string'?v:fmtP0(v))}</td>`;return;}
+      let cl=v===null||v===undefined?'dim':'';
+      if(c.dir && v!==null && v!==undefined){ if((dir||1)*v<0) cl='neg'; }
+      else if(v!==null && v!==undefined && v<0) cl='neg';
+      h+=`<td class="${cl}">${fmtT(v)}</td>`;
+    });
+    h+='</tr>';
+  });
+  if(opts.margins!==false){
+    h+=`<tr class="pctrow"><td class="lab">Net margin</td>`+cols.map(c=>{
+      if(c.pct||c.nomargin) return '<td></td>';
+      const ti=c.get('__tinc',1), v=c.get('__np',1);
+      return (ti&&v!==null&&v!==undefined)?`<td>${(v/ti*100).toFixed(1)}%</td>`:'<td>—</td>';}).join('')+'</tr>';
+  }
+  if(opts.extra) h+=opts.extra(cols);
+  host.innerHTML=h+'</tbody></table>';
+}
+/* nice round axis ticks */
+function ticks(min,max,n){
+  if(!isFinite(min)||!isFinite(max)||max===min){max=max||1;min=Math.min(0,min);}
+  const raw=(max-min)/n, mag=Math.pow(10,Math.floor(Math.log10(raw)));
+  const norm=raw/mag;
+  const step=(norm<=1.01?1:norm<=2.02?2:norm<=2.53?2.5:norm<=5.05?5:10)*mag;
+  const lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step;
+  const out=[]; for(let v=lo;v<=hi+step*1e-9;v+=step) out.push(Math.abs(v)<step*1e-9?0:v);
+  return {lo,hi,step,vals:out};
+}
+
+/* ============ FY27 predicted: actual to November plus the remaining budget ============ */
+const PRED=D.pred, BUDREM=D.budRem;
+function recalc(){renderAll();}
+
+/* ================= TRENDS: actual then budget, with a linear trend ================= */
+let REVP='q', EXPP='q', EXPC='__texp', FWD='inc', RNG='all', DRILL=null;
+const FLAB={a:'Actual',b:'Budget',m:'Actual and budget'};
+function fit(pts){
+  const n=pts.length; if(n<2) return null;
+  let sx=0,sy=0,sxx=0,sxy=0;
+  pts.forEach(([i,y])=>{sx+=i;sy+=y;sxx+=i*i;sxy+=i*y;});
+  const d=n*sxx-sx*sx; if(!d) return null;
+  const b=(n*sxy-sx*sy)/d, a=(sy-b*sx)/n;
+  return {a,b};
+}
+function trend(hostId,tblId,ser,valKey,barCol,label){
+  const host=document.getElementById(hostId); if(!host)return;
+  const W=940,PL=88,PR=30,PT=58,PB=58,H=372,BH=H-PB-PT;
+  const s=svg(host,W,H); s.classList.add('hoverable');
+  const iw=W-PL-PR, gw=iw/ser.length;
+  const vals=ser.map(r=>r[valKey]);
+  const bt=ticks(Math.min(0,...vals),Math.max(...vals),4);
+  const Y=v=>PT+BH*((bt.hi-v)/((bt.hi-bt.lo)||1));
+  const dense=ser.length>18;
+  const budC=col('--bud');
+
+  /* actual against budget */
+  const fb=ser.findIndex(r=>r.f==='b'||r.f==='m');
+  if(fb>0){
+    const xs=PL+fb*gw;
+    s.appendChild(E('rect',{x:xs,y:PT,width:(W-PR)-xs,height:BH,fill:budC,opacity:.055}));
+    s.appendChild(E('line',{x1:xs,y1:PT-30,x2:xs,y2:PT+BH,stroke:budC,'stroke-width':1.5,'stroke-dasharray':'5 4'}));
+    txt(s,xs-10,PT-32,'◀ ACTUAL','ab','end');
+    txt(s,xs+10,PT-32,'BUDGET ▶','ab','start');
+  }
+
+  bt.vals.forEach(v=>{
+    s.appendChild(E('line',{x1:PL,y1:Y(v),x2:W-PR,y2:Y(v),class:'gl'}));
+    txt(s,PL-10,Y(v)+4,fmtM(v),'tl','end');});
+  if(bt.lo<0) s.appendChild(E('line',{x1:PL,y1:Y(0),x2:W-PR,y2:Y(0),stroke:col('--axis'),'stroke-width':1}));
+  txt(s,PL-10,PT-14,'RAND','ab','end');
+
+  const LBL=[];
+  ser.forEach((r,i)=>{
+    const v=r[valKey], bw=Math.min(46,gw*0.62), x=PL+i*gw+(gw-bw)/2;
+    const y0=v>=0?Y(v):Y(0), hh=Math.abs(Y(v)-Y(0));
+    const c=(r.f==='b'||r.f==='m')?budC:col(barCol);
+    const bb=vbar(s,x,y0,bw,hh,c,3);
+    if(hostId==='c-exp' && r.f==='a'){
+      bb.style.cursor='pointer';
+      bb.addEventListener('click',()=>{
+        DRILL=(DRILL && DRILL.k===r.k)?null:{k:r.k,lab:r.lab,m0:r.m0||r.k,m1:r.m1||r.k};
+        const fg=document.getElementById('t-bucket').closest('.cfig');
+        if(fg && fg.dataset.open==='false'){fg.dataset.open='true';
+          const cc=fg.querySelector('.fcar'); if(cc) cc.innerHTML='&#9662;';}
+        renderAll();
+        if(DRILL) document.getElementById('t-bucket').scrollIntoView({behavior:'smooth',block:'center'});});
+      if(DRILL && DRILL.k===r.k){
+        s.appendChild(E('rect',{x:x-3,y:y0-3,width:bw+6,height:hh+6,fill:'none',
+          stroke:col('--brand'),'stroke-width':2,rx:4}));
+      }
+    }
+    if(r.f==='p') bb.setAttribute('opacity','.5');
+    if(r.f==='m') bb.setAttribute('opacity','.72');
+    const seen={}, lines=[];
+    const add=(k,t2)=>{if(seen[k])return; seen[k]=1; lines.push(t2);};
+    add(valKey,'<b>'+label+'</b> '+fmtR(v));
+    add('ti','Revenue '+fmtR(r.ti));
+    add('texp','Total expenses '+fmtR(r.texp));
+    add('np','Net profit '+fmtR(r.np));
+    hook(bb,'<b>'+r.lab+' &middot; '+(FLAB[r.f]||'Actual')+'</b><br>'+lines.join('<br>')
+      +(r.mix?'<br><span class="r">'+r.mix.replace(/ a\b/g,' actual').replace(/ b\b/g,' budget')+'</span>':''));
+    if(!dense){
+      const inside=hh>=22&&bw>=30;
+      LBL.push([x+bw/2, inside?(v>=0?y0+15:y0+hh-6):(v>=0?y0-7:Y(0)+14), fmtM(v),
+                (inside&&r.f!=='p')?'vin':'vl']);
+    }
+  });
+
+  const apts=[]; ser.forEach((r,i)=>{if(r.f==='a') apts.push([i,r[valKey]]);});
+  const f=fit(apts);
+  if(f&&apts.length>2){
+    const i0=apts[0][0], i1=apts[apts.length-1][0];
+    s.appendChild(E('line',{x1:PL+i0*gw+gw/2,y1:Y(f.a+f.b*i0),x2:PL+i1*gw+gw/2,y2:Y(f.a+f.b*i1),
+      stroke:col('--ink-3'),'stroke-width':2,'stroke-dasharray':'7 5','stroke-linecap':'round'}));
+  }
+  LBL.forEach(([x,y,t,c])=>txt(s,x,y,t,c,'middle'));
+
+  const lbEvery=ser.length>18?3:1;
+  ser.forEach((r,i)=>{ if(i%lbEvery===0||i===ser.length-1){
+    const t=txt(s,PL+i*gw+gw/2,H-30,r.lab,r.f==='a'?'tl':'tlb','middle');
+    t.setAttribute('transform','rotate(-36 '+(PL+i*gw+gw/2)+' '+(H-30)+')');}});
+
+  table(document.getElementById(tblId),['Period','Basis','Revenue','Other income','Total income',
+    'Payroll','All other expenses','Total expenses','Net profit'],
+    ser.map(r=>[r.lab,FLAB[r.f]||'Actual',fmtR(r.ti),fmtR(r.oi),fmtR(r.ti+r.oi),
+      fmtR(r['Payroll']),fmtR(r.texp-r['Payroll']),fmtR(r.texp),
+      (r.np<0?'<span class="dn">':'<span class="up">')+fmtR(r.np)+'</span>']));
+}
+const FYR=D.fyRanges, FYOF=k=>FYR.find(r=>r.k===k);
+function serFor(p){
+  let a=(p==='m'?D.ser2:D.ser2q).map(r=>({...r,__texp:r.texp}));
+  const fs=[...RNGS].map(FYOF).filter(Boolean);
+  if(fs.length) a=a.filter(r=>{const lo=r.m0||r.k, hi=r.m1||r.k; return fs.some(f=>lo>=f.from && hi<=f.to);});
+  if(FWD==='exc') a=a.filter(r=>r.f==='a'||r.f==='p');
+  return a;}
+CHARTS.push(()=>trend('c-rev','t-rev',serFor(REVP),'ti','--fc','Revenue'));
+CHARTS.push(()=>trend('c-exp','t-exp',serFor(EXPP),EXPC,'--s2',EXPC==='__texp'?'Total expenses':EXPC));
+chips('ch-rev',v=>{REVP=v;renderAll();});
+chips('ch-exp',v=>{EXPP=v;renderAll();});
+function syncFwd(v){['ch-fwd','ch-fwd2'].forEach(id=>{const h=document.getElementById(id);
+  if(h) [...h.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('on',x.dataset.v===v));});}
+chips('ch-fwd',v=>{FWD=v;syncFwd(v);renderAll();});
+chips('ch-fwd2',v=>{FWD=v;syncFwd(v);renderAll();});
+/* Range: several fiscal years can be on at once. All history clears the selection;
+   clicking a selected year turns it off; with none left the view returns to all history. */
+const RNGS=new Set();
+function syncRng(){['ch-rng','ch-rng2'].forEach(id=>{const h=document.getElementById(id);
+  if(h) [...h.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('on',
+      x.dataset.v==='all'?RNGS.size===0:RNGS.has(x.dataset.v)));});
+  RNG=RNGS.size?[...RNGS].sort().join(','):'all';
+  const labs=FYR.filter(f=>RNGS.has(f.k)).map(f=>f.lab);
+  ['rev-rng','exp-rng'].forEach(id=>{const e=document.getElementById(id);
+    if(e) e.textContent=labs.length?(' '+labs.join(', ')+' only.'):'';});}
+function rngChips(id){
+  const host=document.getElementById(id); if(!host||host.dataset.wired)return; host.dataset.wired='1';
+  host.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b)return;
+    const v=b.dataset.v;
+    if(v==='all') RNGS.clear(); else if(RNGS.has(v)) RNGS.delete(v); else RNGS.add(v);
+    syncRng(); renderAll();});
+}
+rngChips('ch-rng'); rngChips('ch-rng2');
+(function(){
+  const host=document.getElementById('ch-cat'); if(!host||host.dataset.built)return; host.dataset.built='1';
+  const opts=[['__texp','Total']].concat(D.opexCats.concat(D.salCats,['Subscription & Softwares','Currency Gains/Losses'])
+    .map(c=>[c,c==='Subscription & Softwares'?'Subscriptions':c==='Currency Gains/Losses'?'Currency':c]));
+  host.innerHTML=opts.map(([v,l],i)=>`<button class="chip${i===0?' on':''}" data-v="${v}">${l}</button>`).join('');
+  chips('ch-cat',v=>{EXPC=v;DRILL=null;
+    const nm=v==='__texp'?'Total expenses':v;
+    document.getElementById('exp-t').textContent=nm+', actual then budget';
+    document.getElementById('exp-lg').textContent=nm+', actual';
+    renderAll();});
+})();
+
+/* ===== shared column headings for the composition and growth tables ===== */
+const WH={hist:['Historic average',D.histN+' months, a month'],
+          l12 :['Last 12 months',D.l12Short+', a month'],
+          cm  :['Closing month',D.cmWin],
+          chg :['Change','Closing less last 12'],
+          shr :['Share','Of last 12 months']};
+const th=(k,cls)=>'<th class="'+(cls||'')+'">'+WH[k][0]+'<span class="gcount">'+WH[k][1]+'</span></th>';
+
+/* ===== growth over three named windows, the same table for revenue and for cost ===== */
+function growTable(hostId,key,adverseUp){
+  const host=document.getElementById(hostId); if(!host)return;
+  const g=D.groww[key]; if(!g)return;
+  let h='<table class="fin gtb"><thead><tr><th class="lab">Window</th>'
+   +'<th>'+g.lab+' then<span class="gcount">Period total</span></th>'
+   +'<th>'+g.lab+' now<span class="gcount">Period total</span></th>'
+   +'<th>Grown or shrunk<span class="gcount">Change between the two</span></th>'
+   +'<th>Compound monthly<span class="gcount">CMGR &middot; annualised</span></th></tr></thead><tbody>';
+  g.rows.forEach(r=>{
+    const adv = r.chg===null?false:(adverseUp?r.chg>0:r.chg<0);
+    const cl = adv?'gneg':'gpos';
+    h+='<tr><td class="lab">'+r.lab+'<span class="sub3">'+r.sub+'</span></td>'
+     +'<td><span class="pv">'+fmtT(r.then)+'</span><span class="small">'+fmtT(r.thenm)+' a month</span></td>'
+     +'<td><span class="pv">'+fmtT(r.now)+'</span><span class="small">'+fmtT(r.nowm)+' a month</span></td>'
+     +(r.chg===null?'<td class="dim">&mdash;</td>'
+        :'<td><span class="big '+cl+'">'+fmtP(r.chg)+'</span><span class="small">over '+r.gap+' months</span></td>')
+     +(r.cmgr===null?'<td class="dim">&mdash;</td>'
+        :'<td><span class="big '+cl+'">'+fmtP2(r.cmgr)+'</span><span class="small">'+fmtP(r.ann)+' a year</span></td>')
+     +'</tr>';});
+  host.innerHTML=h+'</tbody></table>';
+}
+CHARTS.push(()=>growTable('t-growrev','Revenue',false));
+CHARTS.push(()=>{
+  growTable('t-growexp',EXPC==='__texp'?'__texp':EXPC,true);
+  const t=document.getElementById('growexp-t');
+  if(t) t.textContent='How '+(EXPC==='__texp'?'total cost':EXPC.toLowerCase())+' has moved';
+});
+
+/* ===== what makes up the selected bucket ===== */
+function bucketDetail(){
+  const host=document.getElementById('t-bucket'); if(!host)return;
+  const ttl=document.getElementById('bucket-t');
+  const fg=host.closest('.cfig');
+  const car=(fg&&fg.dataset.open==='false')?'&#9656;':'&#9662;';
+  const O=D.ordM, OL=D.ordLab;
+  const idx=ym=>O.indexOf(ym);
+  /* a drilled period: every account in the bucket for those months, against its own
+     twelve month average, so whatever caused the outlier is named. */
+  if(DRILL){
+    const i0=idx(DRILL.m0), i1=idx(DRILL.m1);
+    if(i0<0||i1<0){DRILL=null;}
+    else{
+      const n=i1-i0+1;
+      const keys=EXPC==='__texp'
+        ? ['Subscription & Softwares','Equipment Rental','Facility Costs','Other Fixed Costs',
+           'Other Staff Costs','Payroll','Currency Gains/Losses']
+        : [EXPC];
+      const rows=[];
+      keys.forEach(k=>(D.accm[k]||[]).forEach(a=>{
+        const per=a.v.slice(i0,i1+1).reduce((x,y)=>x+y,0);
+        const avg=a.v.slice(-12).reduce((x,y)=>x+y,0)/12*n;
+        if(Math.abs(per)<1 && Math.abs(avg)<1) return;
+        rows.push({a:a.a,ent:a.ent,cat:k,per:per,avg:avg,d:per-avg});}));
+      rows.sort((x,y)=>Math.abs(y.d)-Math.abs(x.d));
+      const tp=rows.reduce((x,r)=>x+r.per,0), ta=rows.reduce((x,r)=>x+r.avg,0);
+      if(ttl) ttl.innerHTML='<span class="fcar">'+car+'</span>What made up '+DRILL.lab
+        +(EXPC==='__texp'?'':' &middot; '+EXPC);
+      let h='<p class="drillbar"><b>'+DRILL.lab+'</b> against the twelve month average over the same '
+        +n+' month'+(n>1?'s':'')+'. Biggest movers first; <b>offset</b> means the account moved against the total. '
+        +'<button class="chip" id="drill-clear">Clear</button></p>'
+        +'<table class="fin"><thead><tr><th class="lab">Account</th><th class="pct">Entity</th>'
+        +(EXPC==='__texp'?'<th class="pct">Category</th>':'')
+        +'<th>'+DRILL.lab+'</th><th>Twelve month average<span class="gcount">Same '+n+' month'+(n>1?'s':'')+'</span></th>'
+        +'<th>Difference</th><th>Effect<span class="gcount">Share of the movement</span></th></tr></thead><tbody>';
+      const td=tp-ta;
+      rows.slice(0,22).forEach(r=>{
+        h+='<tr><td class="lab">'+r.a+'</td><td class="pct">'+r.ent+'</td>'
+         +(EXPC==='__texp'?'<td class="pct">'+r.cat+'</td>':'')
+         +'<td>'+fmtT(r.per)+'</td><td>'+fmtT(r.avg)+'</td>'
+         +'<td class="'+(r.d>0?'neg':'good2')+'">'+fmtT(r.d)+'</td>'
+         +'<td class="pct">'+(Math.abs(td)<1?'&mdash;':(r.d*td>0?(r.d/td*100).toFixed(0)+'%':'offset'))+'</td></tr>';});
+      if(rows.length>22) h+='<tr class="pctrow"><td class="lab">'+(rows.length-22)
+        +' smaller accounts, grouped</td><td></td>'+(EXPC==='__texp'?'<td></td>':'')
+        +'<td>'+fmtT(rows.slice(22).reduce((x,r)=>x+r.per,0))+'</td>'
+        +'<td>'+fmtT(rows.slice(22).reduce((x,r)=>x+r.avg,0))+'</td>'
+        +'<td>'+fmtT(rows.slice(22).reduce((x,r)=>x+r.d,0))+'</td><td></td></tr>';
+      h+='<tr class="tot"><td class="lab">Total</td><td></td>'+(EXPC==='__texp'?'<td></td>':'')
+       +'<td>'+fmtT(tp)+'</td><td>'+fmtT(ta)+'</td>'
+       +'<td class="'+(td>0?'neg':'good2')+'">'+fmtT(td)+'</td><td class="pct">100%</td></tr>';
+      host.innerHTML=h+'</tbody></table>';
+      const cb=document.getElementById('drill-clear');
+      if(cb) cb.addEventListener('click',()=>{DRILL=null;renderAll();});
+      return;
+    }
+  }
+  const head=(first)=>'<table class="fin"><thead><tr><th class="lab">'+first+'</th>'
+    +'<th class="pct">Entity</th>'+th('hist')+th('l12')+th('cm')+th('chg')+th('shr')+'</tr></thead><tbody>';
+  const row=(lab,ent,r,tot,cls)=>'<tr class="'+(cls||'')+'"><td class="lab">'+lab+'</td>'
+    +'<td class="pct">'+ent+'</td><td>'+fmtT(r.hist)+'</td><td>'+fmtT(r.l12)+'</td><td>'+fmtT(r.cm)+'</td>'
+    +'<td class="'+(r.chg>0?'neg':'')+'">'+fmtT(r.chg)+'</td>'
+    +'<td class="pct">'+(tot?(r.l12tot/tot*100).toFixed(1)+'%':'&mdash;')+'</td></tr>';
+  const hint='<p class="drillbar">Click any actual bar in the chart above to see what made up that period.</p>';
+  if(EXPC==='__texp'){
+    if(ttl) ttl.innerHTML='<span class="fcar">'+car+'</span>What makes up total expenses';
+    const keys=['Subscription & Softwares','Equipment Rental','Facility Costs','Other Fixed Costs',
+                'Other Staff Costs','Payroll','Currency Gains/Losses'];
+    const tot=D.texpc.l12tot;
+    let h=hint+head('Category');
+    keys.forEach(k=>{const c=D.comp[k], sp=c.cptl12+c.jhbl12;
+      h+=row(k,sp?'CPT '+Math.round(c.cptl12/sp*100)+'%':'&mdash;',c,tot);});
+    h+=row('Total expenses','',D.texpc,tot,'tot');
+    host.innerHTML=h+'</tbody></table>'; return;
+  }
+  const c=D.comp[EXPC]||{accs:[],hist:0,l12:0,cm:0,chg:0,l12tot:0};
+  if(ttl) ttl.innerHTML='<span class="fcar">'+car+'</span>What makes up '+EXPC.toLowerCase();
+  let h=hint+head('Account');
+  c.accs.forEach(a=>h+=row(a.a,a.ent,a,c.l12tot));
+  h+=row(EXPC,'',c,c.l12tot,'tot');
+  host.innerHTML=h+'</tbody></table>';
+}
+CHARTS.push(bucketDetail);
+CHARTS.push(function(){
+  const set=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=v;};
+  const R=k=>D.groww[k].rows, W=(k,i)=>R(k)[i];
+  set('g-rev12',fmtP(W('Revenue',0).chg));
+  set('g-revytd',fmtP(W('Revenue',1).chg));
+  set('g-cost12',fmtP(W('__texp',0).chg));
+  set('g-costytd',fmtP(W('__texp',1).chg));
+  set('g-pay12',fmtP(W('Payroll',0).chg));
+  set('g-fac12',fmtP(W('Facility Costs',0).chg));
+  set('g-payytd',fmtP(W('Payroll',1).chg));
+  set('g-revytd2',fmtP(W('Revenue',1).chg));
+});
+
+/* ================= SUMMARISED INCOME STATEMENT ================= */
+let ISVIEW='cm', ISDET='sum';
+const SPECOF=d=>d==='sum'?ISPEC_SUM:ISPEC;
+CHARTS.push(function(){
+  const host=document.getElementById('t-is'); if(!host)return;
+  let cols, meta;
+  if(ISVIEW==='cm'){
+    const mk=(o,div,label,sub,cls)=>({label,sub,cls,get:k=>{const v=isGet(o,k);return v===null?null:v/div;}});
+    cols=[mk(FY['26'],12,'FY26',"Apr '25 – Mar '26",'act'),
+          mk(D.tr12,12,'Trailing 12',D.tr12.wins,'act'),
+          mk(D.tr3,3,'Trailing 3',D.tr3.wins,'act'),
+          mk(D.cm,1,'Closing month',"Nov '26",'act'),
+          {label:'Variance',sub:'Nov vs trailing 12',pct:true,
+           get:k=>{const t=isGet(D.tr12,k)/12, c1=isGet(D.cm,k);
+             return (t&&Math.abs(t)>500&&c1!==null)?(c1-t)/Math.abs(t):null;}}];
+    meta='Rand a month. Trailing windows end on the closing month, so trailing 12 is '+D.tr12.win+'.';
+  } else {
+    const mk=(o,label,sub,cls)=>({label,sub,cls,get:k=>isGet(o,k)});
+    cols=[mk(FY['26'],'FY26 actual',"Apr '25 – Mar '26",'act'),
+          mk(FY['27'],'FY27 to November','8 months','act'),
+          mk(PRED,'FY27 predicted','Full year','fut'),
+          mk(D.budYE,'FY27 budget','Full year','fut'),
+          {label:'Predicted',sub:'against FY26',pct:true,
+           get:k=>{const a=isGet(FY['26'],k), f=isGet(PRED,k);
+             return (a&&Math.abs(a)>500&&f!==null)?(f-a)/Math.abs(a):null;}}];
+    meta='Rand, period totals. Predicted is eight months of actual to November plus four months of budget.';
+  }
+  renderIS(host,'Summarised income statement',cols,{spec:SPECOF(ISDET)});
+  {const e=document.getElementById('is-s'); if(e) e.textContent=meta;}
+});
+chips('ch-is',v=>{ISVIEW=v;renderAll();});
+chips('ch-isd',v=>{ISDET=v;renderAll();});
+
+/* ================= THE TWO ENTITIES ================= */
+let ENTDET='sum';
+const EOBJ={};
+function entObj(y,e){
+  const k=y+e; if(EOBJ[k]) return EOBJ[k];
+  const o={}, p=e+'|';
+  Object.keys(FY[y]).forEach(x=>{if(x.indexOf(p)===0) o[x.slice(p.length)]=FY[y][x];});
+  return (EOBJ[k]=o);
+}
+CHARTS.push(function(){
+  const host=document.getElementById('t-ent'); if(!host)return;
+  const mk=(y,e,label,sub)=>({label,sub,cls:'act',get:k=>isGet(entObj(y,e),k)});
+  const cols=[mk('26','SS','CPT',"FY26 &middot; Apr '25 – Mar '26"),
+              mk('26','TFO','JHB',"FY26 &middot; Apr '25 – Mar '26"),
+              mk('27','SS','CPT','FY27 to November'),
+              mk('27','TFO','JHB','FY27 to November')];
+  renderIS(host,'The two entities',cols,{spec:SPECOF(ENTDET),extra:()=>{
+    let h='<tr class="pctrow"><td class="lab">Share of group income</td>'
+      +[['26','SS'],['26','TFO'],['27','SS'],['27','TFO']].map(([y,e])=>
+        '<td>'+((FY[y][e+'|ti']+FY[y][e+'|oi'])/(FY[y].ti+FY[y].oi)*100).toFixed(1)+'%</td>').join('')+'</tr>';
+    h+='<tr class="pctrow"><td class="lab">Income a month</td>'
+      +[['26','SS',12],['26','TFO',12],['27','SS',8],['27','TFO',8]].map(([y,e,n])=>
+        '<td>'+fmtT((FY[y][e+'|ti']+FY[y][e+'|oi'])/n)+'</td>').join('')+'</tr>';
+    return h;}});
+});
+chips('ch-entd',v=>{ENTDET=v;renderAll();});
+
+/* ================= CPT AND JHB REVENUE, LINES ON ONE AXIS ================= */
+let ENTP='q', ENTR='all';
+CHARTS.push(function(){
+  const host=document.getElementById('c-ent'); if(!host)return;
+  let ser=(ENTP==='m'?D.entM:D.entQ);
+  const fr=FYOF(ENTR);
+  if(fr) ser=ser.filter(r=>{
+    if(ENTP==='m') return r.k>=fr.from&&r.k<=fr.to;
+    const q=D.ser2q.find(x=>x.k===r.k);
+    return q?(q.m0>=fr.from&&q.m1<=fr.to):true;});
+  if(ser.length<2) ser=(ENTP==='m'?D.entM:D.entQ);
+  const W=940,PL=88,PR=64,PT=48,PB=58,H=356,BH=H-PB-PT;
+  const s=svg(host,W,H); s.classList.add('hoverable');
+  const iw=W-PL-PR, gw=iw/Math.max(1,ser.length-1);
+  const bt=ticks(0,Math.max(...ser.map(r=>Math.max(r.cpt,r.jhb))),4);
+  const Y=v=>PT+BH*((bt.hi-v)/((bt.hi-bt.lo)||1));
+  const X=i=>PL+i*gw;
+  bt.vals.forEach(v=>{s.appendChild(E('line',{x1:PL,y1:Y(v),x2:W-PR,y2:Y(v),class:'gl'}));
+    txt(s,PL-10,Y(v)+4,fmtM(v),'tl','end');});
+  txt(s,PL-10,PT-14,'RAND','ab','end');
+  const dense=ser.length>18;
+  const SS=[['cpt','CPT','--fc'],['jhb','JHB','--s3']];
+  /* a least squares trend through each entity, drawn first so the series sits on top */
+  const TRD={};
+  SS.forEach(([k,lab,cv])=>{
+    const f=fit(ser.map((r,i)=>[i,r[k]]));
+    if(!f) return;
+    const y0=f.a, y1=f.a+f.b*(ser.length-1);
+    TRD[k]={f,y0,y1};
+    /* with two points the fit is the series itself, so drawing it adds nothing */
+    if(ser.length<3) return;
+    const cl=v=>Math.max(bt.lo,Math.min(bt.hi,v));
+    s.appendChild(E('line',{x1:X(0),y1:Y(cl(y0)),x2:X(ser.length-1),y2:Y(cl(y1)),
+      stroke:col(cv),'stroke-width':2,'stroke-dasharray':'7 5','stroke-linecap':'round',opacity:.45}));
+  });
+  SS.forEach(([k,lab,cv])=>{
+    const c=col(cv);
+    s.appendChild(E('polyline',{points:ser.map((r,i)=>X(i)+','+Y(r[k])).join(' '),
+      fill:'none',stroke:c,'stroke-width':2.6,'stroke-linejoin':'round','stroke-linecap':'round'}));
+    ser.forEach((r,i)=>{
+      const m=E('circle',{cx:X(i),cy:Y(r[k]),r:r.f==='p'?3:4,fill:r.f==='p'?col('--surface'):c,
+        stroke:c,'stroke-width':2});
+      s.appendChild(m);
+      hook(m,'<b>'+r.lab+' &middot; '+lab+'</b><br>Revenue '+fmtR(r[k])
+        +'<br><span class="r">'+(r.tot?(r[k]/r.tot*100).toFixed(1):'0')+'% of group &middot; group '+fmtR(r.tot)+'</span>'
+        );
+    });
+    const lastR=ser[ser.length-1];
+    const t=txt(s,W-PR+10,Y(lastR[k])+4,lab,'vl','start'); t.setAttribute('fill',c);
+  });
+  /* Only the points that carry meaning are labelled: the start, the end and the
+     peak of each line. Each label sits on a filled plate in its own series
+     colour, so it stays readable over a line, a gridline or the other series.
+     Everything else is on hover and in the data table. */
+  {
+    const BOX=[], hit=b=>BOX.some(o=>!(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3]));
+    SS.forEach(([k,lab,cv])=>{
+      let pk=0; ser.forEach((r,i)=>{if(r[k]>ser[pk][k])pk=i;});
+      const want=[...new Set([0,pk,ser.length-1])].sort((a,b)=>a-b);
+      want.forEach(i=>{
+        const r=ser[i], t=fmtM(r[k]), w=t.length*6.6+10;
+        const anch=i===0?'start':i===ser.length-1?'end':'middle';
+        const cx=X(i)+(i===0?4:i===ser.length-1?-4:0);
+        const x0=anch==='start'?cx:anch==='end'?cx-w:cx-w/2;
+        const other=k==='cpt'?r.jhb:r.cpt, up=r[k]>=other;
+        const order=up?[-14,-30,-46,18,34]:[18,34,50,-14,-30];
+        for(const dy of order){
+          const y=Y(r[k])+dy;
+          if(y<PT+12||y>PT+BH-4) continue;
+          const b=[x0-3,y-13,x0+w+3,y+4];
+          if(hit(b)) continue;
+          BOX.push(b); chip(s,cx,y,t,col(cv),anch); break;
+        }
+      });
+    });
+  }
+  /* axis labels stay horizontal while there is room for them */
+  const lbEvery=ser.length>22?3:ser.length>14?2:1;
+  const rot=ser.length>11;
+  ser.forEach((r,i)=>{ if(i%lbEvery===0||i===ser.length-1){
+    const t=txt(s,X(i),H-(rot?30:26),r.lab,'tl','middle');
+    if(rot) t.setAttribute('transform','rotate(-36 '+X(i)+' '+(H-30)+')');}});
+  const sl=document.getElementById('ent-slope');
+  if(sl){
+    const per=ENTP==='m'?'a month':'a quarter';
+    const bits=SS.map(([k,lab])=>{const t=TRD[k]; if(!t) return '';
+      const d=ENTP==='m'?t.f.b:t.f.b;
+      return lab+' '+(d>=0?'up ':'down ')+fmtM(Math.abs(d))+' '+per;}).filter(Boolean);
+    sl.textContent=(bits.length?' Linear trend over '+(fr?fr.lab:'all history')+': '+bits.join('; ')+'.':'');
+  }
+  table(document.getElementById('t-entser'),['Period','CPT','JHB','Group','CPT share'],
+    ser.map(r=>[r.lab+(r.f==='p'?' (part month)':''),fmtR(r.cpt),fmtR(r.jhb),'<b>'+fmtR(r.tot)+'</b>',
+      (r.tot?(r.cpt/r.tot*100).toFixed(1):'0')+'%']));
+});
+chips('ch-entp',v=>{ENTP=v;renderAll();});
+chips('ch-entr',v=>{ENTR=v;renderAll();});
+
+/* ================= CASH WATERFALL ================= */
+CHARTS.push(function(){
+  const host=document.getElementById('c-wf'); if(!host)return;
+  const wf=D.wf;
+  const items=[{lab:'Opening',sub:wf[0].d,v:wf[0].tot,kind:'bal',run:wf[0].tot}];
+  let run=wf[0].tot;
+  for(let i=1;i<wf.length;i++){
+    const lab=wf[i].live?'Dec to date':wf[i].d.split(' ').slice(1).join(' ');
+    items.push({lab,sub:wf[i].d,v:wf[i].mv,kind:'mv',from:run,run:run+wf[i].mv,e:wf[i]});run+=wf[i].mv;}
+  items.push({lab:wf[wf.length-1].live?'Today':'Closing',sub:wf[wf.length-1].d,v:run,kind:'bal',run:run,
+              live:wf[wf.length-1].live});
+  const W=940,H=330,PL=58,PR=16,PB=58,PT=30;
+  const s=svg(host,W,H); s.classList.add('hoverable');
+  const iw=W-PL-PR, ih=H-PB-PT, gw=iw/items.length;
+  const tops=items.flatMap(it=>it.kind==='bal'?[0,it.v]:[it.from,it.run]);
+  const t0=ticks(Math.min(0,...tops),Math.max(...tops),4);
+  const mx=t0.hi, mn=t0.lo;
+  const Y=v=>PT+ih*((mx-v)/((mx-mn)||1));
+  t0.vals.forEach(v=>{s.appendChild(E('line',{x1:PL,y1:Y(v),x2:W-PR,y2:Y(v),class:'gl'}));txt(s,PL-7,Y(v)+4,fmtM(v),'tl','end');});
+  txt(s,PL-7,PT-12,'RAND','ab','end');
+  const WBOX=[]; const WHITS=b=>WBOX.some(o=>!(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3]));
+  items.forEach((it,i)=>{
+    const bw=Math.min(40,gw*0.62), x=PL+i*gw+(gw-bw)/2;
+    let y,hh,c;
+    if(it.kind==='bal'){y=Y(it.v);hh=Y(0)-Y(it.v);c=col('--brand');}
+    else{const a=Y(it.from),b2=Y(it.run);y=Math.min(a,b2);hh=Math.max(3,Math.abs(a-b2));c=col(it.v>=0?'--s3':'--bad');}
+    const bb=vbar(s,x,y,bw,hh,c,2);
+    const ap=it.e&&it.e.apportioned;
+    hook(bb,it.kind==='bal'?'<b>'+it.sub+'</b><br>Total bank '+fmtR(it.v)
+       +(it.live?'<br><span class="r">Live bank position, not a month end</span>':'')
+      :'<b>'+it.sub+'</b><br>Movement '+fmtR(it.v)+'<br>Closing total bank '+fmtR(it.run)
+       +'<br><span class="r">CPT '+fmtR(it.e.ss)+' &middot; JHB '+fmtR(it.e.tfo)+'</span>'
+       +(ap?'<br><span class="r">Entity split apportioned on the exported ratio</span>':''));
+    /* Balances and increases are labelled above the bar, decreases below it,
+       always the same gap from the bar edge, so every label sits evenly. */
+    const t0s=fmtM(it.v), GAP=7, FS=10.5;
+    const below=it.kind==='mv'&&it.v<0;
+    let ly=below?y+hh+GAP+FS-2:y-GAP;
+    if(below&&ly>Y(mn)-4) ly=y-GAP;
+    const lt=txt(s,x+bw/2,ly,t0s,'vl','middle');
+    lt.style.fontSize=FS+'px';
+    const t=txt(s,x+bw/2,H-40,it.lab,'tl','middle');
+    t.setAttribute('transform','rotate(-42 '+(x+bw/2)+' '+(H-40)+')');
+  });
+  table(document.getElementById('t-wf'),['Month end','CPT','JHB','Total bank','Movement'],
+    wf.map(w=>[w.d+(w.apportioned?' (split apportioned)':''),fmtR(w.ss),fmtR(w.tfo),'<b>'+fmtR(w.tot)+'</b>',
+      w.mv===null?'—':(w.mv<0?'<span class="dn">':'<span class="up">')+fmtR(w.mv)+'</span>']));
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  set('c-open',fmtM2(D.cash.open)); set('c-close',fmtM2(D.cash.close));
+  set('c-move',(D.cash.move<0?'down ':'up ')+fmtM2(Math.abs(D.cash.move)));
+  set('c-closeD',D.cash.closeD);
+  set('c-monthEnd',fmtM2(D.cash.monthEnd)); set('c-monthEndD',D.cash.monthEndD);
+  set('c-n',D.cash.n);
+});
+
+/* ================= BUDGET vs ACTUAL ================= */
+let BUDV='jul', BUDDET='sum';
+CHARTS.push(function(){
+  const host=document.getElementById('t-bva'); if(!host)return;
+  let b,a,n,title,sub,alab;
+  const inc=o=>o.ti+o.oi;
+  if(BUDV==='jul'){b=D.budJul;a=D.cm;n=1;title='November 2026 only';alab='Actual';
+    sub='Rand. November 2026 against the November line of the detailed budget.';}
+  else if(BUDV==='ytd'){b=D.budYTD;a=FY['27'];n=8;title='April to November 2026';alab='Actual';
+    sub='Rand. Income is '+fmtP0(inc(FY['27'])/inc(D.budYTD)-1)+(inc(FY['27'])>=inc(D.budYTD)?' ahead of':' behind')+' budget, total cost '+fmtP0(FY['27'].texp/D.budYTD.texp-1)+' over.';}
+  else {b=D.budYE;a=PRED;n=12;title='Full year to March 2027';alab='Predicted';
+    sub='Rand. Predicted is eight months of actual to November plus four months of the re-forecast budget.';}
+  const cols=[{label:'Budget',sub:title,cls:'fut',get:k=>isGet(b,k)},
+              {label:alab,sub:title,cls:'act',get:k=>isGet(a,k)},
+              {label:'Variance',sub:alab+' less budget',dir:true,nomargin:true,get:k=>{const bv=isGet(b,k),av=isGet(a,k);return (av===null&&bv===null)?null:(av||0)-(bv||0);}},
+              {label:'%',sub:'',pct:true,get:k=>{const bv=isGet(b,k),av=isGet(a,k);
+                return (bv&&Math.abs(bv)>500)?((av||0)-bv)/Math.abs(bv):null;}}];
+  renderIS(host,'Budget against '+alab.toLowerCase()+' &middot; '+title,cols,
+   {spec:SPECOF(BUDDET),extra:()=>{
+    let h='';
+    if(n>1){
+      h+='<tr class="pctrow"><td class="lab">Income a month</td><td>'+fmtT(inc(b)/n)+'</td><td>'+fmtT(inc(a)/n)+'</td><td class="'+(inc(a)<inc(b)?'neg':'good2')+'">'+fmtT((inc(a)-inc(b))/n)+'</td><td>'+fmtP0(inc(a)/inc(b)-1)+'</td></tr>';
+      h+='<tr class="pctrow"><td class="lab">Total cost a month</td><td>'+fmtT(b.texp/n)+'</td><td>'+fmtT(a.texp/n)+'</td><td class="'+(a.texp>b.texp?'neg':'good2')+'">'+fmtT((a.texp-b.texp)/n)+'</td><td>'+fmtP0(a.texp/b.texp-1)+'</td></tr>';
+    }
+    return h;}});
+  {const e=document.getElementById('bud-s'); if(e) e.textContent=sub;}
+});
+chips('ch-bud',v=>{BUDV=v;renderAll();});
+chips('ch-budd',v=>{BUDDET=v;renderAll();});
+
+/* ================= HEADLINE COMPARISON ================= */
+CHARTS.push(function(){
+  const host=document.getElementById('c-head'); if(!host)return;
+  const a=FY['26'], b=D.budYE, f=PRED;
+  const inc=o=>o.ti+o.oi;
+  const G=[{m:'Total income',p:inc(a),f:inc(f),b:inc(b)},
+           {m:'Total expenses',p:a.texp,f:f.texp,b:b.texp},
+           {m:'Net profit',p:a.np,f:f.np,b:b.np}];
+  const SS=[['p','FY26 actual','--pri'],['f','FY27 predicted','--fc'],['b','FY27 budget','--bud']];
+  const W=940,H=340,PL=72,PR=30,PB=44,PT=54;
+  const s=svg(host,W,H); s.classList.add('hoverable');
+  const iw=W-PL-PR, ih=H-PB-PT;
+  const vals=G.flatMap(g=>SS.map(([k])=>g[k]).filter(v=>v!==null&&v!==undefined));
+  const tk=ticks(Math.min(...vals,0),Math.max(...vals,0),4);
+  const mx=tk.hi, mn=tk.lo, span=(mx-mn)||1;
+  const zero=PT+ih*(mx/span), Y=v=>PT+ih*((mx-v)/span), gw=iw/G.length;
+  tk.vals.forEach(v=>{s.appendChild(E('line',{x1:PL,y1:Y(v),x2:W-PR,y2:Y(v),class:'gl'}));txt(s,PL-8,Y(v)+4,fmtM(v),'tl','end');});
+  s.appendChild(E('line',{x1:PL,y1:zero,x2:W-PR,y2:zero,stroke:col('--axis'),'stroke-width':1.4}));
+  G.forEach((g,i)=>{
+    const pr=SS.filter(([k])=>g[k]!==null&&g[k]!==undefined);
+    const bw=Math.min(74,(gw*0.66)/pr.length), x0=PL+i*gw+(gw-bw*pr.length-8*(pr.length-1))/2;
+    pr.forEach(([k,lab,c],j)=>{
+      const v=g[k], x=x0+j*(bw+8), y=v>=0?Y(v):zero, hh=Math.abs(Y(v)-zero);
+      const bb=vbar(s,x,y,bw,hh,col(c),3);
+      hook(bb,'<b>'+g.m+' &middot; '+lab+'</b><br>'+fmtR(v));
+      txt(s,x+bw/2,(v>=0?y-9:zero-9),fmtM2(v),'vl','middle');});
+    txt(s,PL+i*gw+gw/2,H-16,g.m,'vl2','middle');});
+  txt(s,PL,20,'Rand millions','tl');
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  set('k-fy26',fmtM2(inc(a))); set('k-fy26c','Total income &middot; net profit '+fmtM2(a.np));
+  set('k-ti',fmtM2(inc(f))); set('k-tic','Total income &middot; '+(f.np<0?'net loss ':'net profit ')+fmtM2(Math.abs(f.np)));
+  set('k-cash',fmtM2(D.cash.close));
+  set('k-cashc','Total bank at '+D.cash.closeD+' &middot; '+(D.cash.move<0?'down ':'up ')+fmtM2(Math.abs(D.cash.move))+' in '+D.cash.n+' months');
+  set('l-fy26',fmtM2(inc(a))); set('l-fy26n',fmtM2(a.np));
+  set('l-ti',fmtM2(inc(f))); set('l-np',(f.np<0?'a loss of ':'a profit of ')+fmtM2(Math.abs(f.np)));
+  set('l-bti',fmtM2(inc(b))); set('l-bnp',fmtM2(Math.abs(b.np)));
+  set('l-var',fmtM2(f.np-b.np));
+  set('l-range','Across the four readings in section 4 the year ends anywhere from '+fmtM2(Math.min(...D.ye.sc.map(x=>x.fy.np)))+' to '+fmtM2(Math.max(...D.ye.sc.filter(x=>x.flag!=='bad').map(x=>x.fy.np)))+', and the budget as filed would have to be met in full to show a profit.');
+});
+
+/* ================= 4. WHERE FY27 ENDS ================= */
+const YE=D.ye;
+const SCCOL={good:'--s3',base:'--fc',warn:'--s2',low:'--bad'};
+CHARTS.push(function(){
+  const host=document.getElementById('c-ye'); if(!host)return;
+  const sc=YE.sc;
+  const W=760,PL=246,PR=96,PT=46,PB=26,H=PT+PB+sc.length*58;
+  const s=svg(host,W,H); s.classList.add('hoverable');
+  const vals=sc.map(x=>x.fy.np);
+  const bt=ticks(Math.min(0,...vals)*1.22,Math.max(0,...vals)*1.22,5);
+  const X=v=>PL+(W-PL-PR)*((v-bt.lo)/((bt.hi-bt.lo)||1));
+  const z=X(0);
+  bt.vals.forEach(v=>{
+    s.appendChild(E('line',{x1:X(v),y1:PT-10,x2:X(v),y2:H-PB+4,class:'gl'}));
+    txt(s,X(v),PT-16,fmtM(v),'lbl3','middle');});
+  txt(s,10,18,'FY27 net profit, rand','lbl3','start');
+  s.appendChild(E('line',{x1:z,y1:PT-10,x2:z,y2:H-PB+4,stroke:col('--axis'),'stroke-width':1.4}));
+  sc.forEach((x,i)=>{
+    const y=PT+i*58+10, hh=34, v=x.fy.np;
+    const c=col(SCCOL[x.flag]||'--s1');
+    const x0=v>=0?z:X(v), ww=Math.abs(X(v)-z);
+    const bb=hbar(s,x0,y,ww,hh,c,3);
+    hook(bb,'<b>'+x.lab+'</b><br>'+x.note
+      +'<br>FY27 total income '+fmtR(x.fy.ti+x.fy.oi)
+      +'<br>FY27 total cost '+fmtR(x.fy.texp)
+      +'<br>FY27 net '+fmtR(v));
+    txt(s,PL-12,y+hh/2-2,x.labS,'lbl1','end');
+    txt(s,PL-12,y+hh/2+15,fmtR(x.revm)+' a month','lbl2','end');
+    const tv=txt(s,v>=0?X(v)+10:X(v)-10,y+hh/2+6,fmtM2(v),'lblv',v>=0?'start':'end');
+    tv.setAttribute('fill',c);
+  });
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  set('y-ytdnp',(YE.ytdNp<0?'a loss of ':'a profit of ')+fmtM2(Math.abs(YE.ytdNp)));
+  set('y-needm',fmtM2(YE.needFYm));
+  set('y-costm',fmtM2(YE.costM));
+  table(document.getElementById('t-ye'),
+    ['December to March','Revenue a month','Revenue, four months','FY27 total income','FY27 net profit'],
+    sc.map(x=>[x.lab,fmtT(x.revm),fmtT(x.rem.ti),fmtT(x.fy.ti+x.fy.oi),
+      '<b style="color:'+(x.fy.np<0?'var(--bad)':'var(--good)')+'">'+fmtT(x.fy.np)+'</b>'])
+      .concat([
+        ['<b>Revenue that would end FY27 at zero</b>',fmtT(YE.needFYm),fmtT(YE.needFY),
+         fmtT(D.fy['27'].ti+D.fy['27'].oi+YE.needFY+YE.sc[0].rem.oi),'<b>'+fmtT(0)+'</b>']]));
+});
+
+/* ================= 6. ACCOUNTS RECEIVABLE ================= */
+const AR=D.ar;
+/* rand axis labels without a trailing zero: R0, R1m, R2m */
+const fmtAx=v=>{const a=Math.abs(v);
+  if(a>=1e6){const x=a/1e6; return (v<0?'-R':'R')+(x%1?x.toFixed(1):x.toFixed(0))+'m';}
+  if(a>=1000){const x=a/1000; return (v<0?'-R':'R')+(x%1?x.toFixed(1):x.toFixed(0))+'k';}
+  return (v<0?'-R':'R')+Math.round(a);};
+const fmtPc1=v=>(v*100).toFixed(1)+'%';
+/* a white plate with a thin border, as the reference pack draws its line labels */
+function plate(p,x,y,s,anch='middle'){
+  const g=E('g'), w=s.length*6.9+13, h=19;
+  const x0=anch==='middle'?x-w/2:anch==='end'?x-w:x;
+  g.appendChild(E('rect',{x:x0,y:y-13,width:w,height:h,rx:5,
+    fill:col('--arplate'),stroke:col('--arplateb'),'stroke-width':1}));
+  const t=E('text',{x:x0+w/2,y,class:'arpl','text-anchor':'middle'}); t.textContent=s;
+  g.appendChild(t); p.appendChild(g); return g;
+}
+CHARTS.push(function(){
+  const host=document.getElementById('c-ar'); if(!host)return;
+  const m=AR.m;
+  const W=940,PL=78,PR=76,PT=44,PB=44,H=372,BH=H-PB-PT;
+  const s=svg(host,W,H); s.classList.add('hoverable');
+  const iw=W-PL-PR, gw=iw/m.length;
+  const bt=ticks(0,Math.max(...m.map(x=>x.inv)),5);
+  const Y=v=>PT+BH*((bt.hi-v)/((bt.hi-bt.lo)||1));
+  const YP=v=>PT+BH*(1-v);                       /* the unpaid axis is always nought to one */
+  bt.vals.forEach(v=>{
+    s.appendChild(E('line',{x1:PL,y1:Y(v),x2:W-PR,y2:Y(v),class:'gl'}));
+    txt(s,PL-10,Y(v)+4,fmtAx(v),'tl','end');});
+  [0,0.25,0.5,0.75,1].forEach(v=>txt(s,W-PR+10,YP(v)+4,Math.round(v*100)+'%','tl','start'));
+  txt(s,W-PR+10,PT-14,'Unpaid','tl','start');
+  const bw=Math.min(50,gw*0.56);
+  m.forEach((x,i)=>{
+    const cx=PL+i*gw+gw/2, x0=cx-bw/2;
+    const yTop=Y(x.inv), hTot=Y(0)-Y(x.inv);
+    const hOut=x.inv?hTot*(x.out/x.inv):0;
+    if(x.paid>0){
+      const bb=vbar(s,x0,yTop+hOut,bw,hTot-hOut,col('--arpaid'),0);
+      hook(bb,'<b>'+x.lab+' &middot; paid</b><br>'+fmtR(x.paid)+'<br><span class="r">'
+        +(100-(x.pct||0)*100).toFixed(1)+'% of '+fmtR(x.inv)+' invoiced</span>');
+    }
+    if(hOut>0.4){
+      const bb=vbar(s,x0,yTop,bw,hOut,col('--arout'),2);
+      hook(bb,'<b>'+x.lab+' &middot; still outstanding</b><br>'+fmtR(x.out)+'<br><span class="r">'
+        +((x.pct||0)*100).toFixed(1)+'% of '+fmtR(x.inv)+' invoiced</span>');
+    }
+    txt(s,cx,H-24,x.labX||x.lab,'tl','middle');
+  });
+  const pts=m.map((x,i)=>[PL+i*gw+gw/2,YP(x.pct||0)]);
+  s.appendChild(E('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',
+    stroke:col('--arline'),'stroke-width':2,'stroke-dasharray':'6 4','stroke-linejoin':'round'}));
+  m.forEach((x,i)=>{
+    const cx=pts[i][0], cy=pts[i][1];
+    const mk=E('circle',{cx,cy,r:3.6,fill:col('--arplate'),stroke:col('--arline'),'stroke-width':2});
+    s.appendChild(mk);
+    hook(mk,'<b>'+x.lab+'</b><br>'+fmtPc1(x.pct||0)+' unpaid<br><span class="r">'
+      +fmtR(x.out)+' of '+fmtR(x.inv)+'</span>');
+    const ly=Math.max(PT+12,Math.min(PT+BH-4,cy-13));
+    plate(s,cx,ly,fmtPc1(x.pct||0),'middle');
+  });
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  set('k-ar',fmtM2(AR.tot.tot));
+  set('k-arc','At '+AR.asAt+' &middot; '+Math.round(AR.tot.share*100)+'% past due &middot; CPT '
+    +fmtM2(AR.ent.CPT.tot)+', JHB '+fmtM2(AR.ent.JHB.tot));
+  table(document.getElementById('t-ar'),
+    ['Invoice month','Invoiced','Paid','Still outstanding','Percentage unpaid'],
+    m.map(x=>[x.lab,fmtT(x.inv),fmtT(x.paid),fmtT(x.out),
+      x.pct===null?fmtPc1(0):fmtPc1(x.pct)])
+    .concat([['<b>Total debtors at '+AR.asAt+'</b>','','','<b>'+fmtT(AR.tot.tot)+'</b>','']]));
+});
+
+/* the two ageing tables, in the reference pack's own layout: zero shows as R0,
+   overdue amounts are red, and the two closing rows are navy */
+const r0=v=>'R'+grp(v||0);
+function arTab(host,cols,rows){
+  if(!host)return;
+  host.innerHTML='<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'
+   +rows.map(r=>'<tr'+(r.cls?' class="'+r.cls+'"':'')+'>'
+     +r.c.map(c=>'<td'+(c[1]?' class="'+c[1]+'"':'')+'>'+c[0]+'</td>').join('')+'</tr>').join('')
+   +'</tbody></table>';
+}
+CHARTS.push(function(){
+  const host=document.getElementById('t-arpast'); if(!host)return;
+  const P=AR.pcols.map(c=>c[0]), t=AR.tot;
+  const rows=AR.rows.filter(r=>r.past>0).sort((a,b)=>b.past-a.past).map(r=>({
+    c:[[r.cust,'c'],[r.msLab,'c']].concat(
+      P.map(k=>[r0(r[k]),'v']),
+      [[r0(r.past),'v'],[r0(r.tot),'v'],[(r.past/r.tot*100).toFixed(1)+'%','c']])}));
+  rows.push({cls:'tot',c:[['Total past due',''],['','']].concat(
+    P.map(k=>[r0(t[k]),'v']),
+    [[r0(t.past),'v'],[r0(t.tot),'v'],[(t.past/t.tot*100).toFixed(1)+'%','']])});
+  rows.push({cls:'tot',c:[['Not yet due',''],['',''],['',''],['',''],['',''],['',''],
+    [r0(t.notdue),'v'],[r0(t.tot),'v'],[(t.notdue/t.tot*100).toFixed(1)+'%','']]});
+  arTab(host,['Customer','Invoice months'].concat(AR.pcols.map(c=>c[1]),
+    ['Past due total','Total balance','Share past due']),rows);
+});
+CHARTS.push(function(){
+  const host=document.getElementById('t-arage'); if(!host)return;
+  const C=AR.cols.map(c=>c[0]), t=AR.tot;
+  const rows=AR.rows.slice().sort((a,b)=>b.tot-a.tot).map(r=>({
+    c:[[r.cust,'c']].concat(C.map(k=>[r0(r[k]),'v']),[[r0(r.tot),'v']])}));
+  rows.push({cls:'tot',c:[['Total','']].concat(C.map(k=>[r0(t[k]),'v']),[[r0(t.tot),'v']])});
+  rows.push({cls:'tot',c:[['Share of the book','']].concat(
+    C.map(k=>[(t[k]/t.tot*100).toFixed(1)+'%','']),[['100.0%','']])});
+  arTab(host,['Customer'].concat(AR.cols.map(c=>c[1]),['Total']),rows);
+});
+
+/* ================= footer ================= */
+document.getElementById('foot-note').innerHTML='The group is consolidated from two Xero organisations: Searle Street Post Production (Pty) Ltd trading as The Refinery, shown here as CPT, and The First Order (Pty) Ltd trading as The Refinery, shown as JHB. Both are reported on the Searle Street financial year, April to March, as a single group entity, so FY26 is the twelve months to 31 March 2026 and FY27 closes on 31 March 2027. All figures come from the monthly Xero profit and loss and balance sheet for each entity, pulled on 9 December 2026 into the group\u2019s own reporting workbooks. Every account in both ledgers is allocated to one of the nine categories the group uses. No new accounts appeared in this export, so the allocation is unchanged from the October pack; Admin Fees in The First Order stays in other fixed costs and is nil in every period. FY25 and FY26 reconcile to the October pack on every line. One consolidation adjustment has been made: April 2024 carried a R3,000,000 intercompany charge from Searle Street to The First Order, which appears as Sales revenue in CPT and Production Costs in JHB. Both legs are removed, so FY25 revenue and cost of sales are each R3,000,000 lower than the sum of the two ledgers and FY25 net profit is unchanged. Trailing periods end on the closing month, so trailing twelve months is '+D.tr12.win+' and trailing three months is '+D.tr3.win+'. Comparative periods start in April 2024 because the Searle Street export begins there. Cost of goods sold and gross profit are not shown: every cost category sits in one expense block beneath total income, and total income is revenue plus other income, which is the group\u2019s own rolled up layout. Cash on hand is the total bank line from each balance sheet, added without elimination, with the live position at 2 December 2026 taken from the group\u2019s own cash flow summary. Every month end bank balance to October agrees with the October pack. Since the October pack Xero has restated two earlier months by small amounts: CPT office expenses for May 2026 are R193 higher and JHB production costs for October 2026 are R312 lower, so October net profit is now R657,815 against R657,502 shown before; the current export is used throughout. The planning file carries two parallel budgets. Its Budget tab now carries salaries to March 2027 and agrees with the re-forecast for December to March; it is used for April to November, where it is the original budget that actual is measured against. The four remaining months come from its '+D.meta.budTab+' tab, which is the re-forecast: salaries run to March at R'+fmtN(D.ye.wage)+' a month and facility, staff, equipment and other fixed costs are updated. That tab backfills actuals over the elapsed months, which is why it is not used for them. No payroll restatement is applied this month. FY27 predicted is the eight months of actual to November plus those four re-forecast months, and nothing else. The four readings of December to March in section 4 all carry that same cost base; only revenue changes between them. Committed work is the Total Remaining (ZAR) column of the incoming revenue tab in the budget file, summed over the jobs marked In, R'+fmtN(D.pipe.commit)+', and spread evenly over the four months, with nothing assumed to convert. Kings of Durban (R3,000,000) and Stained Glass Telenovela The Royal Mistress (R2,700,000) are now marked In, against Bidding in the October pack, and make up most of that figure. No intercompany trading eliminations beyond the April 2024 item have been processed. Receivables are the two Xero Aged Receivables Detail reports at '+D.ar.asAt+', one for each entity, aged by due date in monthly periods. Current is what is not yet due, one month is up to a month overdue, two months the next, three months the one after that, and Xero\u2019s four months and older columns are added into a single four months and older column carrying R'+fmtN(D.ar.tot.p4p)+'. The October pack aged at 30 November on Xero\u2019s calendar month buckets; the two are close but not identical at the edges. The book is R'+fmtN(D.ar.tot.tot)+' across '+D.ar.n+' customers and '+D.ar.nInv+' open invoices. Xero\u2019s export gives no invoice line for balances in its older column, R171,436 in CPT and R87,030 in JHB. Those that match an old invoice in the October pack (Denzel Alpha Studios, Reuben Odanga, KAE Dear Sis Dolly) are placed in that invoice\u2019s month; the rest is currency revaluation on open foreign invoices (Into Deep Limited R62,178, Lindt R983, Good Problem less R628) and is spread over that customer\u2019s open invoices, so every rand is attributed to a month and a bucket. The JHB book carries R23,644 owed by Searle Street, which is intercompany and would eliminate on consolidation against a matching payable in CPT; it is left in because the matching payable has not been confirmed, and it is 0.9% of the book. Invoiced value a month comes from the two account transaction ledgers, approved invoices posted to accounts receivable, gross of value added tax, so invoiced and outstanding sit on the same basis. Invoices deleted or voided in Xero since the October pack drop out of earlier months, which moves September to November slightly. The ledgers and the ageing both run to 9 December, so December is a part month and is marked as in progress. Every chart has a data table beneath it.';
+
+
+/* ================= sliders: Dec to Mar ================= */
+(function(){
+  const sc=YE.sc, costM=YE.costM, rem=YE.nrem, oiRem=sc[0].rem.oi;
+  const rev=document.getElementById('s-rev'), cut=document.getElementById('s-cut');
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  set('s-costm',grp(costM));
+  let jobsM=null;
+  try{const j=JSON.parse(localStorage.getItem('refinery-jobs-total')||'null'); if(j&&j.decMar!=null) jobsM=j.decMar/rem;}catch(e){}
+  const pres=[...sc.map(x=>({lab:x.labS,v:x.revm}))];
+  if(jobsM!==null) pres.push({lab:'My jobs page',v:jobsM});
+  pres.push({lab:'Break even',v:YE.needFYm});
+  const ph=document.getElementById('s-pres');
+  ph.innerHTML=pres.map((p,i)=>'<button class="chip" data-i="'+i+'">'+p.lab+'</button>').join('');
+  ph.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{rev.value=Math.round(pres[+b.dataset.i].v/50000)*50000;draw();}));
+  document.querySelectorAll('[data-cut]').forEach(b=>b.addEventListener('click',()=>{cut.value=b.dataset.cut;draw();}));
+  rev.value=Math.round(YE.sc.find(x=>x.k==='budget').revm/50000)*50000;
+  function draw(){
+    const r=+rev.value, c=+cut.value;
+    const inn=r*rem+oiRem, out=YE.sc[0].rem.texp*(1+c/100), np=YE.ytdNp+inn-out;
+    set('s-revv',fmtM2(r));
+    set('s-cutv',c===0?'as budgeted':(c<0?'cut ':'up ')+Math.abs(c)+'%');
+    const e=document.getElementById('s-np'); e.textContent=(np<0?'a loss of ':'a profit of ')+fmtM2(Math.abs(np)); e.style.color=np<0?'var(--bad)':'var(--good)';
+    set('s-ytd',fmtM2(YE.ytdNp)); set('s-in',fmtM2(inn)); set('s-out',fmtM2(-out));
+    set('s-bud',fmtM2(YE.budFY.np)); set('s-vb',(np-YE.budFY.np<0?'worse by ':'better by ')+fmtM2(Math.abs(np-YE.budFY.np)));
+    const need=(out-oiRem-YE.ytdNp)/rem;
+    set('s-say',np>=0?'At these settings the year ends in the black.':
+      'To break even with these costs you need about <b>'+fmtM2(need)+'</b> coming in every month from December to March.');
+    document.querySelectorAll('#s-pres .chip').forEach((b,i)=>b.classList.toggle('on',Math.abs(pres[i].v-r)<25001));
+    document.querySelectorAll('[data-cut]').forEach(b=>b.classList.toggle('on',+b.dataset.cut===c));
+  }
+  rev.addEventListener('input',draw); cut.addEventListener('input',draw); draw();
+})();
+
+/* ================= 8. salaries ================= */
+CHARTS.push(function(){
+  const S=D.sal; if(!S) return;
+  const host=document.getElementById('c-sal'); if(!host) return;
+  const ms=['2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12','2027-01','2027-02','2027-03'];
+  const lab=m=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m.slice(5)-1]+" '"+m.slice(2,4);
+  const teams=Object.keys(S.teams);
+  const tot=ms.map(m=>teams.reduce((a,t)=>a+(S.teams[t][m]||0),0));
+  const fee=ms.map(m=>(S.fee||{})[m]||0);
+  const W=760,H=260,PL=56,PR=10,PT=24,PB=34;
+  const s=svg(host,W,H); s.classList.add('hoverable');
+  const mx=Math.max(...tot.map((v,i)=>v+fee[i]))*1.12;
+  const bt=ticks(0,mx,4);
+  const Y=v=>PT+(H-PT-PB)*(1-v/bt.hi);
+  bt.vals.forEach(v=>{s.appendChild(E('line',{x1:PL,y1:Y(v),x2:W-PR,y2:Y(v),class:'gl'}));txt(s,PL-8,Y(v)+4,fmtM(v),'tl','end');});
+  const gw=(W-PL-PR)/ms.length, bw=gw*.62;
+  ms.forEach((m,i)=>{
+    const x=PL+i*gw+(gw-bw)/2, past=m<='2026-11';
+    const r1=E('rect',{x:x,y:Y(tot[i]),width:bw,height:Y(0)-Y(tot[i]),rx:2,fill:col(past?'--s1':'--pri'),class:'bar'}); s.appendChild(r1);
+    if(fee[i]){const r2=E('rect',{x:x,y:Y(tot[i]+fee[i]),width:bw,height:Y(0)-Y(fee[i]),rx:2,fill:col('--s5'),class:'bar'}); s.appendChild(r2);
+      hook(r2,'<b>'+lab(m)+'</b><br>A/Game management fee '+fmtR(fee[i]));}
+    hook(r1,'<b>'+lab(m)+'</b><br>Salaries budget '+fmtR(tot[i])+(fee[i]?'<br>plus management fee '+fmtR(fee[i]):''));
+    txt(s,PL+i*gw+gw/2,H-14,lab(m),'tl','middle');
+  });
+  const heads=S.heads, hT=m=>Object.values(heads).reduce((a,h)=>a+(h[m]||0),0);
+  const apr=tot[0], dec=tot[8], nov=S.nov||{};
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  set('p-lede','The salary bill was budgeted at <b>'+fmtM2(apr)+'</b> a month in April and <b>'+fmtM2(dec)+'</b> by December, down '+Math.round((1-dec/apr)*100)+'%. '
+    +'Headcount went from <b>'+hT('2026-04')+'</b> to <b>'+hT('2026-12')+'</b>. '
+    +(nov['Total Ctc']?'November actually cost <b>'+fmtM2(nov['Total Ctc'])+'</b>. ':'')
+    +'On top of that the A/Game management fee is <b>'+fmtM2(fee[0])+'</b> a month (the blue-grey top of each bar).');
+  table(document.getElementById('t-heads'),['Team','People in April','People in December','Change','November cost'],
+    Object.keys(heads).map(t=>{const a=heads[t]['2026-04']||0,d=heads[t]['2026-12']||0;
+      return [t,a,d,(d-a>0?'+':'')+(d-a||'–'),nov[t]!=null?fmtT(nov[t]):'—'];})
+    .concat([['<b>Total</b>','<b>'+hT('2026-04')+'</b>','<b>'+hT('2026-12')+'</b>','<b>'+(hT('2026-12')-hT('2026-04'))+'</b>','<b>'+(nov['Total Ctc']?fmtT(nov['Total Ctc']):'—')+'</b>']]));
+});
+(function(){const e=document.getElementById('m-bank'); if(e) e.textContent='Bank at '+D.cash.closeD+' (Xero)';
+  const f=document.getElementById('f-ref'); if(f) f.textContent=D.refreshed||'';})();
+
+/* ================= render + theme ================= */
+function renderAll(){tt.style.opacity=0;CHARTS.forEach(f=>{try{f()}catch(e){console.error(e)}});wireCollapse();wireFig();}
+const tg=document.getElementById('tg');
+const mq=window.matchMedia('(prefers-color-scheme: dark)');
+let explicit=true;
+document.documentElement.setAttribute('data-theme','dark');
+renderAll();
+function label(){tg.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'Light mode':'Dark mode';}
+tg.addEventListener('click',()=>{
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',dark?'light':'dark');
+  explicit=true;label();renderAll();});
+mq.addEventListener('change',()=>{if(!explicit){document.documentElement.setAttribute('data-theme',mq.matches?'dark':'light');label();renderAll();}});
+label();
+window.addEventListener('resize',()=>{clearTimeout(window.__rt);window.__rt=setTimeout(renderAll,180);});
+</script></body></html>
