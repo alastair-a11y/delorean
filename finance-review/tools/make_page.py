@@ -66,6 +66,7 @@ new='''<header>
   <div class="hbtns">
    <a class="hbtn" href="jobs.html">Incoming jobs &rarr;</a>
    <a class="hbtn ghost" href="#sim">Year-end sliders</a>
+   <a class="hbtn ghost" href="#projects">Potential projects</a>
    <a class="hbtn ghost" href="#people">Salaries and headcount</a>
   </div>
  </div>
@@ -111,8 +112,24 @@ rep('''
 
 <footer>''','''
 <hr>
+<section class="sec" data-open="true" id="projects">
+ <h2 class="stog"><span class="snum">8</span>Potential projects<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <p class="lede" id="pp-lede"></p>
+  <div class="kpi4" id="pp-tiles" style="margin-top:0;margin-bottom:22px"></div>
+  <figure>
+   <p class="fig-t">Every job on the lead list, biggest first</p>
+   <p class="fig-s">Gold is marked In, grey is still being bid. To play with how likely each one is, open the <a href="jobs.html" style="color:var(--brand-ink)">incoming jobs page</a>.</p>
+   <div class="chips" id="pp-f" style="margin-bottom:14px">
+    <button class="chip on" data-v="all">All</button><button class="chip" data-v="In">In</button><button class="chip" data-v="Bidding">Bidding</button>
+   </div>
+   <div id="pp-list"></div>
+  </figure>
+ </div>
+</section>
+<hr>
 <section class="sec" data-open="true" id="people">
- <h2 class="stog"><span class="snum">8</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">9</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede" id="p-lede"></p>
   <figure>
@@ -168,7 +185,36 @@ JS=r'''
   rev.addEventListener('input',draw); cut.addEventListener('input',draw); draw();
 })();
 
-/* ================= 8. salaries ================= */
+
+/* ================= 8. potential projects ================= */
+(function(){
+  const P=D.pipe||{}, J=(P.jobs||[]).filter(j=>j.v>0), by=P.byStatus||{};
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  const sm=n=>((P.summary||[]).find(x=>x.n===n)||{}).v||0;
+  const inv=(P.invoiced||[]).filter(x=>/invoice/i.test(x.n)).reduce((a,x)=>a+x.v,0);
+  set('pp-lede','From the top of the Incoming Revenue tab'+(P.pulled?', read '+P.pulled:'')+'. <b>'+fmtM2(by.In||0)+'</b> of jobs are marked In and <b>'+fmtM2(by.Bidding||0)+'</b> is still being bid. '
+    +'Breaking even this year needs about <b>'+fmtM2(YE.needFY)+'</b> from December to March, so the jobs marked In cover '+Math.round((by.In||0)/YE.needFY*100)+'% of that if they all land by March.');
+  const tile=(k,v,c)=>'<div class="tile"><p class="k">'+k+'</p><div class="v">'+v+'</div><p class="c">'+c+'</p></div>';
+  set('pp-tiles',tile('Marked In',fmtM2(by.In||0),J.filter(j=>j.st==='In').length+' jobs on the list')
+    +tile('Being bid',fmtM2(by.Bidding||0),J.filter(j=>j.st==='Bidding').length+' jobs on the list')
+    +tile('Lead list In',fmtM2(sm('In')),'the sheet\'s own total, wider than the job list')
+    +tile('Invoices out',fmtM2(inv),'JHB, CT, approved and draft, per the sheet'));
+  const mx=Math.max(...J.map(j=>j.v),1), ent={cpt:'CT',jhb:'JHB'};
+  let F='all';
+  function draw(){
+    const grpd=['In','Bidding'].filter(s=>F==='all'||F===s);
+    set('pp-list',grpd.map(st=>{const rows=J.filter(j=>j.st===st).sort((a,b)=>b.v-a.v);
+      return '<div class="pp-t"><span>'+(st==='In'?'Marked In':'Being bid')+'</span><span>'+fmtM2(rows.reduce((a,j)=>a+j.v,0))+'</span></div>'+
+        rows.map(j=>'<div class="pp"><div class="nm">'+j.job.replace(/[&<>]/g,'')+(j.e?'<small>'+ent[j.e]+'</small>':'')+'</div>'+
+          '<div class="tr"><i style="width:'+(j.v/mx*100).toFixed(1)+'%;background:'+(st==='In'?'var(--brand)':'var(--pri)')+'"></i></div>'+
+          '<div class="am">'+fmtR(j.v)+'</div></div>').join('');}).join(''));
+    document.querySelectorAll('#pp-f .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===F));
+  }
+  document.querySelectorAll('#pp-f .chip').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.v;draw();}));
+  draw();
+})();
+
+/* ================= 9. salaries ================= */
 CHARTS.push(function(){
   const S=D.sal; if(!S) return;
   const host=document.getElementById('c-sal'); if(!host) return;
