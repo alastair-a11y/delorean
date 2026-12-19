@@ -9,6 +9,7 @@ Reads:
   budget.json  budget and salaries, from tools/sheet_import.py
   cash.json    today's bank balances from Xero
   tracker.json the Invoicing Tracker, from tools/tracker_import.py (optional)
+  manual_jobs.json jobs added by hand, on top of the sheet's list (optional)
   software.json the software payment schedule, from tools/software_import.py (optional)
 """
 import datetime as dt
@@ -35,12 +36,19 @@ def main():
     ye = D["ye"]
 
     # incoming revenue: the top block of the Incoming Revenue tab, nothing else
+    # jobs added by hand (manual_jobs.json) go on top of the sheet's list
+    if os.path.exists("manual_jobs.json"):
+        names = [j["n"].lower() for j in jobs["jobs"]]
+        extra = [m for m in json.load(open("manual_jobs.json"))["jobs"]
+                 if not any(m.get("match", "\0") in n for n in names)]
+        jobs["jobs"] = jobs["jobs"] + extra
     by = {}
     for j in jobs["jobs"]:
         by[j["st"]] = by.get(j["st"], 0) + j["v"]
-    commit = by.get("In", 0)
+    # what lands by end March: In jobs, less any marked as coming after March
+    commit = sum(j["v"] for j in jobs["jobs"] if j["st"] == "In" and j.get("w") != "later")
     pipe = ye["pipe"]
-    pipe.update({"jobs": [{"job": j["n"], "st": j["st"], "v": j["v"], "e": j["e"]} for j in jobs["jobs"]],
+    pipe.update({"jobs": [{"job": j["n"], "st": j["st"], "v": j["v"], "e": j["e"], **({"w": j["w"]} if j.get("w") else {}), **({"note": j["note"], "manual": True} if j.get("month") else {})} for j in jobs["jobs"]],
                  "byStatus": by, "commit": commit, "bidHead": by.get("Bidding", 0),
                  "summary": jobs["summary"], "invoiced": jobs["invoiced"], "pulled": jobs["pulled"]})
     D["pipe"] = pipe

@@ -1,0 +1,49 @@
+{
+ "note": "Jobs added by hand on top of the budget sheet's Incoming Revenue list. refresh_data.py adds these back after every sheet refresh. Delete an entry here once it appears in the sheet itself. An entry is dropped automatically once the sheet has a job whose name contains its 'match' text.",
+ "jobs": [
+  {
+   "n": "Lukas Job Jan 27",
+   "st": "In",
+   "v": 141720.0,
+   "e": "jhb",
+   "w": "now",
+   "month": "2027-01",
+   "usd": 8000,
+   "note": "Added by hand on 19 Dec 2026: US$8,000 a month for 4 months, at R17.71 to the dollar",
+   "match": "lukas job jan"
+  },
+  {
+   "n": "Lukas Job Feb 27",
+   "st": "In",
+   "v": 141720.0,
+   "e": "jhb",
+   "w": "now",
+   "month": "2027-02",
+   "usd": 8000,
+   "note": "Added by hand on 19 Dec 2026: US$8,000 a month for 4 months, at R17.71 to the dollar",
+   "match": "lukas job feb"
+  },
+  {
+   "n": "Lukas Job Mar 27",
+   "st": "In",
+   "v": 141720.0,
+   "e": "jhb",
+   "w": "now",
+   "month": "2027-03",
+   "usd": 8000,
+   "note": "Added by hand on 19 Dec 2026: US$8,000 a month for 4 months, at R17.71 to the dollar",
+   "match": "lukas job mar"
+  },
+  {
+   "n": "Lukas Job Apr 27",
+   "st": "In",
+   "v": 141720.0,
+   "e": "jhb",
+   "w": "later",
+   "month": "2027-04",
+   "usd": 8000,
+   "note": "Added by hand on 19 Dec 2026: US$8,000 a month for 4 months, at R17.71 to the dollar",
+   "match": "lukas job apr"
+  }
+ ]
+}

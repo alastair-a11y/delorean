@@ -101,7 +101,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const YE=D.ye, NREM=YE.nrem, COSTS=YE.sc[0].rem.texp, OI=YE.sc[0].rem.oi;
 let J=[], S={}, ENT='all';
 const id=(j,i)=>i+'|'+j.n;
-const def=j=>({c:j.st==='In'?90:25, w:j.st==='In'?'now':'later', e:j.e||''});
+const def=j=>({c:j.st==='In'?90:25, w:j.w||(j.st==='In'?'now':'later'), e:j.e||''});
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('refinery-jobs-total',JSON.stringify({decMar:tot().now,at:Date.now()}))}catch(e){}}
 const st=(j,i)=>Object.assign(def(j),S[id(j,i)]||{});
@@ -164,7 +164,7 @@ document.addEventListener('click',e=>{
   const f=b.dataset.f; if(!f)return;
   upd(b.closest('.job').dataset.k,f,b.dataset.v); all();
 });
-J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v,e:x.e||''})).filter(j=>j.v>0);
+J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v,e:x.e||'',w:x.w})).filter(j=>j.v>0);
 load(); cards(); all();
 </script>
 </body>
