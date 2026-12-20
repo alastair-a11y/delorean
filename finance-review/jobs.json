@@ -1,14 +1,14 @@
 {
  "source": "The Refinery Budget FY27 & 28, Incoming Revenue tab (top block)",
- "pulled": "2026-12-19",
+ "pulled": "2026-12-20",
  "summary": [
   {
    "n": "In",
-   "v": 23970000.0
+   "v": 15470000.0
   },
   {
    "n": "Bidding",
-   "v": 63114500.0
+   "v": 71614500.0
   },
   {
    "n": "Unlikely",
@@ -239,14 +239,14 @@
   },
   {
    "n": "Kings of Durban",
-   "st": "In",
+   "st": "Bidding",
    "v": 5800000.0,
    "note": "Followed Up soft confirm",
    "e": ""
   },
   {
    "n": "Stained Glass Telenovela The Royal Mistress",
-   "st": "In",
+   "st": "Bidding",
    "v": 2700000.0,
    "note": "Followed Up soft confirm",
    "e": ""
