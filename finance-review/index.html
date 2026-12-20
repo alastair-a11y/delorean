@@ -520,6 +520,13 @@ h1{color:#F4EFE3}
 .caldet h4{margin:0 0 6px;font-size:13px;color:var(--ink)}
 .caldet .r{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
 .caldet .r b{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.toprw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 6px}
+.toprw .t{background:var(--surface-3);border:1px solid #6B5A22;border-radius:10px;padding:14px 16px}
+.toprw .k{margin:0;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--ink-3)}
+.toprw .v{font-size:30px;font-weight:800;color:var(--brand-ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.toprw .v.bad{color:var(--bad)}
+.toprw .c{margin:2px 0 0;font-size:12.5px;color:var(--ink-2)}.toprw .c a{color:var(--brand-ink)}
+@media(max-width:700px){.toprw{grid-template-columns:1fr}}
 tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:800}
 </style></head><body>
 <button class="toggle" id="tg">Dark mode</button>
@@ -561,6 +568,13 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
  <div class="tile"><p class="k">Cash on hand</p><div class="v" id="k-cash">&mdash;</div><p class="c" id="k-cashc">&mdash;</p></div>
  <div class="tile"><p class="k">Debtors</p><div class="v" id="k-ar">&mdash;</div><p class="c" id="k-arc">&mdash;</p></div>
 </div>
+
+<div class="toprw">
+ <div class="t"><p class="k">What we spend a month</p><div class="v" id="top-burn">&mdash;</div><p class="c" id="top-burnc"></p></div>
+ <div class="t"><p class="k">Runway</p><div class="v" id="top-rw">&mdash;</div><p class="c" id="top-rwc"></p></div>
+ <div class="t"><p class="k">Bank goes into the red</p><div class="v" id="top-cal">&mdash;</div><p class="c" id="top-calc"></p></div>
+</div>
+
 
 <section class="sec" data-open="true">
  <h2 class="stog"><span class="snum">1</span>Revenue trend<span class="scar">&#9662;</span></h2>
@@ -2227,6 +2241,9 @@ const RWLISTEN=[]; const RW={};
     const pl=pool(), b=burn(), m=b>0?pl/b:Infinity;
     set('rw-burn',fmtR(b)+' <small class="yr">'+fmtM2(b*12)+' a year</small>');
     set('rw-big','At <b>'+fmtM2(b)+'</b> a month, <b>'+fmtM2(pl)+'</b> lasts <b>'+(isFinite(m)?m.toFixed(2)+' months':'for ever')+'</b>. The money runs out in <b style="color:var(--bad)">'+(isFinite(m)?outOn(m):'never')+'</b>.');
+    set('top-burn',fmtM2(b)); set('top-burnc','From the Runway sliders. '+fmtM2(b*12)+' a year.');
+    set('top-rw',isFinite(m)?m.toFixed(1)+' months':'No limit');
+    set('top-rwc',fmtM2(pl)+' we can count on, at '+fmtM2(b)+' a month. Runs out in '+(isFinite(m)?outOn(m):'never')+'. <a href="#runway">Change it</a>');
     set('rw-from','Counted from 1 December 2026, the start of the month the sheet’s figures cover. Each row divides '+fmtM2(pl)+' by the monthly spend.');
     const rows=ROWS.map(r=>({r,you:false})).concat([{r:b,you:true}]).sort((a,c)=>c.r-a.r);
     table(document.getElementById('rw-tab'),['Monthly spend','A year','Months of runway','Money runs out'],
@@ -2312,6 +2329,8 @@ const RWLISTEN=[]; const RW={};
     const mx=Math.max(...R.map(r=>Math.abs(r.end)),1);
     set('cal-big', neg?'The bank goes into the red in <b style="color:var(--bad)">'+full(neg.k)+'</b>, ending that month at <b style="color:var(--bad)">'+fmtM2(neg.end)+'</b>.'+' That\'s if no new work comes in beyond what\'s counted here.'
       :'The bank stays in the black for the next 12 months. The lowest point is <b>'+fmtM2(low.end)+'</b> at the end of '+full(low.k)+'.');
+    set('top-cal',neg?full(neg.k):'Not in 12 months'); document.getElementById('top-cal').className='v'+(neg?' bad':'');
+    set('top-calc',(neg?'Ends that month at '+fmtM2(neg.end)+'.':'Lowest point '+fmtM2(low.end)+' in '+full(low.k)+'.')+' Month by month, with VAT. <a href="#cashcal">See the calendar</a>');
     set('cal',R.map((r,n)=>{const cls=r.end<0?'bad':(r.end<burn?'warn':'');
       return '<button class="cm '+cls+(SEL===r.k?' sel':'')+'" data-k="'+r.k+'"><div class="mo">'+lab(r.k)+(n===0?' <small>from 20th</small>':'')+'</div>'
         +'<div class="ln"><span>Starts</span><b>'+fmtM2(r.open)+'</b></div>'
