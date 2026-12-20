@@ -497,6 +497,29 @@ h1{color:#F4EFE3}
 .rwe.off input[type=range]{opacity:.35}
 .yr{font-weight:600;font-size:11.5px;color:var(--ink-3);margin-left:6px}
 .rwtot{display:flex;justify-content:space-between;padding-top:10px;font-weight:800}.rwtot b{color:var(--brand-ink);font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:900px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cm{background:var(--surface-3);border:1px solid var(--rule);border-top:3px solid var(--good);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink-2);font:inherit}
+.cm.warn{border-top-color:var(--warn)}.cm.bad{border-top-color:var(--bad);background:#2A1716}
+.cm.sel{outline:2px solid #D4AF37}
+.cm .mo{font-weight:800;color:var(--ink);font-size:14px;display:flex;justify-content:space-between}
+.cm .mo small{font-weight:600;color:var(--ink-3);font-size:11px}
+.cm .ln{display:flex;justify-content:space-between;font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums}
+.cm .ln.in b{color:var(--good)}.cm .ln.out b{color:var(--bad)}
+.cm .end{margin-top:8px;padding-top:6px;border-top:1px solid var(--rule);font-size:11px;color:var(--ink-3);display:flex;justify-content:space-between;align-items:baseline}
+.cm .end b{font-size:17px;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.cm.bad .end b{color:var(--bad)}
+.cm .bar{height:5px;border-radius:3px;background:var(--rule);margin-top:6px;overflow:hidden}
+.cm .bar i{display:block;height:100%;background:#D4AF37}
+.cm.bad .bar i{background:var(--bad)}
+.caldet{margin-top:14px}
+#cal-opt select{background:var(--surface-3);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:4px 6px;font:inherit;font-size:12.5px}
+.caldet .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.caldet .cols{grid-template-columns:1fr}}
+.caldet h4{margin:0 0 6px;font-size:13px;color:var(--ink)}
+.caldet .r{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.caldet .r b{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:800}
 </style></head><body>
 <button class="toggle" id="tg">Dark mode</button>
@@ -523,6 +546,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
    <a class="hbtn ghost" href="#projects">Potential projects</a>
    <a class="hbtn ghost" href="#trk">Jobs in progress</a>
    <a class="hbtn ghost" href="#runway">Runway</a>
+   <a class="hbtn ghost" href="#cashcal">Cash calendar</a>
    <a class="hbtn ghost" href="#software">Software payments</a>
    <a class="hbtn ghost" href="#people">Salaries and headcount</a>
   </div>
@@ -920,8 +944,29 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
  </div>
 </section>
 <hr>
+<section class="sec" data-open="true" id="cashcal">
+ <h2 class="stog"><span class="snum">13</span>Cash calendar<span class="scar">&#9662;</span></h2>
+ <div class="sbody">
+  <p class="lede">Month by month: what's in the bank at the start, what comes in, what goes out and what's left at the end. Money in is placed in the month we expect to be paid. Money out uses the spend sliders in Runway above, so move them there. Tap a month to see what's in it.</p>
+  <div class="big-rw" id="cal-big"></div>
+  <div class="cal" id="cal"></div>
+  <div class="caldet" id="cal-det"></div>
+  <div class="grid2" style="margin-top:20px">
+   <figure>
+    <p class="fig-t">When the money comes in</p>
+    <p class="fig-s">Change these if you know better.</p>
+    <div id="cal-opt"></div>
+   </figure>
+   <figure>
+    <p class="fig-t">How it's worked out</p>
+    <div class="fig-s" id="cal-how" style="line-height:1.6"></div>
+   </figure>
+  </div>
+ </div>
+</section>
+<hr>
 <section class="sec" data-open="true" id="software">
- <h2 class="stog"><span class="snum">13</span>Software payments<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">14</span>Software payments<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede" id="sw-lede"></p>
   <figure>
@@ -945,7 +990,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 </section>
 <hr>
 <section class="sec" data-open="true" id="people">
- <h2 class="stog"><span class="snum">14</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
+ <h2 class="stog"><span class="snum">15</span>Salaries and headcount<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede" id="p-lede"></p>
   <figure>
@@ -2100,6 +2145,7 @@ const PPJ=((D.pipe||{}).jobs||[]).map((j,i)=>Object.assign({id:i+'|'+j.job},j));
 const ppOn=j=>!PPOFF[j.id];
 const ppSum=st=>PPJ.filter(j=>j.st===st&&ppOn(j)).reduce((a,j)=>a+j.v,0);
 const PPLISTEN=[];
+const RWLISTEN=[]; const RW={};
 (function(){
   const P=D.pipe||{}, J=PPJ.filter(j=>j.v>0);
   const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
@@ -2186,7 +2232,7 @@ const PPLISTEN=[];
     table(document.getElementById('rw-tab'),['Monthly spend','A year','Months of runway','Money runs out'],
       rows.map(x=>[(x.you?'Your sliders: ':'')+fmtR(x.r),fmtR(x.r*12),(pl/x.r).toFixed(2),outOn(pl/x.r)]));
     const trs=document.querySelectorAll('#rw-tab tbody tr'); rows.forEach((x,i)=>{if(x.you&&trs[i])trs[i].classList.add('you');});
-    save();
+    save(); RWLISTEN.forEach(f=>f());
   }
   const host=document.getElementById('runway'); if(!host) return;
   host.addEventListener('change',e=>{const t=e.target;
@@ -2198,7 +2244,95 @@ const PPLISTEN=[];
     if(t.id==='rw-bid'){S.bid=+t.value;drawPool();drawOut();}});
   document.getElementById('rw-reset').addEventListener('click',()=>{S=def();drawPool();drawExp();drawOut();});
   PPLISTEN.push(()=>{drawPool();drawOut();});
+  RW.burn=burn; RW.S=()=>S; RW.iv=iv; RW.EXP=EXP;
   drawPool();drawExp();drawOut();
+})();
+
+
+/* ================= 9b. cash calendar ================= */
+(function(){
+  const host=document.getElementById('cashcal'); if(!host||!RW.burn) return;
+  const KEY='refinery-cal-v1', MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const todayK=(D.ar.asAt&&new Date(D.ar.asAt+' 12:00'))?new Date(D.ar.asAt+' 12:00').toISOString().slice(0,10):'2026-12-20';
+  const months=[]; for(let i=0;i<12;i++){const d=new Date(2026,11+i,1); months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
+  const lab=k=>MON[+k.slice(5)-1]+' '+k.slice(2,4), full=k=>FULL[+k.slice(5)-1]+' '+k.slice(0,4);
+  const add=(k,n)=>{const d=new Date(+k.slice(0,4),+k.slice(5)-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
+  const def=()=>({late:100,lateM:1,appr:1,apprM:1,draft:1,draftM:2,jobsN:3,jobsS:1,bid:0,bidS:3,bidN:6});
+  let S; try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=def();}
+  let SEL=null;
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const mk=/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d)$/;
+  function build(){
+    const M={}; months.forEach(k=>M[k]={inn:[],out:[]});
+    const put=(k,side,n,v)=>{if(!v)return; if(k<months[0])k=months[0]; if(!M[k])return; M[k][side].push([n,v]);};
+    // 1. invoices already in Xero
+    let late=0; const lateL=[];
+    (D.ar.inv||[]).forEach(x=>{ if(x.due<todayK){late+=x.tot;} else put(x.due.slice(0,7),'inn','Invoice due: '+x.cust+' ('+x.inv+')',x.tot);});
+    put(months[S.lateM],'inn','Late invoices we chase in ('+S.late+'% of '+fmtM2(late)+')',late*S.late/100);
+    // 2. invoices about to go out, per the sheet
+    if(S.appr) put(months[S.apprM],'inn','Approved invoices, per the sheet',RW.iv('Approved Invoices'));
+    if(S.draft) put(months[S.draftM],'inn','Draft invoices CT, per the sheet',RW.iv('Draft Invoices CT'));
+    // 3. jobs marked In (ticked)
+    PPJ.filter(j=>j.st==='In'&&ppOn(j)).forEach(j=>{const m=j.job.match(mk);
+      if(m){const k='20'+m[2]+'-'+String(MON.indexOf(m[1])+1).padStart(2,'0'); put(k,'inn',j.job,j.v);}
+      else for(let i=0;i<S.jobsN;i++) put(months[S.jobsS+i],'inn',j.job+(S.jobsN>1?' ('+(i+1)+' of '+S.jobsN+')':''),j.v/S.jobsN);});
+    // 4. bids
+    if(S.bid){const b=ppSum('Bidding')*S.bid/100; for(let i=0;i<S.bidN;i++) put(months[S.bidS+i],'inn','Bids won ('+S.bid+'% of '+fmtM2(ppSum('Bidding'))+', spread)',b/S.bidN);}
+    // out: monthly spend from the runway sliders
+    const st=RW.S(); RW.EXP.forEach(x=>{const on=x[0]!=='dep'||st.dep; if(on) months.forEach(k=>put(k,'out',x[1],st.e[x[0]]));});
+    // out: bills already in Xero
+    (D.ap.bills||[]).forEach(b=>put(b.due<todayK?months[0]:b.due.slice(0,7),'out','Bill: '+b.sup,b.tot));
+    let open=D.cash.close; const R=[];
+    months.forEach(k=>{const i=M[k].inn.reduce((a,x)=>a+x[1],0), o=M[k].out.reduce((a,x)=>a+x[1],0);
+      R.push({k,open,i,o,end:open+i-o,inn:M[k].inn,out:M[k].out}); open=open+i-o;});
+    return {R,late};
+  }
+  function draw(){
+    const {R,late}=build(), burn=RW.burn();
+    const neg=R.find(r=>r.end<0), low=R.reduce((a,r)=>r.end<a.end?r:a,R[0]);
+    const mx=Math.max(...R.map(r=>Math.abs(r.end)),1);
+    set('cal-big', neg?'The bank goes into the red in <b style="color:var(--bad)">'+full(neg.k)+'</b>, ending that month at <b style="color:var(--bad)">'+fmtM2(neg.end)+'</b>.'+' That\'s if no new work comes in beyond what\'s counted here.'
+      :'The bank stays in the black for the next 12 months. The lowest point is <b>'+fmtM2(low.end)+'</b> at the end of '+full(low.k)+'.');
+    set('cal',R.map((r,n)=>{const cls=r.end<0?'bad':(r.end<burn?'warn':'');
+      return '<button class="cm '+cls+(SEL===r.k?' sel':'')+'" data-k="'+r.k+'"><div class="mo">'+lab(r.k)+(n===0?' <small>from 20th</small>':'')+'</div>'
+        +'<div class="ln"><span>Starts</span><b>'+fmtM2(r.open)+'</b></div>'
+        +'<div class="ln in"><span>In</span><b>+'+fmtM2(r.i)+'</b></div>'
+        +'<div class="ln out"><span>Out</span><b>-'+fmtM2(r.o)+'</b></div>'
+        +'<div class="end"><span>Ends</span><b>'+fmtM2(r.end)+'</b></div>'
+        +'<div class="bar"><i style="width:'+(Math.abs(r.end)/mx*100).toFixed(1)+'%"></i></div></button>';}).join(''));
+    const r=R.find(x=>x.k===SEL);
+    set('cal-det', r? '<figure><p class="fig-t">'+full(r.k)+'</p><p class="fig-s">Starts at '+fmtR(r.open)+', ends at '+fmtR(r.end)+'.</p><div class="cols">'
+      +'<div><h4>Coming in: '+fmtR(r.i)+'</h4>'+(r.inn.length?r.inn.sort((a,b)=>b[1]-a[1]).map(x=>'<div class="r"><span>'+esc(x[0])+'</span><b>'+fmtR(x[1])+'</b></div>').join(''):'<div class="r"><span>Nothing expected</span></div>')+'</div>'
+      +'<div><h4>Going out: '+fmtR(r.o)+'</h4>'+r.out.sort((a,b)=>b[1]-a[1]).map(x=>'<div class="r"><span>'+esc(x[0])+'</span><b>'+fmtR(x[1])+'</b></div>').join('')+'</div>'
+      +'</div></figure>':'');
+    const mopt=(id,v,from)=>'<select data-c="'+id+'">'+months.slice(from||0,(from||0)+6).map((k,i)=>'<option value="'+((from||0)+i)+'"'+((from||0)+i===v?' selected':'')+'>'+full(k)+'</option>').join('')+'</select>';
+    set('cal-opt',
+      '<label class="rwl">Late invoices we actually collect <b>'+S.late+'% of '+fmtM2(late)+'</b><input type="range" data-c="late" min="0" max="100" step="10" value="'+S.late+'"></label>'
+      +'<div class="rwr"><span>…and they come in</span>'+mopt('lateM',S.lateM)+'</div>'
+      +'<label class="rwr'+(S.appr?'':' off')+'"><input type="checkbox" data-c="appr"'+(S.appr?' checked':'')+'><span>Approved invoices ('+fmtM2(RW.iv('Approved Invoices'))+') paid in</span></label><div class="rwr"><span></span>'+mopt('apprM',S.apprM)+'</div>'
+      +'<label class="rwr'+(S.draft?'':' off')+'"><input type="checkbox" data-c="draft"'+(S.draft?' checked':'')+'><span>Draft invoices CT ('+fmtM2(RW.iv('Draft Invoices CT'))+') paid in</span></label><div class="rwr"><span></span>'+mopt('draftM',S.draftM)+'</div>'
+      +'<label class="rwl">Jobs marked In ('+fmtM2(ppSum('In'))+') paid over <b>'+S.jobsN+' month'+(S.jobsN>1?'s':'')+'</b><input type="range" data-c="jobsN" min="1" max="6" step="1" value="'+S.jobsN+'"></label>'
+      +'<div class="rwr"><span>…starting</span>'+mopt('jobsS',S.jobsS)+'</div>'
+      +'<label class="rwl">Bids we win <b>'+(S.bid?S.bid+'% of '+fmtM2(ppSum('Bidding')):'not counted')+'</b><input type="range" data-c="bid" min="0" max="50" step="5" value="'+S.bid+'"></label>'
+      +(S.bid?'<div class="rwr"><span>…paid over 6 months from</span>'+mopt('bidS',S.bidS,1)+'</div>':'')
+      +'<button class="chip" id="cal-reset" style="margin-top:10px">Back to the starting guesses</button>');
+    set('cal-how','<b>Starts with</b> '+fmtM2(D.cash.close)+', cash in the bank in Xero on '+esc(D.cash.closeD)+' (Cape Town '+fmtM2(D.cash.cpt)+', JHB '+fmtM2(D.cash.jhb)+').<br>'
+      +'<b>Invoices in Xero</b> land in the month they\'re due. Ones already late land in the month you pick, at the share you pick.<br>'
+      +'<b>Jobs marked In</b> are the ones ticked in Potential projects. The sheet has no dates for them, so they\'re spread evenly. Lukas Job lands in its own months.<br>'
+      +'<b>Going out</b> is the monthly spend from the Runway sliders ('+fmtM2(burn)+' a month), every month including all of December, plus bills already in Xero on their due dates.<br>'
+      +'<b>Left out:</b> VAT, tax, loan payments and any money moving between Cape Town and JHB. The sheet\'s R2m debtors adjustment isn\'t used here: use the late-invoices slider instead.');
+    save();
+  }
+  host.addEventListener('click',e=>{const b=e.target.closest('.cm'); if(b){SEL=SEL===b.dataset.k?null:b.dataset.k; draw(); return;}
+    if(e.target.id==='cal-reset'){S=def(); draw();}});
+  host.addEventListener('input',e=>{const t=e.target; if(t.type==='range'&&t.dataset.c){S[t.dataset.c]=+t.value; draw();}});
+  host.addEventListener('change',e=>{const t=e.target; if(!t.dataset.c)return;
+    if(t.type==='checkbox') S[t.dataset.c]=t.checked?1:0; else if(t.tagName==='SELECT') S[t.dataset.c]=+t.value; draw();});
+  RWLISTEN.push(draw); PPLISTEN.push(draw);
+  draw();
 })();
 
 /* ================= 10. salaries ================= */
