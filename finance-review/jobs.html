@@ -116,7 +116,7 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
 </section>
 
 <footer>
- <p>Starting guesses: jobs marked In are 90% likely, start in December and take 3 months; jobs marked Bidding are 25% likely, start in March and take 3 months. The money is spread evenly over the months the job runs and lands after the payment delay you set. "Expected" is the amount times the chance.</p>
+ <p>Starting guesses: jobs the sheet marks In count as Won, in full, starting in December and taking 3 months; jobs marked Bidding are 25% likely, start in March and take 3 months. The money is spread evenly over the months the job runs and lands after the payment delay you set. "Expected" is the amount times the chance.</p>
  <p>The sheet only says which studio a few jobs belong to. Set CT or JHB on the rest and use the buttons at the top to see each studio on its own. Jobs with no studio set only show under Whole group.</p>
  <p id="f-src"></p>
 </footer>
@@ -137,17 +137,18 @@ const ml=i=>MON[(11+i)%12]+' '+String(26+Math.floor((11+i)/12)).padStart(2,'0');
 const mk=/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d)$/;
 const lukas=j=>{const m=j.n.match(mk); return m?MK.indexOf('20'+m[2]+'-'+String(MON.indexOf(m[1])+1).padStart(2,'0')):-1;};
 let G={burn:null,lag:1};
-const def=j=>{const lm=lukas(j), t=j.st; return {t, c:t==='In'?90:25, s:lm>=0?Math.max(0,lm-1):(t==='In'?0:3), d:lm>=0?1:3, e:j.e||''};};
+const def=(j,t)=>{const lm=lukas(j); t=t||j.st; return {t, c:t==='In'?100:t==='Lost'?0:25, s:lm>=0?Math.max(0,lm-1):(t==='In'?0:3), d:lm>=0?1:3, e:j.e||''};};
+const SL={In:'Won',Bidding:'Bidding',Lost:'Lost'};
 const stat=(j,i)=>st(j,i).t;
 // month index money lands -> amount, for one job
-function flow(j,s){const out={}, per=j.v*s.c/100/s.d; for(let i=0;i<s.d;i++){const k=s.s+i+G.lag; out[k]=(out[k]||0)+per;} return out;}
+function flow(j,s){if(s.t==='Lost')return {}; const out={}, per=j.v*s.c/100/s.d; for(let i=0;i<s.d;i++){const k=s.s+i+G.lag; out[k]=(out[k]||0)+per;} return out;}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
   try{G=Object.assign(G,JSON.parse(localStorage.getItem(KEY+'-g')||'{}'))}catch(e){}
   if(!G.burn){try{const r=JSON.parse(localStorage.getItem('refinery-runway-v1')||'null'); if(r&&r.e){G.burn=['sal','rent','costs','soft','misc'].reduce((a,k)=>a+(+r.e[k]||0),0)+(r.dep?(+r.e.dep||0):0);}}catch(e){} }
   if(!G.burn)G.burn=3130000;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+'-g',JSON.stringify(G));localStorage.setItem('refinery-jobs-total',JSON.stringify({decMar:tot().now,at:Date.now()}));
   const plan={}; J.forEach((j,i)=>{const u=S[id(j,i)]; if(!u)return; const x=st(j,i); plan[j.n]={t:x.t,s:x.s,d:x.d,c:x.c,set:u.s!=null||u.d!=null}; }); localStorage.setItem('refinery-job-plan-v1',JSON.stringify({lag:G.lag,jobs:plan}))}catch(e){}}
-const st=(j,i)=>{const u=S[id(j,i)]||{}, d0=def(j); if(u.t&&u.t!==j.st){const lm=lukas(j); if(u.c==null)d0.c=u.t==='In'?90:25; if(u.s==null&&lm<0)d0.s=u.t==='In'?0:3;} const x=Object.assign(d0,u); if(x.s==null||x.d==null){const d0=def(j);x.s=d0.s;x.d=d0.d;} return x;};
+const st=(j,i)=>{const u=S[id(j,i)]||{}, t=u.t||j.st, x=Object.assign(def(j,t),u); x.t=t; if(t==='In')x.c=100; if(t==='Lost')x.c=0; return x;};
 const inEnt=s=>ENT==='all'||s.e===ENT;
 function tot(){let now=0,later=0,inn=0;
   J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const f=flow(j,s); Object.keys(f).forEach(k=>{if(+k<=3)now+=f[k]; else later+=f[k];}); if(s.t==='In')inn+=j.v;});
@@ -170,7 +171,7 @@ function cards(){
     '<div class="card"><div class="k">Bank, per the sheet</div><table>'+bank.concat(deb).map(x=>row(x.n,grp(x.v))).join('')+
       row('Xero says, '+D.cash.closeD,grp(D.cash.close))+'</table></div>';
   const by=P.byStatus||{};
-  document.getElementById('s-lede').innerHTML='The job list adds up to <b>'+grp(by.In||0)+'</b> marked In and <b>'+grp(by.Bidding||0)+
+  document.getElementById('s-lede').innerHTML='The job list adds up to <b>'+grp(by.In||0)+'</b> marked In (won) and <b>'+grp(by.Bidding||0)+
     '</b> still being bid. The sheet\'s own "In" total of '+grp((sm.find(x=>x.n==='In')||{}).v||0)+' is bigger because it includes more than the job list below.';
   document.getElementById('f-src').textContent='Source: '+(P.pulled?'budget sheet, read '+P.pulled:'budget sheet')+'. Break-even and FY27 figures come from the main page.';
 }
@@ -180,15 +181,16 @@ function filt(){
 }
 function list(){
   const rows=J.map((j,i)=>({j,i,s:st(j,i)})).filter(r=>inEnt(r.s));
-  rows.sort((a,b)=>(a.s.t===b.s.t?0:a.s.t==='In'?-1:1)||b.j.v-a.j.v);
+  const O={In:0,Bidding:1,Lost:2}; rows.sort((a,b)=>(O[a.s.t]-O[b.s.t])||b.j.v-a.j.v);
   document.getElementById('jl').innerHTML=rows.length?rows.map(({j,i,s})=>{
     const k=esc(id(j,i)), x=j.v*s.c/100;
-    return '<div class="job" data-k="'+k+'">'+
-     '<div><div class="n">'+esc(j.n)+(s.t!==j.st?'<span class="tag" style="opacity:.7">sheet says '+esc(j.st)+'</span>':'')+'</div>'+
-       '<div style="margin:6px 0" class="seg">'+['In','Bidding'].map(o=>'<button data-f="t" data-v="'+o+'" class="'+(s.t===o?'on':'')+'">'+(o==='In'?'In':'Bidding')+'</button>').join('')+'</div>'+
-       '<div class="a">'+grp(j.v)+' left to come in</div>'+
+    return '<div class="job" data-k="'+k+'"'+(s.t==='Lost'?' style="opacity:.45"':'')+'>'+
+     '<div><div class="n">'+esc(j.n)+(s.t!==j.st?'<span class="tag" style="opacity:.7">sheet says '+esc(SL[j.st]||j.st)+'</span>':'')+'</div>'+
+       '<div style="margin:6px 0" class="seg">'+['In','Bidding','Lost'].map(o=>'<button data-f="t" data-v="'+o+'" class="'+(s.t===o?'on':'')+'">'+SL[o]+'</button>').join('')+'</div>'+
+       '<div class="a">'+(j.v?grp(j.v)+' left to come in':'nothing left on the sheet')+'</div>'+
        '<div style="margin-top:6px" class="seg">'+[['','Not set'],['cpt','CT'],['jhb','JHB']].map(o=>'<button data-f="e" data-v="'+o[0]+'" class="'+(s.e===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</div></div>'+
-     '<div><label>Chance it lands <b>'+s.c+'%</b></label><input type="range" min="0" max="100" step="5" value="'+s.c+'" data-f="c"></div>'+
+     (s.t==='Bidding'?'<div><label>Chance we win it <b>'+s.c+'%</b></label><input type="range" min="0" max="100" step="5" value="'+s.c+'" data-f="c"></div>'
+       :'<div><label>'+(s.t==='In'?'Won: counts in full':'Lost: not counted anywhere')+'</label></div>')+
      '<div><label>Starts</label><select data-f="s">'+MK.slice(0,13).map((k,n)=>'<option value="'+n+'"'+(n===s.s?' selected':'')+'>'+ml(n)+'</option>').join('')+'</select>'+
        '<label style="margin-top:6px">Takes <b>'+s.d+' month'+(s.d>1?'s':'')+'</b></label><input type="range" min="1" max="12" step="1" value="'+s.d+'" data-f="d">'+
        '<div class="tl">'+MK.slice(0,14).map((k,n)=>'<i class="'+(n>=s.s&&n<s.s+s.d?'w':'')+(n>=s.s+G.lag&&n<s.s+s.d+G.lag?' p':'')+'"></i>').join('')+'</div>'+
@@ -203,11 +205,11 @@ function runway(){
   const iv=n=>((D.pipe.invoiced||[]).find(x=>x.n===n)||{}).v||0;
   inn[1]+=iv('Approved Invoices'); inn[2]+=iv('Draft Invoices CT');
   J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const f=flow(j,s); Object.keys(f).forEach(k=>{if(+k<N)jb[+k]+=f[k];});});
-  let jIn=0,jBid=0; J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const v=j.v*s.c/100; if(s.t==='In')jIn+=v; else jBid+=v;});
+  let jIn=0,jBid=0; J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const v=j.v*s.c/100; if(s.t==='In')jIn+=v; else if(s.t==='Bidding')jBid+=v;});
   let open=D.cash.close, R=[]; for(let n=0;n<N;n++){const end=open+inn[n]+jb[n]-G.burn; R.push({n,open,inv:inn[n],jb:jb[n],end}); open=end;}
   const neg=R.find(r=>r.end<0), low=R.reduce((a,r)=>r.end<a.end?r:a,R[0]);
-  document.getElementById('rw-big').innerHTML=neg?'With these jobs the bank goes into the red in <b style="color:var(--bad)">'+ml(neg.n)+'</b>.'+' That counts '+fmt(jIn)+' from jobs marked In and '+fmt(jBid)+' from bids, at the chances you\'ve set.'+(ENT==='all'?'':' (Jobs for '+(ENT==='cpt'?'Cape Town':'JHB')+' only.)')
-    :'With these jobs the bank stays in the black to the end of 2027. The lowest point is <b>'+fmt(low.end)+'</b> in '+ml(low.n)+'. That counts '+fmt(jIn)+' from jobs marked In and '+fmt(jBid)+' from bids, at the chances you\'ve set.';
+  document.getElementById('rw-big').innerHTML=neg?'With these jobs the bank goes into the red in <b style="color:var(--bad)">'+ml(neg.n)+'</b>.'+' That counts '+fmt(jIn)+' from jobs won and '+fmt(jBid)+' from bids, at the chances you\'ve set.'+(ENT==='all'?'':' (Jobs for '+(ENT==='cpt'?'Cape Town':'JHB')+' only.)')
+    :'With these jobs the bank stays in the black to the end of 2027. The lowest point is <b>'+fmt(low.end)+'</b> in '+ml(low.n)+'. That counts '+fmt(jIn)+' from jobs won and '+fmt(jBid)+' from bids, at the chances you\'ve set.';
   document.getElementById('rw').innerHTML=R.map(r=>'<div class="rm '+(r.end<0?'bad':r.end<G.burn?'warn':'')+'"><div class="mo">'+ml(r.n)+'</div>'
     +'<div>Invoices '+fmt(r.inv)+'</div><div class="jb">Jobs '+fmt(r.jb)+'</div><div>Spend -'+fmt(G.burn)+'</div><div class="end">'+fmt(r.end)+'</div></div>').join('');
   document.getElementById('c-burn').value=G.burn; document.getElementById('c-burnv').textContent=fmt(G.burn)+' a month';
@@ -229,13 +231,13 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return;
   if(b.dataset.ent){ENT=b.dataset.ent;all();return;}
   if(b.id==='q-reset'){S={};all();return;}
-  if(b.id==='q-safe'){J.forEach((j,i)=>upd(id(j,i),'c',st(j,i).t==='In'?100:0));all();return;}
+  if(b.id==='q-safe'){J.forEach((j,i)=>{if(st(j,i).t==='Bidding')upd(id(j,i),'c',0);});all();return;}
   const f=b.dataset.f; if(!f)return;
   const k=b.closest('.job').dataset.k;
   if(f==='t'){const u=S[k]||{}; delete u.c; if(lukas(J[+k.split('|')[0]])<0)delete u.s; S[k]=u;}
   upd(k,f,b.dataset.v); all();
 });
-J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v,e:x.e||''})).filter(j=>j.v>0);
+J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v||0,e:x.e||''}));
 load(); cards(); all();
 </script>
 </body>

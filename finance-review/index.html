@@ -903,9 +903,9 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
   <div class="kpi4" id="pp-tiles" style="margin-top:0;margin-bottom:22px"></div>
   <figure>
    <p class="fig-t">Every job on the lead list, biggest first</p>
-   <p class="fig-s">Gold is marked In, grey is still being bid. Untick a job to take it out of every total. To play with how likely each one is, open the <a href="jobs.html" style="color:var(--brand-ink)">incoming jobs page</a>.</p>
+   <p class="fig-s">Gold is won, grey is still being bid. Set a job to Won, Bidding or Lost, and how many months it runs, on the Incoming jobs page. Untick a job to take it out of every total. To play with how likely each one is, open the <a href="jobs.html" style="color:var(--brand-ink)">incoming jobs page</a>.</p>
    <div class="chips" id="pp-f" style="margin-bottom:14px">
-    <button class="chip on" data-v="all">All</button><button class="chip" data-v="In">In</button><button class="chip" data-v="Bidding">Bidding</button>
+    <button class="chip on" data-v="all">All</button><button class="chip" data-v="In">Won</button><button class="chip" data-v="Bidding">Bidding</button><button class="chip" data-v="Lost">Lost</button>
     <button class="chip" id="pp-all" style="margin-left:8px">Tick everything again</button>
    </div>
    <div id="pp-list"></div>
@@ -933,7 +933,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 <section class="sec" data-open="true" id="runway">
  <h2 class="stog"><span class="snum">12</span>Runway<span class="scar">&#9662;</span></h2>
  <div class="sbody">
-  <p class="lede">How long the money lasts if nothing else comes in: what's in the bank, plus invoices and the jobs marked In, divided by what we spend each month. Tick what to count and move the spend sliders.</p>
+  <p class="lede">How long the money lasts if nothing else comes in: what's in the bank, plus invoices and the jobs won, divided by what we spend each month. Tick what to count and move the spend sliders.</p>
   <div class="big-rw" id="rw-big"></div>
   <div class="grid2" style="margin-top:20px">
    <figure>
@@ -1025,7 +1025,24 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 </footer>
 
 </div>
-<script src="data.js"></script><script>const NS='http://www.w3.org/2000/svg', tt=document.getElementById('tt');
+<script src="data.js"></script><script>
+/* jobs page choices (won / bidding / lost, start and months) feed everything on this page */
+(function(){let P={lag:1,jobs:{}}; try{P=Object.assign(P,JSON.parse(localStorage.getItem('refinery-job-plan-v1')||'{}'))}catch(e){}
+  const pj=(D.pipe||{}).jobs||[]; if(!pj.length)return;
+  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], mk=/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d)$/;
+  let commit=0;
+  pj.forEach(j=>{const pl=P.jobs[j.job]||{}, t=pl.t||j.st; if(t!=='In')return;
+    const m=j.job.match(mk);
+    if(m){const mi=(+('20'+m[2])-2026)*12+MN.indexOf(m[1])-11; if(mi<=3)commit+=j.v; return;}
+    if(pl.set){const d=pl.d||1; for(let i=0;i<d;i++) if(pl.s+(P.lag||0)+i<=3) commit+=j.v/d; return;}
+    if(j.w!=='later')commit+=j.v;});
+  const sc=(D.ye.sc||[]).find(x=>x.k==='commit'); if(!sc)return;
+  const n=D.ye.nrem||4; sc.rem.ti=commit; sc.rem.np=commit+sc.rem.oi-sc.rem.texp;
+  sc.fy.ti=D.ye.ytdTi+commit; sc.fy.np=sc.fy.ti+sc.fy.oi-sc.fy.texp; sc.revm=commit/n;
+  sc.note='R'+Math.round(commit/n).toLocaleString('en-ZA')+' a month: the jobs you have as Won, R'+Math.round(commit).toLocaleString('en-ZA')+' landing by March, spread over December to March.';
+  D.pipe.commit=commit;})();
+window.addEventListener('storage',e=>{if(e.key==='refinery-job-plan-v1')location.reload();});
+</script><script>const NS='http://www.w3.org/2000/svg', tt=document.getElementById('tt');
 const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const CHARTS=[];
 /* locale independent thousands grouping: some browsers return a narrow no-break
@@ -2172,15 +2189,15 @@ const RWLISTEN=[]; const RW={};
   function draw(){
     const inn=ppSum('In'), bid=ppSum('Bidding'), nIn=J.filter(j=>j.st==='In'&&ppOn(j)).length, nB=J.filter(j=>j.st==='Bidding'&&ppOn(j)).length;
     set('pp-lede','From the top of the Incoming Revenue tab'+(P.pulled?', read '+P.pulled:'')+'. Tick or untick a job and every number here, and the runway below, changes. '
-      +'Counting what is ticked: <b>'+fmtM2(inn)+'</b> marked In and <b>'+fmtM2(bid)+'</b> being bid. '
-      +'Breaking even this year needs about <b>'+fmtM2(YE.needFY)+'</b> from December to March, so the ticked In jobs cover '+Math.round(inn/YE.needFY*100)+'% of that if they all land by March.');
-    set('pp-tiles',tile('Marked In',fmtM2(inn),nIn+' of '+J.filter(j=>j.st==='In').length+' jobs ticked')
+      +'Counting what is ticked: <b>'+fmtM2(inn)+'</b> won and <b>'+fmtM2(bid)+'</b> being bid. '
+      +'Breaking even this year needs about <b>'+fmtM2(YE.needFY)+'</b> from December to March, so the won jobs cover '+Math.round(inn/YE.needFY*100)+'% of that if they all land by March.');
+    set('pp-tiles',tile('Won',fmtM2(inn),nIn+' of '+J.filter(j=>j.st==='In').length+' jobs ticked')
       +tile('Being bid',fmtM2(bid),nB+' of '+J.filter(j=>j.st==='Bidding').length+' jobs ticked')
       +tile('Lead list In',fmtM2(sm('In')),'the sheet\'s own total, wider than the job list')
       +tile('Invoices out',fmtM2(inv),'JHB, CT, approved and draft, per the sheet'));
-    const grpd=['In','Bidding'].filter(s=>F==='all'||F===s);
+    const grpd=['In','Bidding','Lost'].filter(s=>F==='all'||F===s);
     set('pp-list',grpd.map(st=>{const rows=J.filter(j=>j.st===st).sort((a,b)=>b.v-a.v);
-      return '<div class="pp-t"><span>'+(st==='In'?'Marked In':'Being bid')+'</span><span>'+fmtM2(ppSum(st))+'</span></div>'+
+      if(!rows.length)return ''; return '<div class="pp-t"><span>'+(st==='In'?'Won':st==='Lost'?'Lost (not counted)':'Being bid')+'</span><span>'+(st==='Lost'?fmtM2(rows.reduce((a,j)=>a+j.v,0)):fmtM2(ppSum(st)))+'</span></div>'+
         rows.map(j=>{const on=ppOn(j);
           return '<label class="pp'+(on?'':' off')+'"><div class="nm"><input type="checkbox" data-pp="'+j.id.replace(/"/g,'')+'"'+(on?' checked':'')+'> '+j.job.replace(/[&<>]/g,'')+(j.e?'<small>'+ent[j.e]+'</small>':'')+'</div>'+
           '<div class="tr"><i style="width:'+(j.v/mx*100).toFixed(1)+'%;background:'+(st==='In'?'var(--brand)':'var(--pri)')+'"></i></div>'+
@@ -2209,7 +2226,7 @@ const RWLISTEN=[]; const RW={};
     {k:'appr',n:'Approved (accepted) invoices',v:iv('Approved Invoices')},
     {k:'draft',n:'Draft invoices, CT',v:iv('Draft Invoices CT')},
     {k:'debt',n:'Debtors adjustment, per the sheet',v:iv('DEBTORS')},
-    {k:'jobs',n:'Jobs marked In (ticked in Potential projects)',get v(){return ppSum('In');}},
+    {k:'jobs',n:'Jobs won (ticked in Potential projects)',get v(){return ppSum('In');}},
   ];
   const EXP=[['sal','Salaries',1900000,4000000],['rent','Rent',360000,800000],['costs','Costs',300000,800000],
     ['soft','Software',320000,800000],['misc','Misc',250000,600000],['dep','Depreciation (no cash leaves)',180000,500000]];
@@ -2351,7 +2368,7 @@ const RWLISTEN=[]; const RW={};
       +'<div class="rwr"><span>…and they come in</span>'+mopt('lateM',S.lateM)+'</div>'
       +'<label class="rwr'+(S.appr?'':' off')+'"><input type="checkbox" data-c="appr"'+(S.appr?' checked':'')+'><span>Approved invoices ('+fmtM2(RW.iv('Approved Invoices'))+') paid in</span></label><div class="rwr"><span></span>'+mopt('apprM',S.apprM)+'</div>'
       +'<label class="rwr'+(S.draft?'':' off')+'"><input type="checkbox" data-c="draft"'+(S.draft?' checked':'')+'><span>Draft invoices CT ('+fmtM2(RW.iv('Draft Invoices CT'))+') paid in</span></label><div class="rwr"><span></span>'+mopt('draftM',S.draftM)+'</div>'
-      +'<label class="rwl">Jobs marked In ('+fmtM2(ppSum('In'))+') paid over <b>'+S.jobsN+' month'+(S.jobsN>1?'s':'')+'</b><input type="range" data-c="jobsN" min="1" max="6" step="1" value="'+S.jobsN+'"></label>'
+      +'<label class="rwl">Won jobs with no months set on the jobs page ('+fmtM2(ppSum('In'))+') paid over <b>'+S.jobsN+' month'+(S.jobsN>1?'s':'')+'</b><input type="range" data-c="jobsN" min="1" max="6" step="1" value="'+S.jobsN+'"></label>'
       +'<div class="rwr"><span>…starting</span>'+mopt('jobsS',S.jobsS)+'</div>'
       +'<label class="rwl">Bids we win <b>'+(S.bid?S.bid+'% of '+fmtM2(ppSum('Bidding')):'not counted')+'</b><input type="range" data-c="bid" min="0" max="50" step="5" value="'+S.bid+'"></label>'
       +(S.bid?'<div class="rwr"><span>…paid over 6 months from</span>'+mopt('bidS',S.bidS,1)+'</div>':'')
@@ -2364,7 +2381,7 @@ const RWLISTEN=[]; const RW={};
       +'<button class="chip" id="cal-reset" style="margin-top:10px">Back to the starting guesses</button>');
     set('cal-how','<b>Starts with</b> '+fmtM2(D.cash.close)+', cash in the bank in Xero on '+esc(D.cash.closeD)+' (Cape Town '+fmtM2(D.cash.cpt)+', JHB '+fmtM2(D.cash.jhb)+').<br>'
       +'<b>Invoices in Xero</b> land in the month they\'re due. Ones already late land in the month you pick, at the share you pick.<br>'
-      +'<b>Jobs marked In</b> are the ones ticked in Potential projects. The sheet has no dates for them, so they\'re spread evenly. Lukas Job lands in its own months.<br>'
+      +'<b>Won jobs</b> are the ones ticked in Potential projects. Where you\'ve set a start month and length on the Incoming jobs page they land in those months; the rest are spread evenly. Lukas Job lands in its own months.<br>'
       +'<b>Going out</b> is the monthly spend from the Runway sliders ('+fmtM2(burn)+' a month), every month including all of December, plus bills already in Xero on their due dates.<br>'
       +'<b>VAT</b> is 15/115 of the sales that carry it ('+S.vatSh+'%, the rand invoices this month; foreign clients pay no VAT), less VAT claimed back on rent, costs and misc. It\'s paid the month after each VAT period. October to December use what was actually invoiced in Xero; later months use the money coming in here.<br>'
       +'<b>Provisional tax</b> is off because both companies are making a loss this year. Turn it up if your accountant says otherwise. PAYE is already inside the salaries figure.<br>'
