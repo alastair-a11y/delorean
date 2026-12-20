@@ -28,6 +28,40 @@ def nice(d):
     return f"{d.day} {d.strftime('%b %Y')}"
 
 
+def trk_vs_xero(trk, ar):
+    """Still to come in per job, from its invoice lines, checked against Xero.
+    A line that's paid counts nothing. A line that's been invoiced (awaiting payment,
+    overdue) counts what Xero says is still owed on that invoice, and nothing if Xero no
+    longer shows it as unpaid. A line not invoiced yet counts in full."""
+    owed = {}
+    for x in ar:
+        owed.setdefault(x["inv"].upper(), []).append(x["tot"])
+    for j in trk["jobs"]:
+        if not j.get("lines"):
+            continue
+        r = j.get("rate") or 1.0
+        inv = notinv = 0.0
+        for no, amt, st in j["lines"]:
+            st = st.lower()
+            if st.startswith("paid"):
+                continue
+            z = amt * r
+            issued = any(w in st for w in ("awaiting payment", "overdue", "sent", "outstanding"))
+            if issued and no and no.upper().startswith("INV"):
+                cands = [o for o in owed.get(no.upper(), []) if o <= z * 1.1 + 1]
+                inv += cands[0] if cands else 0.0
+            elif issued:
+                inv += z
+            else:
+                notinv += z
+        j["owed"] = round(inv, 2)
+        j["notinv"] = round(notinv, 2)
+        j["togo"] = round(inv + notinv, 2)
+        j["paid"] = round(j["tot"] - j["togo"], 2)
+    trk["jobs"].sort(key=lambda j: -j["togo"])
+    return trk
+
+
 def main():
     D = load()
     jobs = json.load(open("jobs.json"))
@@ -38,9 +72,12 @@ def main():
     # incoming revenue: the top block of the Incoming Revenue tab, nothing else
     # jobs added by hand (manual_jobs.json) go on top of the sheet's list
     if os.path.exists("manual_jobs.json"):
+        man = json.load(open("manual_jobs.json"))
+        # sheet rows to leave out, by exact name (e.g. the old "Lukas Job" tally)
+        drop = {d.strip().lower() for d in man.get("drop", [])}
+        jobs["jobs"] = [j for j in jobs["jobs"] if j["n"].strip().lower() not in drop]
         names = [j["n"].lower() for j in jobs["jobs"]]
-        extra = [m for m in json.load(open("manual_jobs.json"))["jobs"]
-                 if not any(m.get("match", "\0") in n for n in names)]
+        extra = [m for m in man["jobs"] if not any(m.get("match", "\0") in n for n in names)]
         jobs["jobs"] = jobs["jobs"] + extra
     by = {}
     for j in jobs["jobs"]:
@@ -83,7 +120,7 @@ def main():
     if os.path.exists("software.json"):
         D["sw"] = json.load(open("software.json"))
     if os.path.exists("tracker.json"):
-        D["trk"] = json.load(open("tracker.json"))
+        D["trk"] = trk_vs_xero(json.load(open("tracker.json")), D.get("ar", {}).get("inv", []))
     open("data.js", "w").write(PRE + json.dumps(D, separators=(",", ":")) + ";\n")
     print("In", commit, "Bidding", by.get("Bidding"), "cash", tot, "commit FY np",
           [s["fy"]["np"] for s in ye["sc"] if s["k"] == "commit"])

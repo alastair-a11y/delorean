@@ -4,7 +4,10 @@ Usage, from the finance-review folder:
   python3 -I tools/tracker_import.py "<Invoicing Tracker.xlsx>" .
 
 What it reads:
-  - each job tab's Summary block (Paid / Awaiting Payment / Job Total, with
+  - each job tab's invoice lines (the payment schedule: Amount and Status columns), added up
+    by status; the Summary block below is only a fallback, because on several tabs its
+    formulas don't match the lines (TVCs, Next Lifetime);
+  - each job tab's Summary block, for costs (Paid / Awaiting Payment / Job Total, with
     Receivables, Expenses and Balance), the same block on every job tab;
   - the "Invoicing Summary" tab, only to find which jobs are in another currency
     (where "Job Revenue" and "Job Revenue (R)" differ) and convert them to rand;
@@ -62,6 +65,42 @@ def summary(rows):
     return out if "Job Total" in out else None
 
 
+def schedule(rows):
+    """Add up the payment-schedule lines themselves: every line under a header that has
+    '%' and 'Status' columns, by its Status. Expense sections (no '%' column) are ignored.
+    Returns (total, paid, n_lines) or None when the tab has no such lines."""
+    amt = stc = inv = None
+    tot = paid = 0.0
+    n = 0
+    lines = []
+    for r in rows:
+        r = list(r) + [None] * 20
+        cells = [str(v).strip().lower() if isinstance(v, str) else None for v in r[:20]]
+        if "status" in cells:
+            if "%" in cells:
+                a = [j for j, c in enumerate(cells) if c and c.startswith("amount incl")] or \
+                    [j for j, c in enumerate(cells) if c and c.startswith("amount")]
+                amt, stc = (a[0] if a else None), cells.index("status")
+                inv = next((j for j, c in enumerate(cells) if c and c.startswith("invoice")), None)
+            else:
+                amt = stc = None
+            continue
+        if amt is None:
+            continue
+        v, st, first = num(r[amt]), r[stc], r[0]
+        if v is None or not isinstance(st, str) or not st.strip():
+            continue
+        if isinstance(first, str) and first.strip().lower() == "total":
+            continue
+        tot += v
+        n += 1
+        if st.strip().lower().startswith("paid"):
+            paid += v
+        no = r[inv] if inv is not None and isinstance(r[inv], str) else ""
+        lines.append([no.strip(), round(v, 2), st.strip()])
+    return (tot, paid, n, lines) if n else None
+
+
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     wb = openpyxl.load_workbook(src, data_only=True, read_only=True)
@@ -79,12 +118,21 @@ def main():
         rate = rt.get(t) or (rt.get(n) if n else None) or 1.0
         tot, cost = s["Job Total"]
         paid = s.get("Paid", (0.0, 0.0))[0]
+        sc = schedule(list(ws.iter_rows(values_only=True)))
+        src_ = "summary"
+        if sc:
+            if abs(sc[0] - tot) > 1 or abs(sc[1] - paid) > 1:
+                print("  %s: Summary says %.0f total, %.0f paid; the invoice lines add up to %.0f total, %.0f paid"
+                      % (t, tot, paid, sc[0], sc[1]))
+            tot, paid = sc[0], sc[1]
+            src_ = "lines"
+        lines = sc[3] if sc else []
         if not tot and not cost:
             continue
         name = re.sub(r"[_|]+\s*JN\s*_?\d+$|[_ ]JN\d+$|_\d{3,4}$", "", t).replace("_", " ").strip(" |")
         jobs.append(dict(tab=t, job=name, jn=n, cur="ZAR" if rate == 1.0 else "foreign",
                          rate=round(rate, 4), tot=round(tot * rate, 2), paid=round(paid * rate, 2),
-                         togo=round((tot - paid) * rate, 2), cost=round(cost * rate, 2),
+                         togo=round((tot - paid) * rate, 2), cost=round(cost * rate, 2), src=src_, lines=lines,
                          margin=round((tot - cost) * rate, 2)))
     chase = []
     if "Ingrids Most Wanted" in wb.sheetnames:

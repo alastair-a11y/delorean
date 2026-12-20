@@ -2043,7 +2043,7 @@ CHARTS.push(function(){
     const nOpen=J.filter(j=>j.togo>1).length;
     const xeroOwed=D.ar?D.ar.tot.tot:0;
     set('trk-lede','From the Invoicing Tracker'+(T.pulled?', read '+dd(T.pulled):'')+'. Across '+J.length+' jobs the tracker has <b>'+fmtM2(togo)+'</b> still to come in. '
-      +'Part of that is already invoiced and sitting in what clients owe us (Xero has '+fmtM2(xeroOwed)+' unpaid in all), and the rest is invoices still to be sent. '
+      +'Each invoice line on the tracker is checked against Xero: <b>'+fmtM2(J.reduce((a,j)=>a+(j.owed||0),0))+'</b> is invoiced and still unpaid in Xero, and <b>'+fmtM2(J.reduce((a,j)=>a+(j.notinv||0),0))+'</b> hasn\'t been invoiced yet. Lines marked paid, or that Xero shows as paid, count as received. '
       +'It overlaps with the jobs marked In on the lead list, so don\'t add the two together.');
     set('trk-tiles',tile('Still to come in',fmtM2(togo),nOpen+' jobs with money outstanding')
       +tile('Value of these jobs',fmtM2(tot),'everything the tracker lists, incl VAT')
