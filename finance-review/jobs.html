@@ -47,6 +47,24 @@ h2{font-size:20px;color:var(--gold2);margin:0 0 6px}
 .exp{text-align:right}.exp .v{font-size:19px}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:2px}
 .tag.in{background:#16322A;color:var(--good)}.tag.bid{background:#2E2614;color:var(--gold2)}
+select{font-family:inherit;font-size:12.5px;background:var(--bg3);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:4px 6px}
+.job .tl{display:flex;gap:2px;margin-top:6px}.job .tl i{flex:1;height:6px;border-radius:2px;background:var(--bg3)}
+.job .tl i.w{background:#6B5A22}.job .tl i.p{background:var(--gold)}
+.job .tll{font-size:11.5px;color:var(--ink3);margin-top:3px}
+.rw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.rm{background:var(--bg2);border:1px solid var(--rule);border-top:3px solid var(--good);border-radius:8px;padding:8px 6px;font-size:11.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.rm.warn{border-top-color:var(--warn)}.rm.bad{border-top-color:var(--bad);background:#2A1716}
+.rm .mo{font-weight:800;color:var(--ink);font-size:12.5px;margin-bottom:4px}
+.rm .jb{color:var(--gold2);font-weight:700}
+.rm .end{margin-top:5px;padding-top:4px;border-top:1px solid var(--rule);font-weight:800;color:var(--ink);font-size:13px}
+.rm.bad .end{color:var(--bad)}
+.big{background:var(--bg2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;font-size:16px;color:var(--ink2)}
+.big b{color:var(--ink);font-size:22px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.ctl label{display:block;font-size:12px;font-weight:700;color:var(--ink3)}.ctl label b{float:right;color:var(--gold2)}
+.ctl input[type=range]{width:100%;accent-color:#D4AF37}
+@media(max-width:1000px){.rw{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){.rw{grid-template-columns:repeat(3,minmax(0,1fr))}.ctl{grid-template-columns:1fr}}
 footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink3)}
 @media(max-width:820px){.sum .w{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.job{grid-template-columns:1fr 1fr}.exp{text-align:left}}
 </style>
@@ -55,12 +73,12 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
 <header><div class="w">
  <img class="logo" src="logo.png" alt="The Refinery">
  <h1>Incoming jobs</h1>
- <p class="sub">Every job from the top of the Incoming Revenue tab. For each one, say how likely it is and whether the money lands before the end of March. The totals at the top, and the "My jobs page" button on the main page, update as you go. Your settings are saved in this browser.</p>
+ <p class="sub">Every job from the top of the Incoming Revenue tab. For each one, say how likely it is, when the work starts and how long it takes. The cash runway below shows what that does to the bank month by month. The totals at the top, and the "My jobs page" button on the main page, update as you go. Your settings are saved in this browser.</p>
  <a class="back" href="index.html">&larr; Back to the money check</a>
 </div></header>
 
 <div class="sum"><div class="w">
- <div><div class="k">Expected Dec to Mar</div><div class="v" id="t-exp"></div><div class="c" id="t-expc"></div></div>
+ <div><div class="k">Expected by end March</div><div class="v" id="t-exp"></div><div class="c" id="t-expc"></div></div>
  <div><div class="k">Needed to break even</div><div class="v" id="t-need"></div><div class="c">December to March, at budget costs</div></div>
  <div><div class="k">FY27 ends at</div><div class="v" id="t-fy"></div><div class="c" id="t-fyc"></div></div>
  <div><div class="k">Later (after March)</div><div class="v" id="t-later"></div><div class="c">expected, counts toward FY28</div></div>
@@ -71,6 +89,18 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
  <h2>What the sheet says</h2>
  <p class="lede" id="s-lede"></p>
  <div class="cards" id="s-cards"></div>
+</section>
+
+<section>
+ <h2>Cash runway with these jobs</h2>
+ <p class="lede">Starts with the bank today. Adds invoices already in Xero on their due dates, the approved and draft invoices from the sheet, and each job's money (amount &times; chance) spread over the months it runs. Takes off the monthly spend below.</p>
+ <div class="big" id="rw-big"></div>
+ <div class="rw" id="rw"></div>
+ <div class="ctl">
+  <div><label>What we spend each month <b id="c-burnv"></b></label><input type="range" id="c-burn" min="1500000" max="5000000" step="50000"></div>
+  <div><label>Clients pay us <b id="c-lagv"></b></label><input type="range" id="c-lag" min="0" max="3" step="1"></div>
+ </div>
+ <p class="c" style="margin-top:8px">The spend starts at what you set on the Runway sliders on the main page. VAT and tax aren't in here: the Cash calendar on the main page has them.</p>
 </section>
 
 <section>
@@ -86,7 +116,7 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
 </section>
 
 <footer>
- <p>Starting guesses: jobs marked In are 90% likely and land by March; jobs marked Bidding are 25% likely and land after March. Change any of them. "Expected" is the amount times the chance.</p>
+ <p>Starting guesses: jobs marked In are 90% likely, start in December and take 3 months; jobs marked Bidding are 25% likely, start in March and take 3 months. The money is spread evenly over the months the job runs and lands after the payment delay you set. "Expected" is the amount times the chance.</p>
  <p>The sheet only says which studio a few jobs belong to. Set CT or JHB on the rest and use the buttons at the top to see each studio on its own. Jobs with no studio set only show under Whole group.</p>
  <p id="f-src"></p>
 </footer>
@@ -95,19 +125,30 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
 <script src="data.js"></script>
 <script>
 const KEY='refinery-jobs-v2';
-const fmt=v=>(v<0?'-R':'R')+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toFixed(2)+'m':Math.round(Math.abs(v)/1000)+'k');
+const fmt=v=>Math.abs(v)<500?'R0':(v<0?'-R':'R')+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toFixed(2)+'m':Math.round(Math.abs(v)/1000)+'k');
 const grp=v=>(v<0?'-R':'R')+String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const YE=D.ye, NREM=YE.nrem, COSTS=YE.sc[0].rem.texp, OI=YE.sc[0].rem.oi;
 let J=[], S={}, ENT='all';
 const id=(j,i)=>i+'|'+j.n;
-const def=j=>({c:j.st==='In'?90:25, w:j.w||(j.st==='In'?'now':'later'), e:j.e||''});
-function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('refinery-jobs-total',JSON.stringify({decMar:tot().now,at:Date.now()}))}catch(e){}}
-const st=(j,i)=>Object.assign(def(j),S[id(j,i)]||{});
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MK=[];for(let i=0;i<14;i++){const d=new Date(2026,11+i,1);MK.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
+const ml=i=>MON[(11+i)%12]+' '+String(26+Math.floor((11+i)/12)).padStart(2,'0');
+const mk=/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d)$/;
+const lukas=j=>{const m=j.n.match(mk); return m?MK.indexOf('20'+m[2]+'-'+String(MON.indexOf(m[1])+1).padStart(2,'0')):-1;};
+let G={burn:null,lag:1};
+const def=j=>{const lm=lukas(j); return {c:j.st==='In'?90:25, s:lm>=0?Math.max(0,lm-1):(j.st==='In'?0:3), d:lm>=0?1:3, e:j.e||''};};
+// month index money lands -> amount, for one job
+function flow(j,s){const out={}, per=j.v*s.c/100/s.d; for(let i=0;i<s.d;i++){const k=s.s+i+G.lag; out[k]=(out[k]||0)+per;} return out;}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+  try{G=Object.assign(G,JSON.parse(localStorage.getItem(KEY+'-g')||'{}'))}catch(e){}
+  if(!G.burn){try{const r=JSON.parse(localStorage.getItem('refinery-runway-v1')||'null'); if(r&&r.e){G.burn=['sal','rent','costs','soft','misc'].reduce((a,k)=>a+(+r.e[k]||0),0)+(r.dep?(+r.e.dep||0):0);}}catch(e){} }
+  if(!G.burn)G.burn=3130000;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+'-g',JSON.stringify(G));localStorage.setItem('refinery-jobs-total',JSON.stringify({decMar:tot().now,at:Date.now()}))}catch(e){}}
+const st=(j,i)=>{const x=Object.assign(def(j),S[id(j,i)]||{}); if(x.s==null||x.d==null){const d0=def(j);x.s=d0.s;x.d=d0.d;} return x;};
 const inEnt=s=>ENT==='all'||s.e===ENT;
 function tot(){let now=0,later=0,inn=0;
-  J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const x=j.v*s.c/100; if(s.w==='now')now+=x; else later+=x; if(j.st==='In')inn+=j.v;});
+  J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const f=flow(j,s); Object.keys(f).forEach(k=>{if(+k<=3)now+=f[k]; else later+=f[k];}); if(j.st==='In')inn+=j.v;});
   return {now,later,inn};}
 function head(){
   const t=tot(), set=(k,v)=>document.getElementById(k).innerHTML=v;
@@ -145,17 +186,42 @@ function list(){
        '<div class="a">'+grp(j.v)+' left to come in</div>'+
        '<div style="margin-top:6px" class="seg">'+[['','Not set'],['cpt','CT'],['jhb','JHB']].map(o=>'<button data-f="e" data-v="'+o[0]+'" class="'+(s.e===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</div></div>'+
      '<div><label>Chance it lands <b>'+s.c+'%</b></label><input type="range" min="0" max="100" step="5" value="'+s.c+'" data-f="c"></div>'+
-     '<div><label>When the money comes in</label><span class="seg">'+[['now','By end March'],['later','After March']].map(o=>'<button data-f="w" data-v="'+o[0]+'" class="'+(s.w===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</span></div>'+
-     '<div class="exp"><div class="k">Expected</div><div class="v">'+fmt(x)+'</div><div class="c">'+(s.w==='now'?'this year':'next year')+'</div></div>'+
+     '<div><label>Starts</label><select data-f="s">'+MK.slice(0,13).map((k,n)=>'<option value="'+n+'"'+(n===s.s?' selected':'')+'>'+ml(n)+'</option>').join('')+'</select>'+
+       '<label style="margin-top:6px">Takes <b>'+s.d+' month'+(s.d>1?'s':'')+'</b></label><input type="range" min="1" max="12" step="1" value="'+s.d+'" data-f="d">'+
+       '<div class="tl">'+MK.slice(0,14).map((k,n)=>'<i class="'+(n>=s.s&&n<s.s+s.d?'w':'')+(n>=s.s+G.lag&&n<s.s+s.d+G.lag?' p':'')+'"></i>').join('')+'</div>'+
+       '<div class="tll">'+tll(j,s)+'</div></div>'+
+     '<div class="exp"><div class="k">Expected</div><div class="v">'+fmt(x)+'</div><div class="c">'+fmt(x/s.d)+' a month</div></div>'+
     '</div>';}).join(''):'<p class="lede">No jobs set to this studio yet. Pick Whole group and tag some jobs CT or JHB.</p>';
 }
-function all(){head();filt();list();save();}
+function tll(j,s){const a=s.s+G.lag,b=s.s+s.d-1+G.lag; return 'Paid '+(a>13?'after Jan 28':ml(a)+(b>a?' to '+(b>13?'later':ml(b)):''));}
+function runway(){
+  const N=13, inn=Array(N).fill(0), jb=Array(N).fill(0), today=(D.ar.asAt?new Date(D.ar.asAt+' 12:00').toISOString().slice(0,10):'2026-12-20');
+  (D.ar.inv||[]).forEach(x=>{const k=x.due<today?1:MK.indexOf(x.due.slice(0,7)); if(k>=0&&k<N)inn[k]+=x.tot;});
+  const iv=n=>((D.pipe.invoiced||[]).find(x=>x.n===n)||{}).v||0;
+  inn[1]+=iv('Approved Invoices'); inn[2]+=iv('Draft Invoices CT');
+  J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const f=flow(j,s); Object.keys(f).forEach(k=>{if(+k<N)jb[+k]+=f[k];});});
+  let jIn=0,jBid=0; J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const v=j.v*s.c/100; if(j.st==='In')jIn+=v; else jBid+=v;});
+  let open=D.cash.close, R=[]; for(let n=0;n<N;n++){const end=open+inn[n]+jb[n]-G.burn; R.push({n,open,inv:inn[n],jb:jb[n],end}); open=end;}
+  const neg=R.find(r=>r.end<0), low=R.reduce((a,r)=>r.end<a.end?r:a,R[0]);
+  document.getElementById('rw-big').innerHTML=neg?'With these jobs the bank goes into the red in <b style="color:var(--bad)">'+ml(neg.n)+'</b>.'+' That counts '+fmt(jIn)+' from jobs marked In and '+fmt(jBid)+' from bids, at the chances you\'ve set.'+(ENT==='all'?'':' (Jobs for '+(ENT==='cpt'?'Cape Town':'JHB')+' only.)')
+    :'With these jobs the bank stays in the black to the end of 2027. The lowest point is <b>'+fmt(low.end)+'</b> in '+ml(low.n)+'. That counts '+fmt(jIn)+' from jobs marked In and '+fmt(jBid)+' from bids, at the chances you\'ve set.';
+  document.getElementById('rw').innerHTML=R.map(r=>'<div class="rm '+(r.end<0?'bad':r.end<G.burn?'warn':'')+'"><div class="mo">'+ml(r.n)+'</div>'
+    +'<div>Invoices '+fmt(r.inv)+'</div><div class="jb">Jobs '+fmt(r.jb)+'</div><div>Spend -'+fmt(G.burn)+'</div><div class="end">'+fmt(r.end)+'</div></div>').join('');
+  document.getElementById('c-burn').value=G.burn; document.getElementById('c-burnv').textContent=fmt(G.burn)+' a month';
+  document.getElementById('c-lag').value=G.lag; document.getElementById('c-lagv').textContent=G.lag?G.lag*30+' days after the work':'in the month we do the work';
+}
+function all(){head();filt();runway();list();save();}
 function upd(k,f,v){S[k]=Object.assign(S[k]||{},{[f]:v});}
-document.addEventListener('input',e=>{const r=e.target.closest('[data-f="c"]'); if(!r)return;
+document.addEventListener('input',e=>{
+  if(e.target.id==='c-burn'){G.burn=+e.target.value;head();runway();save();return;}
+  if(e.target.id==='c-lag'){G.lag=+e.target.value;all();return;}
+  const dd=e.target.closest('[data-f="d"]'); if(dd){upd(dd.closest('.job').dataset.k,'d',+dd.value);all();return;}
+  const r=e.target.closest('[data-f="c"]'); if(!r)return;
   const k=r.closest('.job').dataset.k; upd(k,'c',+r.value);
   r.previousElementSibling.querySelector('b').textContent=r.value+'%';
   const j=J[+k.split('|')[0]]; r.closest('.job').querySelector('.exp .v').textContent=fmt(j.v*r.value/100);
-  head();save();});
+  head();runway();save();});
+document.addEventListener('change',e=>{const t=e.target.closest('select[data-f="s"]'); if(!t)return; upd(t.closest('.job').dataset.k,'s',+t.value); all();});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return;
   if(b.dataset.ent){ENT=b.dataset.ent;all();return;}
@@ -164,7 +230,7 @@ document.addEventListener('click',e=>{
   const f=b.dataset.f; if(!f)return;
   upd(b.closest('.job').dataset.k,f,b.dataset.v); all();
 });
-J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v,e:x.e||'',w:x.w})).filter(j=>j.v>0);
+J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v,e:x.e||''})).filter(j=>j.v>0);
 load(); cards(); all();
 </script>
 </body>
