@@ -143,6 +143,10 @@ def build_mtd(D, X):
                    "np": m["ly"]["np"]},
             "income": m["income"], "costs": m["costs"]}
     D["mtd"] = out
+    # share of this month's invoicing that carries VAT (rand invoices); foreign ones are zero-rated
+    loc = sum(a / r for v in X["month_invoices"].values() for a, r in v if r == 1)
+    tot = sum(a / r for v in X["month_invoices"].values() for a, r in v)
+    D["vatShare"] = round(loc / tot, 3) if tot else 0.5
 
 
 def main():

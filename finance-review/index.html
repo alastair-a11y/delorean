@@ -2258,7 +2258,7 @@ const RWLISTEN=[]; const RW={};
   const months=[]; for(let i=0;i<12;i++){const d=new Date(2026,11+i,1); months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
   const lab=k=>MON[+k.slice(5)-1]+' '+k.slice(2,4), full=k=>FULL[+k.slice(5)-1]+' '+k.slice(0,4);
   const add=(k,n)=>{const d=new Date(+k.slice(0,4),+k.slice(5)-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
-  const def=()=>({late:100,lateM:1,appr:1,apprM:1,draft:1,draftM:2,jobsN:3,jobsS:1,bid:0,bidS:3,bidN:6});
+  const def=()=>({late:100,lateM:1,appr:1,apprM:1,draft:1,draftM:2,jobsN:3,jobsS:1,bid:0,bidS:3,bidN:6,vat:1,vatCyc:'a',vatSh:Math.round((D.vatShare||0.5)*100),ptax:0});
   let S; try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=def();}
   let SEL=null;
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -2267,31 +2267,47 @@ const RWLISTEN=[]; const RW={};
   const mk=/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d)$/;
   function build(){
     const M={}; months.forEach(k=>M[k]={inn:[],out:[]});
-    const put=(k,side,n,v)=>{if(!v)return; if(k<months[0])k=months[0]; if(!M[k])return; M[k][side].push([n,v]);};
+    const SALE={};
+    const put=(k,side,n,v,sale)=>{if(!v)return; if(k<months[0])k=months[0]; if(!M[k])return; M[k][side].push([n,v]); if(sale)SALE[k]=(SALE[k]||0)+v;};
     // 1. invoices already in Xero
     let late=0; const lateL=[];
     (D.ar.inv||[]).forEach(x=>{ if(x.due<todayK){late+=x.tot;} else put(x.due.slice(0,7),'inn','Invoice due: '+x.cust+' ('+x.inv+')',x.tot);});
     put(months[S.lateM],'inn','Late invoices we chase in ('+S.late+'% of '+fmtM2(late)+')',late*S.late/100);
     // 2. invoices about to go out, per the sheet
-    if(S.appr) put(months[S.apprM],'inn','Approved invoices, per the sheet',RW.iv('Approved Invoices'));
-    if(S.draft) put(months[S.draftM],'inn','Draft invoices CT, per the sheet',RW.iv('Draft Invoices CT'));
+    if(S.appr) put(months[S.apprM],'inn','Approved invoices, per the sheet',RW.iv('Approved Invoices'),1);
+    if(S.draft) put(months[S.draftM],'inn','Draft invoices CT, per the sheet',RW.iv('Draft Invoices CT'),1);
     // 3. jobs marked In (ticked)
     PPJ.filter(j=>j.st==='In'&&ppOn(j)).forEach(j=>{const m=j.job.match(mk);
-      if(m){const k='20'+m[2]+'-'+String(MON.indexOf(m[1])+1).padStart(2,'0'); put(k,'inn',j.job,j.v);}
-      else for(let i=0;i<S.jobsN;i++) put(months[S.jobsS+i],'inn',j.job+(S.jobsN>1?' ('+(i+1)+' of '+S.jobsN+')':''),j.v/S.jobsN);});
+      if(m){const k='20'+m[2]+'-'+String(MON.indexOf(m[1])+1).padStart(2,'0'); put(k,'inn',j.job,j.v,1);}
+      else for(let i=0;i<S.jobsN;i++) put(months[S.jobsS+i],'inn',j.job+(S.jobsN>1?' ('+(i+1)+' of '+S.jobsN+')':''),j.v/S.jobsN,1);});
     // 4. bids
-    if(S.bid){const b=ppSum('Bidding')*S.bid/100; for(let i=0;i<S.bidN;i++) put(months[S.bidS+i],'inn','Bids won ('+S.bid+'% of '+fmtM2(ppSum('Bidding'))+', spread)',b/S.bidN);}
+    if(S.bid){const b=ppSum('Bidding')*S.bid/100; for(let i=0;i<S.bidN;i++) put(months[S.bidS+i],'inn','Bids won ('+S.bid+'% of '+fmtM2(ppSum('Bidding'))+', spread)',b/S.bidN,1);}
     // out: monthly spend from the runway sliders
     const st=RW.S(); RW.EXP.forEach(x=>{const on=x[0]!=='dep'||st.dep; if(on) months.forEach(k=>put(k,'out',x[1],st.e[x[0]]));});
     // out: bills already in Xero
     (D.ap.bills||[]).forEach(b=>put(b.due<todayK?months[0]:b.due.slice(0,7),'out','Bill: '+b.sup,b.tot));
+    // VAT: output on sales that carry VAT, less input on rent, costs and misc; paid the month after each period
+    const VAT=[];
+    if(S.vat){
+      const r=15/115, sh=S.vatSh/100, inp=(st.e.rent+st.e.costs+st.e.misc)*r;
+      const sales=k=>{const h=(D.ar.m||[]).find(x=>x.k===k); return k<=months[0]?(h?h.inv:0):(SALE[k]||0);};
+      const net=k=>sales(k)*sh*r-inp;
+      const per=S.vatCyc==='m'?1:2;
+      const ends=e=>{const mo=+e.slice(5); return per===1||(S.vatCyc==='a'?mo%2===1:mo%2===0);};
+      for(let i=-2;i<months.length-1;i++){const e=add(months[0],i); if(!ends(e))continue;
+        const pay=add(e,1); if(pay<months[0])continue; const ks=per===1?[e]:[add(e,-1),e]; const v=ks.reduce((a,k)=>a+net(k),0);
+        const nm='VAT to SARS for '+ks.map(lab).join('–');
+        if(v>0) put(pay,'out',nm,v); else if(v<0) put(pay,'inn','VAT refund for '+ks.map(lab).join('–'),-v);
+        VAT.push({nm,v,pay});}
+    }
+    if(S.ptax){put('2027-03','out','Provisional tax (2nd payment for the year to March 2027)',S.ptax); put('2027-09','out','Provisional tax (1st payment for the year to March 2028)',S.ptax);}
     let open=D.cash.close; const R=[];
     months.forEach(k=>{const i=M[k].inn.reduce((a,x)=>a+x[1],0), o=M[k].out.reduce((a,x)=>a+x[1],0);
       R.push({k,open,i,o,end:open+i-o,inn:M[k].inn,out:M[k].out}); open=open+i-o;});
-    return {R,late};
+    return {R,late,VAT};
   }
   function draw(){
-    const {R,late}=build(), burn=RW.burn();
+    const {R,late,VAT}=build(), burn=RW.burn();
     const neg=R.find(r=>r.end<0), low=R.reduce((a,r)=>r.end<a.end?r:a,R[0]);
     const mx=Math.max(...R.map(r=>Math.abs(r.end)),1);
     set('cal-big', neg?'The bank goes into the red in <b style="color:var(--bad)">'+full(neg.k)+'</b>, ending that month at <b style="color:var(--bad)">'+fmtM2(neg.end)+'</b>.'+' That\'s if no new work comes in beyond what\'s counted here.'
@@ -2318,19 +2334,27 @@ const RWLISTEN=[]; const RW={};
       +'<div class="rwr"><span>…starting</span>'+mopt('jobsS',S.jobsS)+'</div>'
       +'<label class="rwl">Bids we win <b>'+(S.bid?S.bid+'% of '+fmtM2(ppSum('Bidding')):'not counted')+'</b><input type="range" data-c="bid" min="0" max="50" step="5" value="'+S.bid+'"></label>'
       +(S.bid?'<div class="rwr"><span>…paid over 6 months from</span>'+mopt('bidS',S.bidS,1)+'</div>':'')
+      +'<p class="fig-t" style="margin-top:18px">VAT and tax</p>'
+      +'<label class="rwr'+(S.vat?'':' off')+'"><input type="checkbox" data-c="vat"'+(S.vat?' checked':'')+'><span>Pay VAT to SARS</span></label>'
+      +(S.vat?'<div class="rwr"><span>VAT is paid</span><select data-c="vatCyc"><option value="a"'+(S.vatCyc==='a'?' selected':'')+'>every 2 months (Oct–Nov paid in Dec)</option><option value="b"'+(S.vatCyc==='b'?' selected':'')+'>every 2 months (Nov–Dec paid in Jan)</option><option value="m"'+(S.vatCyc==='m'?' selected':'')+'>every month</option></select></div>'
+        +'<label class="rwl">Share of sales that carry VAT <b>'+S.vatSh+'%</b><input type="range" data-c="vatSh" min="0" max="100" step="5" value="'+S.vatSh+'"></label>'
+        +'<div class="rwr"><span>Next VAT payments</span><b>'+VAT.filter(v=>v.pay>=months[0]).slice(0,3).map(v=>lab(v.pay)+' '+fmtM2(Math.max(v.v,0))).join(' · ')+'</b></div>':'')
+      +'<label class="rwl">Provisional tax, each payment <b>'+(S.ptax?fmtR(S.ptax):'none')+'</b><input type="range" data-c="ptax" min="0" max="1000000" step="25000" value="'+S.ptax+'"></label>'
       +'<button class="chip" id="cal-reset" style="margin-top:10px">Back to the starting guesses</button>');
     set('cal-how','<b>Starts with</b> '+fmtM2(D.cash.close)+', cash in the bank in Xero on '+esc(D.cash.closeD)+' (Cape Town '+fmtM2(D.cash.cpt)+', JHB '+fmtM2(D.cash.jhb)+').<br>'
       +'<b>Invoices in Xero</b> land in the month they\'re due. Ones already late land in the month you pick, at the share you pick.<br>'
       +'<b>Jobs marked In</b> are the ones ticked in Potential projects. The sheet has no dates for them, so they\'re spread evenly. Lukas Job lands in its own months.<br>'
       +'<b>Going out</b> is the monthly spend from the Runway sliders ('+fmtM2(burn)+' a month), every month including all of December, plus bills already in Xero on their due dates.<br>'
-      +'<b>Left out:</b> VAT, tax, loan payments and any money moving between Cape Town and JHB. The sheet\'s R2m debtors adjustment isn\'t used here: use the late-invoices slider instead.');
+      +'<b>VAT</b> is 15/115 of the sales that carry it ('+S.vatSh+'%, the rand invoices this month; foreign clients pay no VAT), less VAT claimed back on rent, costs and misc. It\'s paid the month after each VAT period. October to December use what was actually invoiced in Xero; later months use the money coming in here.<br>'
+      +'<b>Provisional tax</b> is off because both companies are making a loss this year. Turn it up if your accountant says otherwise. PAYE is already inside the salaries figure.<br>'
+      +'<b>Left out:</b> loan payments and any money moving between Cape Town and JHB. The sheet\'s R2m debtors adjustment isn\'t used here: use the late-invoices slider instead.');
     save();
   }
   host.addEventListener('click',e=>{const b=e.target.closest('.cm'); if(b){SEL=SEL===b.dataset.k?null:b.dataset.k; draw(); return;}
     if(e.target.id==='cal-reset'){S=def(); draw();}});
   host.addEventListener('input',e=>{const t=e.target; if(t.type==='range'&&t.dataset.c){S[t.dataset.c]=+t.value; draw();}});
   host.addEventListener('change',e=>{const t=e.target; if(!t.dataset.c)return;
-    if(t.type==='checkbox') S[t.dataset.c]=t.checked?1:0; else if(t.tagName==='SELECT') S[t.dataset.c]=+t.value; draw();});
+    if(t.type==='checkbox') S[t.dataset.c]=t.checked?1:0; else if(t.tagName==='SELECT') S[t.dataset.c]=t.dataset.c==='vatCyc'?t.value:+t.value; draw();});
   RWLISTEN.push(draw); PPLISTEN.push(draw);
   draw();
 })();
