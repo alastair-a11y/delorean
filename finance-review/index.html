@@ -2287,13 +2287,13 @@ const RWLISTEN=[]; const RW={};
 /* ================= 9b. cash calendar ================= */
 (function(){
   const host=document.getElementById('cashcal'); if(!host||!RW.burn) return;
-  const KEY='refinery-cal-v1', MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const KEY='refinery-cal-v2', MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const todayK=(D.ar.asAt&&new Date(D.ar.asAt+' 12:00'))?new Date(D.ar.asAt+' 12:00').toISOString().slice(0,10):'2026-12-20';
   const months=[]; for(let i=0;i<12;i++){const d=new Date(2026,11+i,1); months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
   const lab=k=>MON[+k.slice(5)-1]+' '+k.slice(2,4), full=k=>FULL[+k.slice(5)-1]+' '+k.slice(0,4);
   const add=(k,n)=>{const d=new Date(+k.slice(0,4),+k.slice(5)-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
-  const def=()=>({late:100,lateM:1,appr:1,apprM:1,draft:1,draftM:2,jobsN:3,jobsS:1,bid:0,bidS:3,bidN:6,vat:1,vatCyc:'a',vatSh:Math.round((D.vatShare||0.5)*100),ptax:0});
+  const def=()=>({late:100,lateM:1,appr:1,apprM:1,draft:1,draftM:1,invN:6,jobsN:3,jobsS:1,bid:0,bidS:3,bidN:6,vat:1,vatCyc:'a',vatSh:Math.round((D.vatShare||0.5)*100),ptax:0});
   let S; try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=def();}
   let SEL=null;
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -2309,8 +2309,9 @@ const RWLISTEN=[]; const RW={};
     (D.ar.inv||[]).forEach(x=>{ if(x.due<todayK){late+=x.tot;} else put(x.due.slice(0,7),'inn','Invoice due: '+x.cust+' ('+x.inv+')',x.tot);});
     put(months[S.lateM],'inn','Late invoices we chase in ('+S.late+'% of '+fmtM2(late)+')',late*S.late/100);
     // 2. invoices about to go out, per the sheet
-    if(S.appr) put(months[S.apprM],'inn','Approved invoices, per the sheet',RW.iv('Approved Invoices'),1);
-    if(S.draft) put(months[S.draftM],'inn','Draft invoices CT, per the sheet',RW.iv('Draft Invoices CT'),1);
+    const spread=(on,m0,n,v)=>{if(!on)return; for(let i=0;i<S.invN;i++){const k=months[m0+i]; if(k) put(k,'inn',n+(S.invN>1?' ('+(i+1)+' of '+S.invN+')':''),v/S.invN,1);}};
+    spread(S.appr,S.apprM,'Approved invoices, per the sheet',RW.iv('Approved Invoices'));
+    spread(S.draft,S.draftM,'Draft invoices CT, per the sheet',RW.iv('Draft Invoices CT'));
     // 3. jobs marked In (ticked)
     PPJ.filter(j=>j.st==='In'&&ppOn(j)).forEach(j=>{const m=j.job.match(mk);
       if(m){const k='20'+m[2]+'-'+String(MON.indexOf(m[1])+1).padStart(2,'0'); put(k,'inn',j.job,j.v,1);}
@@ -2366,8 +2367,9 @@ const RWLISTEN=[]; const RW={};
     set('cal-opt',
       '<label class="rwl">Late invoices we actually collect <b>'+S.late+'% of '+fmtM2(late)+'</b><input type="range" data-c="late" min="0" max="100" step="10" value="'+S.late+'"></label>'
       +'<div class="rwr"><span>…and they come in</span>'+mopt('lateM',S.lateM)+'</div>'
-      +'<label class="rwr'+(S.appr?'':' off')+'"><input type="checkbox" data-c="appr"'+(S.appr?' checked':'')+'><span>Approved invoices ('+fmtM2(RW.iv('Approved Invoices'))+') paid in</span></label><div class="rwr"><span></span>'+mopt('apprM',S.apprM)+'</div>'
-      +'<label class="rwr'+(S.draft?'':' off')+'"><input type="checkbox" data-c="draft"'+(S.draft?' checked':'')+'><span>Draft invoices CT ('+fmtM2(RW.iv('Draft Invoices CT'))+') paid in</span></label><div class="rwr"><span></span>'+mopt('draftM',S.draftM)+'</div>'
+      +'<label class="rwr'+(S.appr?'':' off')+'"><input type="checkbox" data-c="appr"'+(S.appr?' checked':'')+'><span>Approved invoices ('+fmtM2(RW.iv('Approved Invoices'))+') paid from</span></label><div class="rwr"><span></span>'+mopt('apprM',S.apprM)+'</div>'
+      +'<label class="rwr'+(S.draft?'':' off')+'"><input type="checkbox" data-c="draft"'+(S.draft?' checked':'')+'><span>Draft invoices CT ('+fmtM2(RW.iv('Draft Invoices CT'))+') paid from</span></label><div class="rwr"><span></span>'+mopt('draftM',S.draftM)+'</div>'
+      +'<label class="rwl">Approved and draft invoices spread over <b>'+S.invN+' month'+(S.invN>1?'s':'')+'</b><input type="range" data-c="invN" min="1" max="12" step="1" value="'+S.invN+'"></label>'
       +'<label class="rwl">Won jobs with no months set on the jobs page ('+fmtM2(ppSum('In'))+') paid over <b>'+S.jobsN+' month'+(S.jobsN>1?'s':'')+'</b><input type="range" data-c="jobsN" min="1" max="6" step="1" value="'+S.jobsN+'"></label>'
       +'<div class="rwr"><span>…starting</span>'+mopt('jobsS',S.jobsS)+'</div>'
       +'<label class="rwl">Bids we win <b>'+(S.bid?S.bid+'% of '+fmtM2(ppSum('Bidding')):'not counted')+'</b><input type="range" data-c="bid" min="0" max="50" step="5" value="'+S.bid+'"></label>'
