@@ -903,7 +903,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
   <div class="kpi4" id="pp-tiles" style="margin-top:0;margin-bottom:22px"></div>
   <figure>
    <p class="fig-t">Every job on the lead list, biggest first</p>
-   <p class="fig-s">Gold is won, grey is still being bid. Set a job to Won, Bidding or Lost, and how many months it runs, on the Incoming jobs page. Untick a job to take it out of every total. To play with how likely each one is, open the <a href="jobs.html" style="color:var(--brand-ink)">incoming jobs page</a>.</p>
+   <p class="fig-s">Gold is in, grey is still being bid. To switch a job in or out and split it over months, open the <a href="jobs.html">Incoming jobs page</a>. Untick a job here to take it out of every total.</p>
    <div class="chips" id="pp-f" style="margin-bottom:14px">
     <button class="chip on" data-v="all">All</button><button class="chip" data-v="In">Won</button><button class="chip" data-v="Bidding">Bidding</button><button class="chip" data-v="Lost">Lost</button>
     <button class="chip" id="pp-all" style="margin-left:8px">Tick everything again</button>
@@ -1031,7 +1031,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
   const pj=(D.pipe||{}).jobs||[]; if(!pj.length)return;
   const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], mk=/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d)$/;
   let commit=0;
-  pj.forEach(j=>{const pl=P.jobs[j.job]||{}, t=pl.t||j.st; if(t!=='In')return;
+  pj.forEach((j,i)=>{const pl=P.jobs[i+'|'+j.job]||{}, t=pl.t||j.st; if(t!=='In')return;
     const m=j.job.match(mk);
     if(m){const mi=(+('20'+m[2])-2026)*12+MN.indexOf(m[1])-11; if(mi<=3)commit+=j.v; return;}
     if(pl.set){const d=pl.d||1; for(let i=0;i<d;i++) if(pl.s+(P.lag||0)+i<=3) commit+=j.v/d; return;}
@@ -2173,7 +2173,7 @@ document.getElementById('foot-note').innerHTML='The group is consolidated from t
 const PPKEY='refinery-pp-off-v1';
 let PPOFF={}; try{PPOFF=JSON.parse(localStorage.getItem(PPKEY)||'{}')}catch(e){}
 let JPLAN={lag:1,jobs:{}}; try{JPLAN=Object.assign(JPLAN,JSON.parse(localStorage.getItem('refinery-job-plan-v1')||'{}'))}catch(e){}
-const PPJ=((D.pipe||{}).jobs||[]).map((j,i)=>{const pl=JPLAN.jobs[j.job]||{}; return Object.assign({id:i+'|'+j.job},j,{st0:j.st,st:pl.t||j.st,pl});});
+const PPJ=((D.pipe||{}).jobs||[]).map((j,i)=>{const pl=JPLAN.jobs[i+'|'+j.job]||{}; return Object.assign({id:i+'|'+j.job},j,{st0:j.st,st:pl.t||j.st,pl});});
 const ppOn=j=>!PPOFF[j.id];
 const ppSum=st=>PPJ.filter(j=>j.st===st&&ppOn(j)).reduce((a,j)=>a+j.v,0);
 const PPLISTEN=[];
@@ -2314,7 +2314,7 @@ const RWLISTEN=[]; const RW={};
     // 3. jobs marked In (ticked)
     PPJ.filter(j=>j.st==='In'&&ppOn(j)).forEach(j=>{const m=j.job.match(mk);
       if(m){const k='20'+m[2]+'-'+String(MON.indexOf(m[1])+1).padStart(2,'0'); put(k,'inn',j.job,j.v,1);}
-      else if(j.pl.set){const d=j.pl.d||1; for(let i=0;i<d;i++){const n=j.pl.s+(JPLAN.lag||0)+i; put(months[Math.min(n,months.length-1)]||months[months.length-1],'inn',j.job+(d>1?' ('+(i+1)+' of '+d+', per the jobs page)':' (per the jobs page)'),j.v/d,1);}}
+      else if(j.pl.set){const d=j.pl.d||1; for(let i=0;i<d;i++){const n=j.pl.s+(JPLAN.lag||0)+i; if(n<months.length) put(months[n],'inn',j.job+(d>1?' ('+(i+1)+' of '+d+')':''),j.v/d,1);}}
       else for(let i=0;i<S.jobsN;i++) put(months[S.jobsS+i],'inn',j.job+(S.jobsN>1?' ('+(i+1)+' of '+S.jobsN+')':''),j.v/S.jobsN,1);});
     // 4. bids
     if(S.bid){const b=ppSum('Bidding')*S.bid/100; for(let i=0;i<S.bidN;i++) put(months[S.bidS+i],'inn','Bids won ('+S.bid+'% of '+fmtM2(ppSum('Bidding'))+', spread)',b/S.bidN,1);}

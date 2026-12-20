@@ -65,6 +65,20 @@ select{font-family:inherit;font-size:12.5px;background:var(--bg3);color:var(--in
 .ctl input[type=range]{width:100%;accent-color:#D4AF37}
 @media(max-width:1000px){.rw{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:560px){.rw{grid-template-columns:repeat(3,minmax(0,1fr))}.ctl{grid-template-columns:1fr}}
+.jl{border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.jr{display:grid;grid-template-columns:minmax(0,1.6fr) auto auto auto minmax(0,1.3fr);gap:14px;align-items:center;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--rule)}
+.jr:last-child{border-bottom:0}
+.jr.out{background:var(--bg)}.jr.out .n,.jr.out .amt{color:var(--ink3)}
+.jr .n{font-weight:800;font-size:15px}.jr .amt{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.jr .res{text-align:right;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}.jr .res b{display:block;color:var(--gold2);font-size:16px}
+.jr small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}
+.jh{display:grid;grid-template-columns:minmax(0,1.6fr) auto auto auto minmax(0,1.3fr);gap:14px;padding:8px 14px;background:#000}
+.mo13{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+.mb{background:var(--bg2);border:1px solid var(--rule);border-radius:8px;padding:8px 4px;text-align:center;font-variant-numeric:tabular-nums}
+.mb .mo{font-size:11px;font-weight:800;color:var(--ink3)}.mb .mv{font-size:13.5px;font-weight:800;color:var(--gold2);margin-top:2px}
+.mb.zero .mv{color:var(--ink3)}
+@media(max-width:900px){.mo13{grid-template-columns:repeat(5,minmax(0,1fr))}.jr{grid-template-columns:1fr 1fr}.jr .res{text-align:left}.jh{display:none}}
+.seg button[data-on="0"].on{background:#3A3A40;color:var(--ink)}
 footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink3)}
 @media(max-width:820px){.sum .w{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.job{grid-template-columns:1fr 1fr}.exp{text-align:left}}
 </style>
@@ -73,172 +87,96 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
 <header><div class="w">
  <img class="logo" src="logo.png" alt="The Refinery">
  <h1>Incoming jobs</h1>
- <p class="sub">Every job from the top of the Incoming Revenue tab. For each one, say how likely it is, when the work starts and how long it takes. The cash runway below shows what that does to the bank month by month. The totals at the top, and the "My jobs page" button on the main page, update as you go. Your settings are saved in this browser.</p>
- <a class="back" href="index.html">&larr; Back to the money check</a>
+ <p class="sub">One list, straight from the Incoming Revenue tab of the budget sheet. For each job: is it In or Out, which month the first payment lands, and how many months to split it over. The amount is divided evenly over those months and goes into the Cash calendar on the main page. Saved in this browser.</p>
+ <a class="back" href="index.html">&larr; Back to the money check</a> <a class="back" href="index.html#cashcal">See the Cash calendar &rarr;</a>
 </div></header>
 
 <div class="sum"><div class="w">
- <div><div class="k">Expected by end March</div><div class="v" id="t-exp"></div><div class="c" id="t-expc"></div></div>
+ <div><div class="k">Jobs that are In</div><div class="v" id="t-in"></div><div class="c" id="t-inc"></div></div>
+ <div><div class="k">Lands by end March</div><div class="v" id="t-exp"></div><div class="c">counts toward this year</div></div>
  <div><div class="k">Needed to break even</div><div class="v" id="t-need"></div><div class="c">December to March, at budget costs</div></div>
  <div><div class="k">FY27 ends at</div><div class="v" id="t-fy"></div><div class="c" id="t-fyc"></div></div>
- <div><div class="k">Later (after March)</div><div class="v" id="t-later"></div><div class="c">expected, counts toward FY28</div></div>
 </div></div>
 
 <div class="w">
 <section>
- <h2>What the sheet says</h2>
- <p class="lede" id="s-lede"></p>
- <div class="cards" id="s-cards"></div>
-</section>
-
-<section>
- <h2>Cash runway with these jobs</h2>
- <p class="lede">Starts with the bank today. Adds invoices already in Xero on their due dates, the approved and draft invoices from the sheet, and each job's money (amount &times; chance) spread over the months it runs. Takes off the monthly spend below.</p>
- <div class="big" id="rw-big"></div>
- <div class="rw" id="rw"></div>
- <div class="ctl">
-  <div><label>What we spend each month <b id="c-burnv"></b></label><input type="range" id="c-burn" min="1500000" max="5000000" step="50000"></div>
-  <div><label>Clients pay us <b id="c-lagv"></b></label><input type="range" id="c-lag" min="0" max="3" step="1"></div>
- </div>
- <p class="c" style="margin-top:8px">The spend starts at what you set on the Runway sliders on the main page. VAT and tax aren't in here: the Cash calendar on the main page has them.</p>
+ <h2>What the In jobs bring in each month</h2>
+ <p class="lede">Each In job's amount divided by its months. This is exactly what gets added to the Cash calendar.</p>
+ <div class="mo13" id="mo"></div>
 </section>
 
 <section>
  <h2>The jobs</h2>
  <div class="bar">
-  <span class="k" style="margin-right:4px">Show</span>
-  <span id="f-ent"></span>
-  <span class="k" style="margin:0 4px 0 12px">Quick set</span>
-  <button class="chip" id="q-safe">Only the sure ones</button>
-  <button class="chip" id="q-reset">Back to the starting guesses</button>
+  <span class="k" style="margin-right:4px">Show</span><span id="f-ent"></span>
+  <button class="chip" id="q-reset" style="margin-left:12px">Back to what the sheet says</button>
  </div>
- <div id="jl"></div>
+ <div class="jl"><div class="jh"><span class="k">Job</span><span class="k">In or out</span><span class="k">First payment</span><span class="k">Split over</span><span class="k" style="text-align:right">Per month</span></div><div id="jl"></div></div>
 </section>
 
 <footer>
- <p>Starting guesses: jobs the sheet marks In count as Won, in full, starting in December and taking 3 months; jobs marked Bidding are 25% likely, start in March and take 3 months. The money is spread evenly over the months the job runs and lands after the payment delay you set. "Expected" is the amount times the chance.</p>
- <p>The sheet only says which studio a few jobs belong to. Set CT or JHB on the rest and use the buttons at the top to see each studio on its own. Jobs with no studio set only show under Whole group.</p>
+ <p>Jobs the sheet marks In start as In; jobs marked Bidding start as Out. Until you change it, a job's first payment is January 2027 and it's split over 3 months. Lukas Job rows land in their own month. A job that's Out counts nowhere.</p>
+ <p>The Cash calendar runs to November 2027, so payments after that show here but not there.</p>
  <p id="f-src"></p>
 </footer>
 </div>
 
 <script src="data.js"></script>
 <script>
-const KEY='refinery-jobs-v2';
+const KEY='refinery-jobs-v3';
 const fmt=v=>Math.abs(v)<500?'R0':(v<0?'-R':'R')+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toFixed(2)+'m':Math.round(Math.abs(v)/1000)+'k');
 const grp=v=>(v<0?'-R':'R')+String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const YE=D.ye, NREM=YE.nrem, COSTS=YE.sc[0].rem.texp, OI=YE.sc[0].rem.oi;
-let J=[], S={}, ENT='all';
-const id=(j,i)=>i+'|'+j.n;
+const YE=D.ye, COSTS=YE.sc[0].rem.texp, OI=YE.sc[0].rem.oi, N=13;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const MK=[];for(let i=0;i<14;i++){const d=new Date(2026,11+i,1);MK.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
 const ml=i=>MON[(11+i)%12]+' '+String(26+Math.floor((11+i)/12)).padStart(2,'0');
 const mk=/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d)$/;
-const lukas=j=>{const m=j.n.match(mk); return m?MK.indexOf('20'+m[2]+'-'+String(MON.indexOf(m[1])+1).padStart(2,'0')):-1;};
-let G={burn:null,lag:1};
-const def=(j,t)=>{const lm=lukas(j); t=t||j.st; return {t, c:t==='In'?100:t==='Lost'?0:25, s:lm>=0?Math.max(0,lm-1):(t==='In'?0:3), d:lm>=0?1:3, e:j.e||''};};
-const SL={In:'Won',Bidding:'Bidding',Lost:'Lost'};
-const stat=(j,i)=>st(j,i).t;
-// month index money lands -> amount, for one job
-function flow(j,s){if(s.t==='Lost')return {}; const out={}, per=j.v*s.c/100/s.d; for(let i=0;i<s.d;i++){const k=s.s+i+G.lag; out[k]=(out[k]||0)+per;} return out;}
-function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
-  try{G=Object.assign(G,JSON.parse(localStorage.getItem(KEY+'-g')||'{}'))}catch(e){}
-  if(!G.burn){try{const r=JSON.parse(localStorage.getItem('refinery-runway-v1')||'null'); if(r&&r.e){G.burn=['sal','rent','costs','soft','misc'].reduce((a,k)=>a+(+r.e[k]||0),0)+(r.dep?(+r.e.dep||0):0);}}catch(e){} }
-  if(!G.burn)G.burn=3130000;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+'-g',JSON.stringify(G));localStorage.setItem('refinery-jobs-total',JSON.stringify({decMar:tot().now,at:Date.now()}));
-  const plan={}; J.forEach((j,i)=>{const u=S[id(j,i)]; if(!u)return; const x=st(j,i); plan[j.n]={t:x.t,s:x.s,d:x.d,c:x.c,set:u.s!=null||u.d!=null}; }); localStorage.setItem('refinery-job-plan-v1',JSON.stringify({lag:G.lag,jobs:plan}))}catch(e){}}
-const st=(j,i)=>{const u=S[id(j,i)]||{}, t=u.t||j.st, x=Object.assign(def(j,t),u); x.t=t; if(t==='In')x.c=100; if(t==='Lost')x.c=0; return x;};
+const own=j=>{const m=j.n.match(mk); return m?(+('20'+m[2])-2026)*12+MON.indexOf(m[1])-11:-1;};
+let J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v||0,e:x.e||''})), S={}, ENT='all';
+const id=(j,i)=>i+'|'+j.n;
+const def=j=>{const o=own(j); return {on:j.st==='In', s:o>=0?o:1, d:o>=0?1:3, e:j.e};};
+const st=(j,i)=>Object.assign(def(j),S[id(j,i)]||{});
 const inEnt=s=>ENT==='all'||s.e===ENT;
-function tot(){let now=0,later=0,inn=0;
-  J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const f=flow(j,s); Object.keys(f).forEach(k=>{if(+k<=3)now+=f[k]; else later+=f[k];}); if(s.t==='In')inn+=j.v;});
-  return {now,later,inn};}
+function months(){const m=Array(40).fill(0); J.forEach((j,i)=>{const s=st(j,i); if(!s.on||!inEnt(s))return; for(let k=0;k<s.d;k++)m[s.s+k]+=j.v/s.d;}); return m;}
+function save(){try{
+  localStorage.setItem(KEY,JSON.stringify(S));
+  const all=Array(40).fill(0), plan={}; J.forEach((j,i)=>{const s=st(j,i); plan[id(j,i)]={t:s.on?'In':(j.st==='In'?'Lost':j.st),s:s.s,d:s.d,set:true}; if(s.on)for(let k=0;k<s.d;k++)all[s.s+k]+=j.v/s.d;});
+  localStorage.setItem('refinery-job-plan-v1',JSON.stringify({lag:0,jobs:plan}));
+  localStorage.setItem('refinery-jobs-total',JSON.stringify({decMar:all.slice(0,4).reduce((a,b)=>a+b,0),at:Date.now()}));}catch(e){}}
 function head(){
-  const t=tot(), set=(k,v)=>document.getElementById(k).innerHTML=v;
-  set('t-exp',fmt(t.now)); set('t-expc',fmt(t.now/NREM)+' a month'+(ENT==='all'?'':' &middot; '+(ENT==='cpt'?'Cape Town':'Johannesburg')+' only'));
-  set('t-need',fmt(YE.needFY)); set('t-later',fmt(t.later));
-  const np=YE.ytdNp+t.now+OI-COSTS, e=document.getElementById('t-fy');
-  e.textContent=fmt(np); e.className='v '+(np<0?'bad':'good');
-  set('t-fyc',ENT==='all'?(np<0?'a loss':'a profit')+', if only these jobs come in':'whole group, using these jobs only');
+  const m=months(), set=(k,v)=>document.getElementById(k).innerHTML=v;
+  let tin=0,nin=0; J.forEach((j,i)=>{const s=st(j,i); if(s.on&&inEnt(s)){tin+=j.v;nin++;}});
+  const now=m.slice(0,4).reduce((a,b)=>a+b,0);
+  set('t-in',fmt(tin)); set('t-inc',nin+' of '+J.length+' jobs'+(ENT==='all'?'':' &middot; '+(ENT==='cpt'?'Cape Town':'JHB')+' only'));
+  set('t-exp',fmt(now)); set('t-need',fmt(YE.needFY));
+  const np=YE.ytdNp+now+OI-COSTS, e=document.getElementById('t-fy'); e.textContent=fmt(np); e.className='v '+(np<0?'bad':'good');
+  set('t-fyc',(np<0?'a loss':'a profit')+', if only these jobs come in');
+  set('mo',m.slice(0,N).map((v,i)=>'<div class="mb'+(v<500?' zero':'')+'"><div class="mo">'+ml(i)+'</div><div class="mv">'+fmt(v)+'</div></div>').join(''));
 }
-function cards(){
-  const P=D.pipe, sm=P.summary||[], iv=P.invoiced||[];
-  const row=(a,b)=>'<tr><td>'+esc(a)+'</td><td>'+b+'</td></tr>';
-  const bank=iv.filter(x=>/bank/i.test(x.n)), inv=iv.filter(x=>!/bank/i.test(x.n)&&!/debtors/i.test(x.n)), deb=iv.filter(x=>/debtors/i.test(x.n));
-  document.getElementById('s-cards').innerHTML=
-    '<div class="card"><div class="k">Lead list</div><table>'+sm.map(x=>row(x.n,grp(x.v))).join('')+'</table></div>'+
-    '<div class="card"><div class="k">Invoices</div><table>'+inv.map(x=>row(x.n,grp(x.v))).join('')+'</table></div>'+
-    '<div class="card"><div class="k">Bank, per the sheet</div><table>'+bank.concat(deb).map(x=>row(x.n,grp(x.v))).join('')+
-      row('Xero says, '+D.cash.closeD,grp(D.cash.close))+'</table></div>';
-  const by=P.byStatus||{};
-  document.getElementById('s-lede').innerHTML='The job list adds up to <b>'+grp(by.In||0)+'</b> marked In (won) and <b>'+grp(by.Bidding||0)+
-    '</b> still being bid. The sheet\'s own "In" total of '+grp((sm.find(x=>x.n==='In')||{}).v||0)+' is bigger because it includes more than the job list below.';
-  document.getElementById('f-src').textContent='Source: '+(P.pulled?'budget sheet, read '+P.pulled:'budget sheet')+'. Break-even and FY27 figures come from the main page.';
-}
-function filt(){
-  const opts=[['all','Whole group'],['cpt','CT'],['jhb','JHB']];
-  document.getElementById('f-ent').innerHTML='<span class="seg">'+opts.map(o=>'<button data-ent="'+o[0]+'" class="'+(ENT===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</span>';
-}
+function filt(){document.getElementById('f-ent').innerHTML='<span class="seg">'+[['all','Whole group'],['cpt','CT'],['jhb','JHB']].map(o=>'<button data-ent="'+o[0]+'" class="'+(ENT===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</span>';}
 function list(){
   const rows=J.map((j,i)=>({j,i,s:st(j,i)})).filter(r=>inEnt(r.s));
-  const O={In:0,Bidding:1,Lost:2}; rows.sort((a,b)=>(O[a.s.t]-O[b.s.t])||b.j.v-a.j.v);
   document.getElementById('jl').innerHTML=rows.length?rows.map(({j,i,s})=>{
-    const k=esc(id(j,i)), x=j.v*s.c/100;
-    return '<div class="job" data-k="'+k+'"'+(s.t==='Lost'?' style="opacity:.45"':'')+'>'+
-     '<div><div class="n">'+esc(j.n)+(s.t!==j.st?'<span class="tag" style="opacity:.7">sheet says '+esc(SL[j.st]||j.st)+'</span>':'')+'</div>'+
-       '<div style="margin:6px 0" class="seg">'+['In','Bidding','Lost'].map(o=>'<button data-f="t" data-v="'+o+'" class="'+(s.t===o?'on':'')+'">'+SL[o]+'</button>').join('')+'</div>'+
-       '<div class="a">'+(j.v?grp(j.v)+' left to come in':'nothing left on the sheet')+'</div>'+
-       '<div style="margin-top:6px" class="seg">'+[['','Not set'],['cpt','CT'],['jhb','JHB']].map(o=>'<button data-f="e" data-v="'+o[0]+'" class="'+(s.e===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</div></div>'+
-     (s.t==='Bidding'?'<div><label>Chance we win it <b>'+s.c+'%</b></label><input type="range" min="0" max="100" step="5" value="'+s.c+'" data-f="c"></div>'
-       :'<div><label>'+(s.t==='In'?'Won: counts in full':'Lost: not counted anywhere')+'</label></div>')+
-     '<div><label>Starts</label><select data-f="s">'+MK.slice(0,13).map((k,n)=>'<option value="'+n+'"'+(n===s.s?' selected':'')+'>'+ml(n)+'</option>').join('')+'</select>'+
-       '<label style="margin-top:6px">Takes <b>'+s.d+' month'+(s.d>1?'s':'')+'</b></label><input type="range" min="1" max="12" step="1" value="'+s.d+'" data-f="d">'+
-       '<div class="tl">'+MK.slice(0,14).map((k,n)=>'<i class="'+(n>=s.s&&n<s.s+s.d?'w':'')+(n>=s.s+G.lag&&n<s.s+s.d+G.lag?' p':'')+'"></i>').join('')+'</div>'+
-       '<div class="tll">'+tll(j,s)+'</div></div>'+
-     '<div class="exp"><div class="k">Expected</div><div class="v">'+fmt(x)+'</div><div class="c">'+fmt(x/s.d)+' a month</div></div>'+
-    '</div>';}).join(''):'<p class="lede">No jobs set to this studio yet. Pick Whole group and tag some jobs CT or JHB.</p>';
+    const per=j.v/s.d, last=s.s+s.d-1;
+    return '<div class="jr'+(s.on?'':' out')+'" data-k="'+esc(id(j,i))+'">'+
+     '<div><div class="n">'+esc(j.n)+'</div><div class="amt">'+(j.v?grp(j.v):'nothing left on the sheet')+' &middot; sheet says '+esc(j.st)+
+       ' &middot; <select data-f="e" style="font-size:11.5px;padding:1px 4px">'+[['','no studio'],['cpt','CT'],['jhb','JHB']].map(o=>'<option value="'+o[0]+'"'+(s.e===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div></div>'+
+     '<div class="seg"><button data-on="1" class="'+(s.on?'on':'')+'">In</button><button data-on="0" class="'+(s.on?'':'on')+'">Out</button></div>'+
+     '<div><select data-f="s">'+Array.from({length:N},(x,n)=>'<option value="'+n+'"'+(n===s.s?' selected':'')+'>'+ml(n)+'</option>').join('')+'</select></div>'+
+     '<div><select data-f="d">'+Array.from({length:24},(x,n)=>'<option value="'+(n+1)+'"'+(n+1===s.d?' selected':'')+'>'+(n+1)+' month'+(n?'s':'')+'</option>').join('')+'</select></div>'+
+     '<div class="res">'+(s.on?'<b>'+fmt(per)+' a month</b>'+ml(s.s)+(s.d>1?' to '+ml(last):''):'not counted')+'</div></div>';}).join('')
+    :'<p class="lede" style="padding:14px">No jobs set to this studio yet. Pick Whole group and give some jobs a studio.</p>';
 }
-function tll(j,s){const a=s.s+G.lag,b=s.s+s.d-1+G.lag; return 'Paid '+(a>13?'after Jan 28':ml(a)+(b>a?' to '+(b>13?'later':ml(b)):''));}
-function runway(){
-  const N=13, inn=Array(N).fill(0), jb=Array(N).fill(0), today=(D.ar.asAt?new Date(D.ar.asAt+' 12:00').toISOString().slice(0,10):'2026-12-20');
-  (D.ar.inv||[]).forEach(x=>{const k=x.due<today?1:MK.indexOf(x.due.slice(0,7)); if(k>=0&&k<N)inn[k]+=x.tot;});
-  const iv=n=>((D.pipe.invoiced||[]).find(x=>x.n===n)||{}).v||0;
-  inn[1]+=iv('Approved Invoices'); inn[2]+=iv('Draft Invoices CT');
-  J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const f=flow(j,s); Object.keys(f).forEach(k=>{if(+k<N)jb[+k]+=f[k];});});
-  let jIn=0,jBid=0; J.forEach((j,i)=>{const s=st(j,i); if(!inEnt(s))return; const v=j.v*s.c/100; if(s.t==='In')jIn+=v; else if(s.t==='Bidding')jBid+=v;});
-  let open=D.cash.close, R=[]; for(let n=0;n<N;n++){const end=open+inn[n]+jb[n]-G.burn; R.push({n,open,inv:inn[n],jb:jb[n],end}); open=end;}
-  const neg=R.find(r=>r.end<0), low=R.reduce((a,r)=>r.end<a.end?r:a,R[0]);
-  document.getElementById('rw-big').innerHTML=neg?'With these jobs the bank goes into the red in <b style="color:var(--bad)">'+ml(neg.n)+'</b>.'+' That counts '+fmt(jIn)+' from jobs won and '+fmt(jBid)+' from bids, at the chances you\'ve set.'+(ENT==='all'?'':' (Jobs for '+(ENT==='cpt'?'Cape Town':'JHB')+' only.)')
-    :'With these jobs the bank stays in the black to the end of 2027. The lowest point is <b>'+fmt(low.end)+'</b> in '+ml(low.n)+'. That counts '+fmt(jIn)+' from jobs won and '+fmt(jBid)+' from bids, at the chances you\'ve set.';
-  document.getElementById('rw').innerHTML=R.map(r=>'<div class="rm '+(r.end<0?'bad':r.end<G.burn?'warn':'')+'"><div class="mo">'+ml(r.n)+'</div>'
-    +'<div>Invoices '+fmt(r.inv)+'</div><div class="jb">Jobs '+fmt(r.jb)+'</div><div>Spend -'+fmt(G.burn)+'</div><div class="end">'+fmt(r.end)+'</div></div>').join('');
-  document.getElementById('c-burn').value=G.burn; document.getElementById('c-burnv').textContent=fmt(G.burn)+' a month';
-  document.getElementById('c-lag').value=G.lag; document.getElementById('c-lagv').textContent=G.lag?G.lag*30+' days after the work':'in the month we do the work';
-}
-function all(){head();filt();runway();list();save();}
+function all(){head();filt();list();save();}
 function upd(k,f,v){S[k]=Object.assign(S[k]||{},{[f]:v});}
-document.addEventListener('input',e=>{
-  if(e.target.id==='c-burn'){G.burn=+e.target.value;head();runway();save();return;}
-  if(e.target.id==='c-lag'){G.lag=+e.target.value;all();return;}
-  const dd=e.target.closest('[data-f="d"]'); if(dd){upd(dd.closest('.job').dataset.k,'d',+dd.value);all();return;}
-  const r=e.target.closest('[data-f="c"]'); if(!r)return;
-  const k=r.closest('.job').dataset.k; upd(k,'c',+r.value);
-  r.previousElementSibling.querySelector('b').textContent=r.value+'%';
-  const j=J[+k.split('|')[0]]; r.closest('.job').querySelector('.exp .v').textContent=fmt(j.v*r.value/100);
-  head();runway();save();});
-document.addEventListener('change',e=>{const t=e.target.closest('select[data-f="s"]'); if(!t)return; upd(t.closest('.job').dataset.k,'s',+t.value); all();});
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b)return;
+document.addEventListener('change',e=>{const t=e.target.closest('select[data-f]'); if(!t)return; const f=t.dataset.f; upd(t.closest('.jr').dataset.k,f,f==='e'?t.value:+t.value); all();});
+document.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return;
   if(b.dataset.ent){ENT=b.dataset.ent;all();return;}
   if(b.id==='q-reset'){S={};all();return;}
-  if(b.id==='q-safe'){J.forEach((j,i)=>{if(st(j,i).t==='Bidding')upd(id(j,i),'c',0);});all();return;}
-  const f=b.dataset.f; if(!f)return;
-  const k=b.closest('.job').dataset.k;
-  if(f==='t'){const u=S[k]||{}; delete u.c; if(lukas(J[+k.split('|')[0]])<0)delete u.s; S[k]=u;}
-  upd(k,f,b.dataset.v); all();
-});
-J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v||0,e:x.e||''}));
-load(); cards(); all();
+  if(b.dataset.on!=null){upd(b.closest('.jr').dataset.k,'on',b.dataset.on==='1');all();}});
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+document.getElementById('f-src').textContent='Source: '+(D.pipe.pulled?'budget sheet, read '+D.pipe.pulled:'budget sheet')+'. Break-even and FY27 figures come from the main page.';
+all();
 </script>
 </body>
 </html>
