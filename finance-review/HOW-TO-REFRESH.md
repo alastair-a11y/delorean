@@ -1,4 +1,4 @@
-# Refreshing the money check
+# Refreshing Operations (the dashboard)
 
 The page is Performance Factory's FY27 group review layout in black and gold, plus
 year-end sliders, a salaries section and a separate incoming jobs page.

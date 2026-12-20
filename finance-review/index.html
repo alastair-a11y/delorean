@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Refinery &middot; FY27 money check &middot; November 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Refinery &middot; FY27 Operations &middot; November 2026</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
 :root{
   --brand:#00319D; --brand-ink:#00319D; --grey:#F4F5F8;
   --surface:#FFFFFF; --surface-2:#F4F5F8; --surface-3:#E9ECF3;
@@ -535,7 +535,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
  <div class="hin">
   <img class="logo" src="logo.png" alt="The Refinery">
   <p class="eyebrow">Confidential &nbsp;·&nbsp; The Refinery Group, Cape Town and Johannesburg</p>
-  <h1>FY27 money check</h1>
+  <h1>FY27 Operations</h1>
   <p class="sub">Where the group has come from, what was budgeted, and where FY27 lands. Play with the sliders in section 5 to see how the year ends.</p>
   <div class="meta">
    <span>Group: CPT and JHB consolidated</span>
@@ -900,6 +900,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
  <h2 class="stog"><span class="snum">10</span>Potential projects<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede" id="pp-lede"></p>
+  <div id="jm-pp" style="margin:0 0 14px"></div>
   <div class="kpi4" id="pp-tiles" style="margin-top:0;margin-bottom:22px"></div>
   <figure>
    <p class="fig-t">Every job on the lead list, biggest first</p>
@@ -962,6 +963,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
  <h2 class="stog"><span class="snum">13</span>Cash calendar<span class="scar">&#9662;</span></h2>
  <div class="sbody">
   <p class="lede">Month by month: what's in the bank at the start, what comes in, what goes out and what's left at the end. Money in is placed in the month we expect to be paid. Money out uses the spend sliders in Runway above, so move them there. Tap a month to see what's in it.</p>
+  <div id="jm-cal" style="margin:0 0 14px"></div>
   <div class="big-rw" id="cal-big"></div>
   <div class="cal" id="cal"></div>
   <div class="caldet" id="cal-det"></div>
@@ -1027,7 +1029,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
 </div>
 <script src="data.js"></script><script>
 /* jobs page choices (won / bidding / lost, start and months) feed everything on this page */
-(function(){let P={lag:1,jobs:{}}; try{P=Object.assign(P,JSON.parse(localStorage.getItem('refinery-job-plan-v1')||'{}'))}catch(e){}
+(function(){let P={lag:1,jobs:{}}; try{P=Object.assign(P,JSON.parse(localStorage.getItem('refinery-job-plan-v1')||'{}'))}catch(e){} if(P.mode==='sheet')P.jobs={};
   const pj=(D.pipe||{}).jobs||[]; if(!pj.length)return;
   const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], mk=/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d)$/;
   let commit=0;
@@ -2173,8 +2175,14 @@ document.getElementById('foot-note').innerHTML='The group is consolidated from t
 const PPKEY='refinery-pp-off-v1';
 let PPOFF={}; try{PPOFF=JSON.parse(localStorage.getItem(PPKEY)||'{}')}catch(e){}
 let JPLAN={lag:1,jobs:{}}; try{JPLAN=Object.assign(JPLAN,JSON.parse(localStorage.getItem('refinery-job-plan-v1')||'{}'))}catch(e){}
+const JMODE=JPLAN.mode==='sheet'?'sheet':'mine', JHAS=Object.keys(JPLAN.jobs||{}).length>0; if(JMODE==='sheet')JPLAN=Object.assign({},JPLAN,{jobs:{}});
+function jmodeBar(id){const e=document.getElementById(id); if(!e||!JHAS)return; e.innerHTML='<span style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-right:8px">Jobs counted</span>'
+  +[['mine','My version'],['sheet','What the sheet says']].map(o=>'<button class="chip'+(JMODE===o[0]?' on':'')+'" data-jmode="'+o[0]+'">'+o[1]+'</button>').join(' ')
+  +' <span style="font-size:12.5px;color:var(--ink-3);margin-left:6px">Switching keeps your choices. Change them on the <a href="jobs.html">Incoming jobs page</a>.</span>';
+  e.addEventListener('click',ev=>{const b=ev.target.closest('[data-jmode]'); if(!b||b.dataset.jmode===JMODE)return; try{const P=JSON.parse(localStorage.getItem('refinery-job-plan-v1')||'{}'); P.mode=b.dataset.jmode; localStorage.setItem('refinery-job-plan-v1',JSON.stringify(P)); localStorage.setItem('refinery-jobs-mode',b.dataset.jmode);}catch(x){} location.hash=id==='jm-cal'?'cashcal':'projects'; location.reload();});}
 const PPJ=((D.pipe||{}).jobs||[]).map((j,i)=>{const pl=JPLAN.jobs[i+'|'+j.job]||{}; return Object.assign({id:i+'|'+j.job},j,{st0:j.st,st:pl.t||j.st,pl});});
 const ppOn=j=>!PPOFF[j.id];
+jmodeBar('jm-pp'); jmodeBar('jm-cal');
 const ppSum=st=>PPJ.filter(j=>j.st===st&&ppOn(j)).reduce((a,j)=>a+j.v,0);
 const PPLISTEN=[];
 const RWLISTEN=[]; const RW={};
