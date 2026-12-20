@@ -120,7 +120,12 @@ def main():
     if os.path.exists("software.json"):
         D["sw"] = json.load(open("software.json"))
     if os.path.exists("tracker.json"):
-        D["trk"] = trk_vs_xero(json.load(open("tracker.json")), D.get("ar", {}).get("inv", []))
+        trk = json.load(open("tracker.json"))
+        # tracker tabs to leave out (out of date), listed in manual_jobs.json under "tracker_drop"
+        if os.path.exists("manual_jobs.json"):
+            tdrop = {d.strip().lower() for d in json.load(open("manual_jobs.json")).get("tracker_drop", [])}
+            trk["jobs"] = [j for j in trk["jobs"] if j["job"].strip().lower() not in tdrop]
+        D["trk"] = trk_vs_xero(trk, D.get("ar", {}).get("inv", []))
     open("data.js", "w").write(PRE + json.dumps(D, separators=(",", ":")) + ";\n")
     print("In", commit, "Bidding", by.get("Bidding"), "cash", tot, "commit FY np",
           [s["fy"]["np"] for s in ye["sc"] if s["k"] == "commit"])

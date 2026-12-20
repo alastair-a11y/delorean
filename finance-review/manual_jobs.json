@@ -49,5 +49,9 @@
  "drop": [
   "Lukas Job"
  ],
- "drop_note": "Dec 2026: the sheet's old \"Lukas Job\" R198k row is left out; the US$8k-a-month instalments, January to April, replace it."
+ "drop_note": "Dec 2026: the sheet's old \"Lukas Job\" R198k row is left out; the US$8k-a-month instalments, January to April, replace it.",
+ "tracker_drop": [
+  "Freshmen"
+ ],
+ "tracker_drop_note": "Invoicing Tracker tabs left out of Jobs in progress. Freshmen dropped on 20 Dec 2026: out of date."
 }

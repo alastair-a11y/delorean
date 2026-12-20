@@ -2155,7 +2155,8 @@ document.getElementById('foot-note').innerHTML='The group is consolidated from t
 /* which jobs count: shared with the runway section, saved in this browser */
 const PPKEY='refinery-pp-off-v1';
 let PPOFF={}; try{PPOFF=JSON.parse(localStorage.getItem(PPKEY)||'{}')}catch(e){}
-const PPJ=((D.pipe||{}).jobs||[]).map((j,i)=>Object.assign({id:i+'|'+j.job},j));
+let JPLAN={lag:1,jobs:{}}; try{JPLAN=Object.assign(JPLAN,JSON.parse(localStorage.getItem('refinery-job-plan-v1')||'{}'))}catch(e){}
+const PPJ=((D.pipe||{}).jobs||[]).map((j,i)=>{const pl=JPLAN.jobs[j.job]||{}; return Object.assign({id:i+'|'+j.job},j,{st0:j.st,st:pl.t||j.st,pl});});
 const ppOn=j=>!PPOFF[j.id];
 const ppSum=st=>PPJ.filter(j=>j.st===st&&ppOn(j)).reduce((a,j)=>a+j.v,0);
 const PPLISTEN=[];
@@ -2296,6 +2297,7 @@ const RWLISTEN=[]; const RW={};
     // 3. jobs marked In (ticked)
     PPJ.filter(j=>j.st==='In'&&ppOn(j)).forEach(j=>{const m=j.job.match(mk);
       if(m){const k='20'+m[2]+'-'+String(MON.indexOf(m[1])+1).padStart(2,'0'); put(k,'inn',j.job,j.v,1);}
+      else if(j.pl.set){const d=j.pl.d||1; for(let i=0;i<d;i++){const n=j.pl.s+(JPLAN.lag||0)+i; put(months[Math.min(n,months.length-1)]||months[months.length-1],'inn',j.job+(d>1?' ('+(i+1)+' of '+d+', per the jobs page)':' (per the jobs page)'),j.v/d,1);}}
       else for(let i=0;i<S.jobsN;i++) put(months[S.jobsS+i],'inn',j.job+(S.jobsN>1?' ('+(i+1)+' of '+S.jobsN+')':''),j.v/S.jobsN,1);});
     // 4. bids
     if(S.bid){const b=ppSum('Bidding')*S.bid/100; for(let i=0;i<S.bidN;i++) put(months[S.bidS+i],'inn','Bids won ('+S.bid+'% of '+fmtM2(ppSum('Bidding'))+', spread)',b/S.bidN,1);}
