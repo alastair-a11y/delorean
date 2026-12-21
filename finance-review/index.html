@@ -770,7 +770,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
  <div class="sbody">
   <figure id="sim" style="margin-bottom:26px">
    <p class="fig-t">Try it yourself: December to March</p>
-   <p class="fig-s">Move the sliders. Costs start from the budget for those four months, R<span id="s-costm"></span> a month.</p>
+   <p class="fig-s" id="s-figs">Move the sliders.</p>
    <div class="sim">
     <div>
      <label>Money in each month <b id="s-revv"></b></label>
@@ -779,6 +779,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
      <label>Costs <b id="s-cutv"></b></label>
      <input type="range" id="s-cut" min="-30" max="20" step="1" value="0">
      <div class="pres">
+      <button class="chip" data-cut="rw">Runway sliders</button>
       <button class="chip" data-cut="0">Budget costs</button>
       <button class="chip" data-cut="-10">Cut 10%</button>
       <button class="chip" data-cut="-20">Cut 20%</button>
@@ -2152,7 +2153,8 @@ document.getElementById('foot-note').innerHTML='The group is consolidated from t
   const sc=YE.sc, costM=YE.costM, rem=YE.nrem, oiRem=sc[0].rem.oi;
   const rev=document.getElementById('s-rev'), cut=document.getElementById('s-cut');
   const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
-  set('s-costm',grp(costM));
+  let link=1; try{if(localStorage.getItem('refinery-ye-link')==='0')link=0}catch(e){}
+  const keep=()=>{try{localStorage.setItem('refinery-ye-link',link?'1':'0')}catch(e){}};
   let jobsM=null;
   try{const j=JSON.parse(localStorage.getItem('refinery-jobs-total')||'null'); if(j&&j.decMar!=null) jobsM=j.decMar/rem;}catch(e){}
   const pres=[...sc.map(x=>({lab:x.labS,v:x.revm}))];
@@ -2160,24 +2162,28 @@ document.getElementById('foot-note').innerHTML='The group is consolidated from t
   pres.push({lab:'Break even',v:YE.needFYm});
   const ph=document.getElementById('s-pres');
   ph.innerHTML=pres.map((p,i)=>'<button class="chip" data-i="'+i+'">'+p.lab+'</button>').join('');
-  ph.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{rev.value=Math.round(pres[+b.dataset.i].v/50000)*50000;draw();}));
-  document.querySelectorAll('[data-cut]').forEach(b=>b.addEventListener('click',()=>{cut.value=b.dataset.cut;draw();}));
+  ph.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{rev.value=Math.ceil(pres[+b.dataset.i].v/50000)*50000;draw();}));
+  document.querySelectorAll('[data-cut]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.cut==='rw')link=1;else{link=0;cut.value=b.dataset.cut;}keep();draw();}));
   rev.value=Math.round(YE.sc.find(x=>x.k==='budget').revm/50000)*50000;
   function draw(){
     const r=+rev.value, c=+cut.value;
-    const inn=r*rem+oiRem, out=YE.sc[0].rem.texp*(1+c/100), np=YE.ytdNp+inn-out;
+    const rwm=window.RWB?window.RWB():null, linked=!!(link&&rwm);
+    const inn=r*rem+oiRem, out=linked?rwm*rem:YE.sc[0].rem.texp*(1+c/100), np=YE.ytdNp+inn-out;
     set('s-revv',fmtM2(r));
-    set('s-cutv',c===0?'as budgeted':(c<0?'cut ':'up ')+Math.abs(c)+'%');
+    set('s-cutv',linked?fmtM2(rwm)+' a month, from the Runway sliders':(c===0?'as budgeted':(c<0?'cut ':'up ')+Math.abs(c)+'%')+', '+fmtM2(out/rem)+' a month');
+    set('s-figs',linked?'Costs come from the <a href="#runway">Runway sliders</a>, plus depreciation because this is profit, not cash. Change them there and this follows. The budget for these four months was '+fmtM2(costM)+' a month.':'Costs here are the budget for those four months, '+fmtM2(costM)+' a month, moved by the slider. Pick "Runway sliders" to tie them back to the Runway section.');
+    cut.style.opacity=linked?.45:1;
+    document.documentElement.dataset.yeOut=Math.round(out); document.documentElement.dataset.yeLinked=linked?1:0;
     const e=document.getElementById('s-np'); e.textContent=(np<0?'a loss of ':'a profit of ')+fmtM2(Math.abs(np)); e.style.color=np<0?'var(--bad)':'var(--good)';
     set('s-ytd',fmtM2(YE.ytdNp)); set('s-in',fmtM2(inn)); set('s-out',fmtM2(-out));
     set('s-bud',fmtM2(YE.budFY.np)); set('s-vb',(np-YE.budFY.np<0?'worse by ':'better by ')+fmtM2(Math.abs(np-YE.budFY.np)));
-    const need=(out-oiRem-YE.ytdNp)/rem;
+    const need=(out-oiRem-YE.ytdNp)/rem; pres[pres.length-1].v=need;
     set('s-say',np>=0?'At these settings the year ends in the black.':
       'To break even with these costs you need about <b>'+fmtM2(need)+'</b> coming in every month from December to March.');
     document.querySelectorAll('#s-pres .chip').forEach((b,i)=>b.classList.toggle('on',Math.abs(pres[i].v-r)<25001));
-    document.querySelectorAll('[data-cut]').forEach(b=>b.classList.toggle('on',+b.dataset.cut===c));
+    document.querySelectorAll('[data-cut]').forEach(b=>b.classList.toggle('on',b.dataset.cut==='rw'?linked:(!linked&&+b.dataset.cut===c)));
   }
-  rev.addEventListener('input',draw); cut.addEventListener('input',draw); draw();
+  rev.addEventListener('input',draw); cut.addEventListener('input',()=>{link=0;keep();draw();}); window.YEDRAW=draw; draw();
 })();
 
 
@@ -2299,6 +2305,7 @@ const RWLISTEN=[]; const RW={};
   document.getElementById('rw-reset').addEventListener('click',()=>{S=def();drawPool();drawExp();drawOut();});
   PPLISTEN.push(()=>{drawPool();drawOut();});
   RW.burn=burn; RW.S=()=>S; RW.iv=iv; RW.EXP=EXP;
+  window.RWB=()=>burn()+(S.dep?0:S.e.dep); RWLISTEN.push(()=>window.YEDRAW&&window.YEDRAW()); if(window.YEDRAW)window.YEDRAW();
   drawPool();drawExp();drawOut();
 })();
 

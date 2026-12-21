@@ -100,7 +100,7 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
 <div class="sum"><div class="w">
  <div><div class="k">Jobs that are In</div><div class="v" id="t-in"></div><div class="c" id="t-inc"></div></div>
  <div><div class="k">Lands by end March</div><div class="v" id="t-exp"></div><div class="c" id="t-expc"></div></div>
- <div><div class="k">Needed to break even</div><div class="v" id="t-need"></div><div class="c">December to March, at budget costs</div></div>
+ <div><div class="k">Needed to break even</div><div class="v" id="t-need"></div><div class="c" id="t-needc">December to March, at budget costs</div></div>
  <div><div class="k">FY27 ends at</div><div class="v" id="t-fy"></div><div class="c" id="t-fyc"></div></div>
 </div></div>
 
@@ -148,7 +148,7 @@ const KEY='refinery-jobs-v3';
 const fmt=v=>Math.abs(v)<500?'R0':(v<0?'-R':'R')+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toFixed(2)+'m':Math.round(Math.abs(v)/1000)+'k');
 const grp=v=>(v<0?'-R':'R')+String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const YE=D.ye, COSTS=YE.sc[0].rem.texp, OI=YE.sc[0].rem.oi, N=13;
+const YE=D.ye, OI=YE.sc[0].rem.oi, N=13; let COSTS=YE.sc[0].rem.texp, COSTL=0;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const ml=i=>MON[(11+i)%12]+' '+String(26+Math.floor((11+i)/12)).padStart(2,'0');
 const mk=/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d)$/;
@@ -175,7 +175,7 @@ function head(){
   let tin=0,nin=0; J.forEach((j,i)=>{const s=st(j,i); if(s.on&&inEnt(s)){tin+=j.v;nin++;}});
   const now=m.slice(0,4).reduce((a,b)=>a+b,0);
   set('t-in',fmt(tin)); set('t-inc',nin+' of '+J.length+' jobs &middot; '+oL+': '+fmt(oin)+(ENT==='all'?'':' &middot; '+(ENT==='cpt'?'Cape Town':'JHB')+' only'));
-  set('t-exp',fmt(now)); set('t-expc',oL+': '+fmt(onow)); set('t-need',fmt(YE.needFY));
+  set('t-exp',fmt(now)); set('t-expc',oL+': '+fmt(onow)); set('t-need',fmt(COSTS-OI-YE.ytdNp)); set('t-needc','December to March, '+(COSTL?'at the Runway sliders\' costs':'at budget costs'));
   const np=YE.ytdNp+now+OI-COSTS, e=document.getElementById('t-fy'); e.textContent=fmt(np); e.className='v '+(np<0?'bad':'good');
   set('t-fyc',oL+': '+fmt(YE.ytdNp+onow+OI-COSTS));
   const iv=n=>((D.pipe.invoiced||[]).find(x=>x.n===n)||{}).v||0;
@@ -223,6 +223,7 @@ all();
     const g=i=>d.getElementById(i), put=(to,from,html)=>{const a=document.getElementById(to), b=g(from); if(a&&b)a.textContent=b.textContent.replace(/\s*(Change it|See the calendar)\s*$/,'');};
     if(!g('top-cal')||!g('top-cal').textContent.trim()||g('top-cal').textContent.trim()==='\u2014')return;
     put('c-burn','top-burn'); put('c-rw','top-rw'); put('c-rwc','top-rwc'); put('c-cal','top-cal'); put('c-calc','top-calc');
+    const yo=+d.documentElement.dataset.yeOut; if(yo>0&&yo!==COSTS){COSTS=yo;COSTL=+d.documentElement.dataset.yeLinked;head();}
     document.getElementById('c-cal').className='v'+(g('top-cal').classList.contains('bad')?' bad':''); w.hidden=false;}
   f.addEventListener('load',()=>{read();setTimeout(read,400);setTimeout(read,1500);});
   setTimeout(read,800);
