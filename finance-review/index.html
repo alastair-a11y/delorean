@@ -504,6 +504,11 @@ h1{color:#F4EFE3}
 .cm.warn{border-top-color:var(--warn)}.cm.bad{border-top-color:var(--bad);background:#2A1716}
 .cm.sel{outline:2px solid #D4AF37}
 .cm .mo{font-weight:800;color:var(--ink);font-size:14px;display:flex;justify-content:space-between}
+.cm .tx{font-size:11px;color:var(--ink-3);margin-top:7px;line-height:1.35}
+.taxd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.taxd div{background:var(--surface-3);border:1px solid var(--rule);border-radius:8px;padding:9px 12px}
+.taxd b{display:block;font-size:13px;color:var(--ink)}.taxd span{display:block;font-size:13px;color:var(--brand);font-weight:700}.taxd small{display:block;font-size:11.5px;color:var(--ink-3)}
+@media(max-width:800px){.taxd{grid-template-columns:1fr 1fr}}
 .cm .mo small{font-weight:600;color:var(--ink-3);font-size:11px}
 .cm .ln{display:flex;justify-content:space-between;font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums}
 .cm .ln.in b{color:var(--good)}.cm .ln.out b{color:var(--bad)}
@@ -967,6 +972,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
   <div class="big-rw" id="cal-big"></div>
   <div class="cal" id="cal"></div>
   <div class="caldet" id="cal-det"></div>
+  <div id="cal-tax"></div>
   <div class="grid2" style="margin-top:20px">
    <figure>
     <p class="fig-t">When the money comes in</p>
@@ -2351,8 +2357,26 @@ const RWLISTEN=[]; const RW={};
       R.push({k,open,i,o,end:open+i-o,inn:M[k].inn,out:M[k].out}); open=open+i-o;});
     return {R,late,VAT};
   }
+  /* SARS dates. PAYE: 7th of the next month. VAT: 25th of the month after the period, or the last business day on eFiling. Weekends and public holidays move a date earlier. */
+  const HOL=['2026-12-16','2026-12-25','2026-12-26','2027-01-01','2027-03-22','2027-03-26','2027-03-29','2027-04-27','2027-05-01','2027-06-16','2027-08-09','2027-09-24','2027-12-16','2027-12-25','2027-12-27'];
+  const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const back=d=>{while(d.getDay()===0||d.getDay()===6||HOL.includes(iso(d)))d.setDate(d.getDate()-1); return d;};
+  const dnice=d=>DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];
+  const ymd=k=>[+k.slice(0,4),+k.slice(5)-1];
+  const payeD=k=>{const [y,m]=ymd(k); return back(new Date(y,m,7));};
+  const vat25=k=>{const [y,m]=ymd(k); return back(new Date(y,m,25));};
+  const vatEF=k=>{const [y,m]=ymd(k); return back(new Date(y,m+1,0));};
+  const dsuf=n=>(n%10===1&&n!==11)?'st':(n%10===2&&n!==12)?'nd':(n%10===3&&n!==13)?'rd':'th';
   function draw(){
     const {R,late,VAT}=build(), burn=RW.burn();
+    const vatIn=k=>S.vat?VAT.find(v=>v.pay===k):null;
+    const taxLine=k=>'PAYE by '+dnice(payeD(k))+(vatIn(k)?' &middot; VAT by '+dnice(vat25(k)):'');
+    const nowD=new Date(todayK+'T00:00:00'), up=[];
+    R.forEach(r=>{const pd=payeD(r.k); if(pd>=nowD) up.push([pd,'PAYE for '+lab(add(r.k,-1)),'by '+dnice(pd),'inside the salaries figure']);
+      const v=vatIn(r.k); if(v){const d=vat25(r.k); if(vatEF(r.k)>=nowD) up.push([d,v.nm.replace(' to SARS',''),'by '+dnice(d)+' ('+dnice(vatEF(r.k))+' on eFiling)',v.v>0?fmtM2(v.v)+' to pay, estimate':fmtM2(-v.v)+' refund, estimate']);}});
+    up.sort((a,b)=>a[0]-b[0]);
+    set('cal-tax','<p class="fig-t" style="margin-top:18px">SARS dates coming up</p><div class="taxd">'+up.slice(0,8).map(u=>'<div><b>'+u[1]+'</b><span>'+u[2]+'</span><small>'+u[3]+'</small></div>').join('')+'</div>');
     const neg=R.find(r=>r.end<0), low=R.reduce((a,r)=>r.end<a.end?r:a,R[0]);
     const mx=Math.max(...R.map(r=>Math.abs(r.end)),1);
     set('cal-big', neg?'The bank goes into the red in <b style="color:var(--bad)">'+full(neg.k)+'</b>, ending that month at <b style="color:var(--bad)">'+fmtM2(neg.end)+'</b>.'+' That\'s if no new work comes in beyond what\'s counted here.'
@@ -2360,12 +2384,12 @@ const RWLISTEN=[]; const RW={};
     set('top-cal',neg?full(neg.k):'Not in 12 months'); document.getElementById('top-cal').className='v'+(neg?' bad':'');
     set('top-calc',(neg?'Ends that month at '+fmtM2(neg.end)+'.':'Lowest point '+fmtM2(low.end)+' in '+full(low.k)+'.')+' Month by month, with VAT. <a href="#cashcal">See the calendar</a>');
     set('cal',R.map((r,n)=>{const cls=r.end<0?'bad':(r.end<burn?'warn':'');
-      return '<button class="cm '+cls+(SEL===r.k?' sel':'')+'" data-k="'+r.k+'"><div class="mo">'+lab(r.k)+(n===0?' <small>from 20th</small>':'')+'</div>'
+      return '<button class="cm '+cls+(SEL===r.k?' sel':'')+'" data-k="'+r.k+'"><div class="mo">'+lab(r.k)+(n===0?' <small>from '+parseInt(D.cash.closeD)+dsuf(parseInt(D.cash.closeD))+'</small>':'')+'</div>'
         +'<div class="ln"><span>Starts</span><b>'+fmtM2(r.open)+'</b></div>'
         +'<div class="ln in"><span>In</span><b>+'+fmtM2(r.i)+'</b></div>'
         +'<div class="ln out"><span>Out</span><b>-'+fmtM2(r.o)+'</b></div>'
         +'<div class="end"><span>Ends</span><b>'+fmtM2(r.end)+'</b></div>'
-        +'<div class="bar"><i style="width:'+(Math.abs(r.end)/mx*100).toFixed(1)+'%"></i></div></button>';}).join(''));
+        +'<div class="bar"><i style="width:'+(Math.abs(r.end)/mx*100).toFixed(1)+'%"></i></div><div class="tx">'+taxLine(r.k)+'</div></button>';}).join(''));
     const r=R.find(x=>x.k===SEL);
     set('cal-det', r? '<figure><p class="fig-t">'+full(r.k)+'</p><p class="fig-s">Starts at '+fmtR(r.open)+', ends at '+fmtR(r.end)+'.</p><div class="cols">'
       +'<div><h4>Coming in: '+fmtR(r.i)+'</h4>'+(r.inn.length?r.inn.sort((a,b)=>b[1]-a[1]).map(x=>'<div class="r"><span>'+esc(x[0])+'</span><b>'+fmtR(x[1])+'</b></div>').join(''):'<div class="r"><span>Nothing expected</span></div>')+'</div>'
@@ -2395,6 +2419,7 @@ const RWLISTEN=[]; const RW={};
       +'<b>Going out</b> is the monthly spend from the Runway sliders ('+fmtM2(burn)+' a month), every month including all of December, plus bills already in Xero on their due dates.<br>'
       +'<b>VAT</b> is 15/115 of the sales that carry it ('+S.vatSh+'%, the rand invoices this month; foreign clients pay no VAT), less VAT claimed back on rent, costs and misc. It\'s paid the month after each VAT period. October to December use what was actually invoiced in Xero; later months use the money coming in here.<br>'
       +'<b>Provisional tax</b> is off because both companies are making a loss this year. Turn it up if your accountant says otherwise. PAYE is already inside the salaries figure.<br>'
+      +'<b>SARS dates:</b> PAYE is due by the 7th of the next month. VAT is due by the 25th of the month after the period ends, or the last business day of that month if you pay on eFiling. A date that falls on a weekend or public holiday moves to the business day before.<br>'
       +'<b>Left out:</b> loan payments and any money moving between Cape Town and JHB. The sheet\'s R2m debtors adjustment isn\'t used here: use the late-invoices slider instead.');
     save();
   }
