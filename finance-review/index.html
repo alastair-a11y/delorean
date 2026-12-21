@@ -532,6 +532,11 @@ h1{color:#F4EFE3}
 .toprw .v.bad{color:var(--bad)}
 .toprw .c{margin:2px 0 0;font-size:12.5px;color:var(--ink-2)}.toprw .c a{color:var(--brand-ink)}
 @media(max-width:700px){.toprw{grid-template-columns:1fr}}
+#stk{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111;border-top:1px solid #6B5A22;display:none;justify-content:center;gap:26px;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--ink-2)}
+#stk.on{display:flex}#stk b{color:var(--brand-ink);font-variant-numeric:tabular-nums;margin-left:6px}#stk b.bad{color:var(--bad)}
+#stk span{white-space:nowrap}
+#t-arpast,#t-chase,#rw-tab{overflow-x:auto;max-width:100%}
+@media(max-width:700px){#stk{gap:12px;font-size:11.5px}#stk .lg{display:none}}
 tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:800}
 </style></head><body>
 <button class="toggle" id="tg">Dark mode</button>
@@ -2490,4 +2495,14 @@ tg.addEventListener('click',()=>{
 mq.addEventListener('change',()=>{if(!explicit){document.documentElement.setAttribute('data-theme',mq.matches?'dark':'light');label();renderAll();}});
 label();
 window.addEventListener('resize',()=>{clearTimeout(window.__rt);window.__rt=setTimeout(renderAll,180);});
-</script></body></html>
+</script><div id="stk" aria-live="polite"><span>Spend<b id="stk-b"></b></span><span>Runway<b id="stk-r"></b></span><span>In the red<b id="stk-c"></b></span></div>
+<script>
+(function(){const bar=document.getElementById('stk'), top=document.querySelector('.toprw'); if(!bar||!top)return;
+  const g=i=>document.getElementById(i);
+  function copy(){g('stk-b').textContent=g('top-burn').textContent; g('stk-r').textContent=g('top-rw').textContent;
+    g('stk-c').textContent=g('top-cal').textContent; g('stk-c').className=g('top-cal').classList.contains('bad')?'bad':'';}
+  copy(); new MutationObserver(copy).observe(top,{childList:true,subtree:true,characterData:true,attributes:true});
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>bar.classList.toggle('on',!e[0].isIntersecting)).observe(top);
+})();
+</script>
+</body></html>
