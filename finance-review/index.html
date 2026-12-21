@@ -1055,7 +1055,7 @@ tr.you td{background:#2A2413 !important;color:var(--ink) !important;font-weight:
   sc.fy.ti=D.ye.ytdTi+commit; sc.fy.np=sc.fy.ti+sc.fy.oi-sc.fy.texp; sc.revm=commit/n;
   sc.note='R'+Math.round(commit/n).toLocaleString('en-ZA')+' a month: the jobs you have as Won, R'+Math.round(commit).toLocaleString('en-ZA')+' landing by March, spread over December to March.';
   D.pipe.commit=commit;})();
-window.addEventListener('storage',e=>{if(e.key==='refinery-job-plan-v1')location.reload();});
+window.addEventListener('storage',e=>{if(e.key==='refinery-job-plan-v1'||e.key==='refinery-spend-bump')location.reload();});
 </script><script>const NS='http://www.w3.org/2000/svg', tt=document.getElementById('tt');
 const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const CHARTS=[];
@@ -2305,7 +2305,7 @@ const RWLISTEN=[]; const RW={};
   document.getElementById('rw-reset').addEventListener('click',()=>{S=def();drawPool();drawExp();drawOut();});
   PPLISTEN.push(()=>{drawPool();drawOut();});
   RW.burn=burn; RW.S=()=>S; RW.iv=iv; RW.EXP=EXP;
-  window.RWB=()=>burn()+(S.dep?0:S.e.dep); RWLISTEN.push(()=>window.YEDRAW&&window.YEDRAW()); if(window.YEDRAW)window.YEDRAW();
+  window.RWCASH=()=>burn(); window.RWB=()=>burn()+(S.dep?0:S.e.dep); RWLISTEN.push(()=>window.YEDRAW&&window.YEDRAW()); if(window.YEDRAW)window.YEDRAW();
   drawPool();drawExp();drawOut();
 })();
 
@@ -2393,6 +2393,7 @@ const RWLISTEN=[]; const RW={};
     up.sort((a,b)=>a[0]-b[0]);
     set('cal-tax','<p class="fig-t" style="margin-top:18px">SARS dates coming up</p><div class="taxd">'+up.slice(0,8).map(u=>'<div><b>'+u[1]+'</b><span>'+u[2]+'</span><small>'+u[3]+'</small></div>').join('')+'</div>');
     const neg=R.find(r=>r.end<0), low=R.reduce((a,r)=>r.end<a.end?r:a,R[0]);
+    window.CALR=R.map(r=>({k:r.k,end:r.end}));
     const mx=Math.max(...R.map(r=>Math.abs(r.end)),1);
     set('cal-big', neg?'The bank goes into the red in <b style="color:var(--bad)">'+full(neg.k)+'</b>, ending that month at <b style="color:var(--bad)">'+fmtM2(neg.end)+'</b>.'+' That\'s if no new work comes in beyond what\'s counted here.'
       :'The bank stays in the black for the next 12 months. The lowest point is <b>'+fmtM2(low.end)+'</b> at the end of '+full(low.k)+'.');

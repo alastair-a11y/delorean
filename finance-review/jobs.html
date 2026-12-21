@@ -17,7 +17,7 @@ h1{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.02em}
 .sub{margin:0;color:var(--ink2);max-width:70ch}
 a.back{display:inline-block;margin-top:16px;color:var(--gold2);font-weight:700;text-decoration:none;border:1px solid #6B5A22;border-radius:8px;padding:8px 14px}
 .sum{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.96);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
-.sum .w{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:12px;padding-bottom:12px}
+.sum .w{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:12px;padding-bottom:12px}
 .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--ink3)}
 .v{font-size:24px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .v.bad{color:var(--bad)}.v.good{color:var(--good)}
@@ -87,6 +87,15 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
 .conn>div{background:#1F1F22;border:1px solid #6B5A22;border-radius:10px;padding:12px 14px}
 .conn .v{font-size:24px;font-weight:800;color:var(--brand-ink,#E8C96A);font-variant-numeric:tabular-nums}.conn .v.bad{color:var(--bad)}
 @media(max-width:700px){.conn{grid-template-columns:1fr}}
+.exps{background:var(--bg2);border:1px solid #6B5A22;border-radius:10px;padding:14px 16px}
+.exps label{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:14px}
+.exps label b{font-size:22px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.exps input[type=range]{width:100%;margin:10px 0 2px;accent-color:#D4AF37}
+.exl{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)}
+.mb .bk{font-size:12px;font-weight:800;margin-top:1px}.mb .bk.g{color:var(--good)}.mb .bk.r{color:var(--bad)}
+.mb.red{border-color:var(--bad);background:#2A1716}
+#p-red b{color:var(--gold2)}#p-red b.r{color:var(--bad)}
+@media(max-width:900px){.sum .w{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -98,20 +107,31 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
 </div></header>
 
 <div class="sum"><div class="w">
+ <div><div class="k">In the bank today</div><div class="v" id="t-bank"></div><div class="c" id="t-bankc"></div></div>
  <div><div class="k">Jobs that are In</div><div class="v" id="t-in"></div><div class="c" id="t-inc"></div></div>
  <div style="display:none"><div class="k">Lands by end March</div><div class="v" id="t-exp"></div><div class="c" id="t-expc"></div></div>
  <div style="display:none"><div class="k">Needed to break even</div><div class="v" id="t-need"></div><div class="c" id="t-needc">December to March, at budget costs</div></div>
  <div style="display:none"><div class="k">FY27 ends at</div><div class="v" id="t-fy"></div><div class="c" id="t-fyc"></div></div>
- <div><div class="k">Runway</div><div class="v" id="c-rw">&mdash;</div><div class="c" id="c-rwc"></div></div>
+ <div><div class="k">Monthly expenses</div><div class="v" id="t-burn">&mdash;</div><div class="c">Move the slider below</div></div>
  <div><div class="k">Bank goes into the red</div><div class="v" id="c-cal">&mdash;</div><div class="c" id="c-calc"></div></div>
 </div></div>
 
-<div id="conn-w" hidden><span id="c-burn"></span></div>
+<div id="conn-w" style="display:none"><span id="c-burn"></span><span id="c-rw"></span><span id="c-rwc"></span></div>
 <iframe id="mainpg" src="index.html" title="" aria-hidden="true" tabindex="-1" style="position:absolute;width:1200px;height:800px;left:-9999px;top:0;border:0;visibility:hidden"></iframe>
 
 <div class="w">
 <section>
- <h2>Money to work with each month</h2>
+ <h2>Where you sit</h2>
+ <p class="lede">Drag monthly expenses and switch jobs In or Out below. The bank line under each month follows.</p>
+ <div class="big" id="p-red" style="margin-bottom:14px">Working it out&hellip;</div>
+ <div class="exps"><label for="p-b">Monthly expenses <b id="p-bv">&mdash;</b></label>
+  <input type="range" id="p-b" min="3000000" max="5000000" step="10000" value="3130000">
+  <div class="exl"><span>R3m</span><span>R4m</span><span>R5m</span></div></div>
+ <p class="c" id="p-bnote" style="margin:8px 0 0"></p>
+</section>
+
+<section>
+ <h2>Month by month</h2>
  <p class="lede">The bank balance, sent invoices, approved invoices and draft invoices added together and divided over the months you pick, plus each In job's amount divided over its own months.</p>
  <div class="bar" style="margin-bottom:10px"><span class="k">Bank and invoices spread over</span><select id="p-n"></select><span class="k">from</span><select id="p-s"></select></div>
  <p class="c" id="p-sum" style="margin:0 0 12px;font-size:13px"></p>
@@ -151,7 +171,7 @@ const own=j=>{const m=j.n.match(mk); return m?(+('20'+m[2])-2026)*12+MON.indexOf
 let J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v||0,e:x.e||''})), S={}, ENT='all';
 const id=(j,i)=>i+'|'+j.n;
 const def=j=>{const o=own(j); return {on:j.st==='In', s:o>=0?o:1, d:o>=0?1:3, e:j.e};};
-let POOL={n:3,s:1}; try{POOL=Object.assign(POOL,JSON.parse(localStorage.getItem('refinery-jobs-pool')||'{}'))}catch(e){}
+let BURN=null, CAL=null, PEND=false, DRAG=false; let POOL={n:3,s:1}; try{POOL=Object.assign(POOL,JSON.parse(localStorage.getItem('refinery-jobs-pool')||'{}'))}catch(e){}
 let MODE='mine'; try{MODE=localStorage.getItem('refinery-jobs-mode')==='sheet'?'sheet':'mine'}catch(e){}
 const stMine=(j,i)=>Object.assign(def(j),S[id(j,i)]||{});
 const stSheet=(j,i)=>Object.assign(def(j),{e:(S[id(j,i)]||{}).e||j.e});
@@ -164,6 +184,13 @@ function save(){try{
   const all=Array(40).fill(0), plan={}; J.forEach((j,i)=>{const s=stMine(j,i), v=st(j,i); plan[id(j,i)]={t:s.on?'In':(j.st==='In'?'Lost':j.st),s:s.s,d:s.d,set:true}; if(v.on)for(let k=0;k<v.d;k++)all[v.s+k]+=j.v/v.d;});
   localStorage.setItem('refinery-job-plan-v1',JSON.stringify({mode:MODE,lag:0,jobs:plan}));
   localStorage.setItem('refinery-jobs-total',JSON.stringify({decMar:all.slice(0,4).reduce((a,b)=>a+b,0),at:Date.now()}));}catch(e){}}
+function bankLn(i){const b=BURN==null?'':'<div class="mo2" style="border-top:1px solid var(--rule);margin-top:3px;padding-top:3px">exp -'+fmt(BURN)+'</div>';
+  if(!CAL)return b; const c=CAL[i]; if(!c)return b+'<div class="mo2">in bank &mdash;</div>';
+  return b+'<div class="mo2">in bank</div><div class="bk '+(c.end<0?'r':'g')+'"'+(PEND?' style="opacity:.4"':'')+'>'+fmt(c.end)+'</div>';}
+function pushSpend(t){try{const K='refinery-runway-v1', S=JSON.parse(localStorage.getItem(K)||'null'); if(!S||!S.e)return false;
+  const keys=Object.keys(S.e).filter(k=>k!=='dep'), dep=S.dep?(S.e.dep||0):0, cur=keys.reduce((a,k)=>a+S.e[k],0), tgt=Math.max(0,t-dep); if(cur<=0)return false;
+  let sum=0; keys.forEach(k=>{S.e[k]=Math.round(S.e[k]*tgt/cur/10000)*10000; sum+=S.e[k];}); S.e.sal=(S.e.sal||0)+tgt-sum;
+  localStorage.setItem(K,JSON.stringify(S)); localStorage.setItem('refinery-spend-bump',String(Date.now())); return true;}catch(e){return false}}
 function head(){
   const other=MODE==='sheet'?stMine:stSheet, m=months(), o=months(other), oL=MODE==='sheet'?'your version':'the sheet', set=(k,v)=>document.getElementById(k).innerHTML=v;
   let oin=0; J.forEach((j,i)=>{const s=other(j,i); if(s.on&&inEnt(s))oin+=j.v;}); const onow=o.slice(0,4).reduce((a,b)=>a+b,0);
@@ -179,12 +206,13 @@ function head(){
   set('p-n',Array.from({length:12},(x,n)=>'<option value="'+(n+1)+'"'+(n+1===POOL.n?' selected':'')+'>'+(n+1)+' month'+(n?'s':'')+'</option>').join(''));
   set('p-s',Array.from({length:N},(x,n)=>'<option value="'+n+'"'+(n===POOL.s?' selected':'')+'>'+ml(n)+'</option>').join(''));
   set('p-sum',parts.map(x=>x[0]+' '+fmt(x[1])).join(' + ')+' = <b style="color:var(--ink)">'+fmt(pool)+'</b>, or <b style="color:var(--ink)">'+fmt(pool/POOL.n)+' a month</b> for '+POOL.n+' month'+(POOL.n>1?'s':'')+' from '+ml(POOL.s)+'. Bank and sent invoices are Xero\'s figures; approved and draft are the sheet\'s.');
-  set('mo',m.slice(0,N).map((v,i)=>{const t=v+pm(i); return '<div class="mb'+(t<500?' zero':'')+'"><div class="mo">'+ml(i)+'</div><div class="mv">'+fmt(t)+'</div><div class="mo2">jobs '+fmt(v)+'</div><div class="mo2">bank+inv '+fmt(pm(i))+'</div><div class="mo2" style="border-top:1px solid var(--rule);margin-top:3px;padding-top:2px">'+oL.replace('the sheet','sheet').replace('your version','yours')+' '+fmt(o[i]+pm(i))+'</div></div>';}).join(''));
+  set('mo',m.slice(0,N).map((v,i)=>{const t=v+pm(i); return '<div class="mb'+(t<500?' zero':'')+(CAL&&CAL[i]&&CAL[i].end<0&&!PEND?' red':'')+'"><div class="mo">'+ml(i)+'</div><div class="mv">'+fmt(t)+'</div><div class="mo2">jobs '+fmt(v)+'</div><div class="mo2">bank+inv '+fmt(pm(i))+'</div><div class="mo2" style="border-top:1px solid var(--rule);margin-top:3px;padding-top:2px">'+oL.replace('the sheet','sheet').replace('your version','yours')+' '+fmt(o[i]+pm(i))+'</div>'+bankLn(i)+'</div>';}).join(''));
 }
 function modeBar(){const n=J.filter((j,i)=>changed(j,i)).length;
   document.getElementById('f-mode').innerHTML='<span class="seg">'+[['mine','My version'],['sheet','What the sheet says']].map(o=>'<button data-mode="'+o[0]+'" class="'+(MODE===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</span>';
   document.getElementById('f-note').innerHTML=MODE==='sheet'?'Showing the sheet as it is. Your '+n+' change'+(n===1?' is':'s are')+' kept: switch back to My version to see '+(n===1?'it':'them')+'. The main page follows whichever one is showing.':(n?'You\'ve changed '+n+' job'+(n===1?'':'s')+' from the sheet, marked below. The small grey figures are what the sheet says.':'No changes from the sheet yet. The small grey figures are what the sheet says.');
-  document.getElementById('mo-leg').innerHTML='Gold is the total for the month on '+(MODE==='sheet'?'the sheet\'s version':'your version')+'. Under it: the part from jobs, the part from bank and invoices, and the total on '+(MODE==='sheet'?'your version':'the sheet\'s')+'. This is money to work with, before any spending, so it isn\'t the bank balance: the Cash calendar on the main page has that.';}
+  document.getElementById('mo-leg').innerHTML='Gold is the money to work with that month: the part from jobs plus the part from bank and invoices, with the total on '+(MODE==='sheet'?'your version':'the sheet\'s')+' under it. The last two lines are monthly expenses and what\'s <b>in the bank</b> at the end of that month. The bank line is the same figure as the Cash calendar on the main page, so it counts invoices when they\'re due, VAT and bills, and runs to November 2027.';
+  document.getElementById('t-bank').textContent=fmt(D.cash.close); document.getElementById('t-bankc').textContent='Xero, both companies'+(D.cash.closeD?', '+D.cash.closeD:'');}
 function filt(){document.getElementById('f-ent').innerHTML='<span class="seg">'+[['all','Whole group'],['cpt','CT'],['jhb','JHB']].map(o=>'<button data-ent="'+o[0]+'" class="'+(ENT===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</span>';}
 function list(){
   const rows=J.map((j,i)=>({j,i,s:st(j,i)})).filter(r=>inEnt(r.s));
@@ -219,8 +247,20 @@ all();
     if(!g('top-cal')||!g('top-cal').textContent.trim()||g('top-cal').textContent.trim()==='\u2014')return;
     put('c-burn','top-burn'); put('c-rw','top-rw'); put('c-rwc','top-rwc'); put('c-cal','top-cal'); put('c-calc','top-calc');
     const yo=+d.documentElement.dataset.yeOut; if(yo>0&&yo!==COSTS){COSTS=yo;COSTL=+d.documentElement.dataset.yeLinked;head();}
+    const win=f.contentWindow; try{if(win.RWCASH)BURN=win.RWCASH(); if(win.CALR)CAL=win.CALR;}catch(e){}
+    PEND=false; const sl=document.getElementById('p-b');
+    if(BURN!=null){if(!DRAG)sl.value=Math.min(5000000,Math.max(3000000,BURN)); const t=fmt(BURN); document.getElementById('p-bv').textContent=t+' a month'; document.getElementById('t-burn').textContent=t;
+      document.getElementById('p-bnote').textContent='This is the total of the Runway sliders on the main page. Moving it here moves each of those lines up or down by the same share.';}
+    const red=g('top-cal').classList.contains('bad');
+    document.getElementById('p-red').innerHTML=(BURN!=null?'At <b>'+fmt(BURN)+'</b> a month, ':'')+(red?'the bank goes into the red in <b class="r">'+g('top-cal').textContent+'</b>. '+g('top-calc').textContent.replace(/\s*Month by month.*$/,''):'the bank stays above zero for the next 12 months. '+g('top-calc').textContent.replace(/\s*Month by month.*$/,''));
+    head();
     document.getElementById('c-cal').className='v'+(g('top-cal').classList.contains('bad')?' bad':''); w.hidden=false;}
   f.addEventListener('load',()=>{read();setTimeout(read,400);setTimeout(read,1500);});
+  const sl=document.getElementById('p-b');
+  sl.addEventListener('input',()=>{DRAG=true; const t=fmt(+sl.value); document.getElementById('p-bv').textContent=t+' a month'; document.getElementById('t-burn').textContent=t;});
+  sl.addEventListener('change',()=>{DRAG=false; BURN=+sl.value; PEND=true; head();
+    if(pushSpend(+sl.value)){try{f.contentWindow.location.reload()}catch(e){}}
+    else{PEND=false; document.getElementById('p-bnote').textContent='This browser isn\'t letting the page save the change, so the bank line can\'t follow. Change spend with the Runway sliders on the main page.';head();}});
   setTimeout(read,800);
 })();
 </script>
