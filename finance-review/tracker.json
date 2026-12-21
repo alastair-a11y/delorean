@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-20",
+ "pulled": "2026-12-21",
  "jobs": [
   {
    "tab": "The Neighbor_JN1593",
@@ -1051,10 +1051,10 @@
    "job": "Tides",
    "jn": "1360",
    "cur": "foreign",
-   "rate": 17.7598,
-   "tot": 212513.89,
+   "rate": 17.7202,
+   "tot": 212039.91,
    "paid": 0.0,
-   "togo": 212513.89,
+   "togo": 212039.91,
    "cost": 0.0,
    "src": "lines",
    "lines": [
@@ -1069,7 +1069,7 @@
      "Awaiting Payment"
     ]
    ],
-   "margin": 212513.89
+   "margin": 212039.91
   },
   {
    "tab": "Freshmen_JN1385",
@@ -1455,10 +1455,10 @@
    "job": "P\u00fclo",
    "jn": "",
    "cur": "foreign",
-   "rate": 17.7598,
-   "tot": 53279.43,
+   "rate": 17.7202,
+   "tot": 53160.6,
    "paid": 0.0,
-   "togo": 53279.43,
+   "togo": 53160.6,
    "cost": 0.0,
    "src": "lines",
    "lines": [
@@ -1468,7 +1468,7 @@
      "Awaiting Payment"
     ]
    ],
-   "margin": 53279.43
+   "margin": 53160.6
   },
   {
    "tab": "Changing Gears_JN1482",
@@ -1950,11 +1950,11 @@
    "job": "Japan Hero",
    "jn": "1501",
    "cur": "foreign",
-   "rate": 17.7598,
-   "tot": 253965.28,
-   "paid": 253965.28,
+   "rate": 17.7202,
+   "tot": 253398.86,
+   "paid": 253398.86,
    "togo": 0.0,
-   "cost": 63412.14,
+   "cost": 63270.71,
    "src": "lines",
    "lines": [
     [
@@ -1983,18 +1983,18 @@
      "Paid"
     ]
    ],
-   "margin": 190553.14
+   "margin": 190128.15
   },
   {
    "tab": "one_second_after_JN1074",
    "job": "one second after",
    "jn": "1074",
    "cur": "foreign",
-   "rate": 18.9158,
-   "tot": 3185415.67,
-   "paid": 3185415.67,
+   "rate": 18.938,
+   "tot": 3189164.25,
+   "paid": 3189164.25,
    "togo": 0.0,
-   "cost": 324310.88,
+   "cost": 324692.52,
    "src": "lines",
    "lines": [
     [
@@ -2028,7 +2028,7 @@
      "Paid"
     ]
    ],
-   "margin": 2861104.79
+   "margin": 2864471.73
   },
   {
    "tab": "Sound",
@@ -2220,9 +2220,9 @@
    "job": "Waitrose",
    "jn": "1416",
    "cur": "foreign",
-   "rate": 22.647,
-   "tot": 228655.94,
-   "paid": 228655.94,
+   "rate": 22.6546,
+   "tot": 228732.47,
+   "paid": 228732.47,
    "togo": 0.0,
    "cost": 0.0,
    "src": "lines",
@@ -2248,7 +2248,7 @@
      "Paid"
     ]
    ],
-   "margin": 228655.94
+   "margin": 228732.47
   },
   {
    "tab": "Guardian_of_the_river_JN1497",
