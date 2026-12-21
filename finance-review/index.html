@@ -2307,7 +2307,8 @@ const RWLISTEN=[]; const RW={};
   const months=[]; for(let i=0;i<12;i++){const d=new Date(2026,11+i,1); months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
   const lab=k=>MON[+k.slice(5)-1]+' '+k.slice(2,4), full=k=>FULL[+k.slice(5)-1]+' '+k.slice(0,4);
   const add=(k,n)=>{const d=new Date(+k.slice(0,4),+k.slice(5)-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
-  const def=()=>({late:100,lateM:1,appr:1,apprM:1,draft:1,draftM:1,invN:6,jobsN:3,jobsS:1,bid:0,bidS:3,bidN:6,vat:1,vatCyc:'a',vatSh:Math.round((D.vatShare||0.5)*100),ptax:0});
+  const CPTSH=(()=>{const h=(D.ar.m||[]).filter(x=>!x.part).slice(-6), c=h.reduce((a,x)=>a+(x.cpt||0),0), t=h.reduce((a,x)=>a+(x.cpt||0)+(x.jhb||0),0); return t?Math.round(c/t*20)*5:85;})();
+  const def=()=>({late:100,lateM:1,appr:1,apprM:1,draft:1,draftM:1,invN:6,jobsN:3,jobsS:1,bid:0,bidS:3,bidN:6,vat:1,vatCyc:'a',cptSh:CPTSH,vatSh:Math.round((D.vatShare||0.5)*100),ptax:0});
   let S; try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=def();}
   let SEL=null;
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -2340,16 +2341,18 @@ const RWLISTEN=[]; const RW={};
     // VAT: output on sales that carry VAT, less input on rent, costs and misc; paid the month after each period
     const VAT=[];
     if(S.vat){
-      const r=15/115, sh=S.vatSh/100, inp=(st.e.rent+st.e.costs+st.e.misc)*r;
-      const sales=k=>{const h=(D.ar.m||[]).find(x=>x.k===k); return k<=months[0]?(h?h.inv:0):(SALE[k]||0);};
-      const net=k=>sales(k)*sh*r-inp;
-      const per=S.vatCyc==='m'?1:2;
-      const ends=e=>{const mo=+e.slice(5); return per===1||(S.vatCyc==='a'?mo%2===1:mo%2===0);};
-      for(let i=-2;i<months.length-1;i++){const e=add(months[0],i); if(!ends(e))continue;
-        const pay=add(e,1); if(pay<months[0])continue; const ks=per===1?[e]:[add(e,-1),e]; const v=ks.reduce((a,k)=>a+net(k),0);
-        const nm='VAT to SARS for '+ks.map(lab).join('–');
-        if(v>0) put(pay,'out',nm,v); else if(v<0) put(pay,'inn','VAT refund for '+ks.map(lab).join('–'),-v);
-        VAT.push({nm,v,pay});}
+      // Cape Town files every month; JHB (The First Order) every second month
+      const r=15/115, sh=S.vatSh/100, inp=(st.e.rent+st.e.costs+st.e.misc)*r, cs=S.cptSh/100;
+      const hist=k=>(D.ar.m||[]).find(x=>x.k===k);
+      const sales=(k,ent)=>{if(k<=months[0]){const h=hist(k); return h?(ent==='cpt'?h.cpt:h.jhb)||0:0;} return (SALE[k]||0)*(ent==='cpt'?cs:1-cs);};
+      const net=(k,ent)=>sales(k,ent)*sh*r-inp*(ent==='cpt'?cs:1-cs);
+      const push=(ent,ks,pay)=>{if(pay<months[0])return; const v=ks.reduce((a,k)=>a+net(k,ent),0), who=ent==='cpt'?'Cape Town':'JHB', per=ks.map(lab).join('–');
+        if(v>0) put(pay,'out','VAT to SARS, '+who+', for '+per,v); else if(v<0) put(pay,'inn','VAT refund, '+who+', for '+per,-v);
+        VAT.push({nm:'VAT, '+who+', for '+per,v,pay,ent});};
+      for(let i=-2;i<months.length-1;i++){const e=add(months[0],i), mo=+e.slice(5);
+        push('cpt',[e],add(e,1));
+        if(S.vatCyc==='m') push('jhb',[e],add(e,1));
+        else if(S.vatCyc==='a'?mo%2===1:mo%2===0) push('jhb',[add(e,-1),e],add(e,1));}
     }
     if(S.ptax){put('2027-03','out','Provisional tax (2nd payment for the year to March 2027)',S.ptax); put('2027-09','out','Provisional tax (1st payment for the year to March 2028)',S.ptax);}
     let open=D.cash.close; const R=[];
@@ -2370,11 +2373,11 @@ const RWLISTEN=[]; const RW={};
   const dsuf=n=>(n%10===1&&n!==11)?'st':(n%10===2&&n!==12)?'nd':(n%10===3&&n!==13)?'rd':'th';
   function draw(){
     const {R,late,VAT}=build(), burn=RW.burn();
-    const vatIn=k=>S.vat?VAT.find(v=>v.pay===k):null;
-    const taxLine=k=>'PAYE by '+dnice(payeD(k))+(vatIn(k)?' &middot; VAT by '+dnice(vat25(k)):'');
+    const vatIn=k=>S.vat?VAT.filter(v=>v.pay===k):[];
+    const taxLine=k=>'PAYE by '+dnice(payeD(k))+(vatIn(k).length?' &middot; VAT ('+vatIn(k).map(v=>v.ent==='cpt'?'CT':'JHB').join(' + ')+') by '+dnice(vat25(k)):'');
     const nowD=new Date(todayK+'T00:00:00'), up=[];
     R.forEach(r=>{const pd=payeD(r.k); if(pd>=nowD) up.push([pd,'PAYE for '+lab(add(r.k,-1)),'by '+dnice(pd),'inside the salaries figure']);
-      const v=vatIn(r.k); if(v){const d=vat25(r.k); if(vatEF(r.k)>=nowD) up.push([d,v.nm.replace(' to SARS',''),'by '+dnice(d)+' ('+dnice(vatEF(r.k))+' on eFiling)',v.v>0?fmtM2(v.v)+' to pay, estimate':fmtM2(-v.v)+' refund, estimate']);}});
+      vatIn(r.k).forEach(v=>{const d=vat25(r.k); if(vatEF(r.k)>=nowD) up.push([d,v.nm,'by '+dnice(d)+' ('+dnice(vatEF(r.k))+' on eFiling)',v.v>0?fmtM2(v.v)+' to pay, estimate':fmtM2(-v.v)+' refund, estimate']);});});
     up.sort((a,b)=>a[0]-b[0]);
     set('cal-tax','<p class="fig-t" style="margin-top:18px">SARS dates coming up</p><div class="taxd">'+up.slice(0,8).map(u=>'<div><b>'+u[1]+'</b><span>'+u[2]+'</span><small>'+u[3]+'</small></div>').join('')+'</div>');
     const neg=R.find(r=>r.end<0), low=R.reduce((a,r)=>r.end<a.end?r:a,R[0]);
@@ -2408,16 +2411,17 @@ const RWLISTEN=[]; const RW={};
       +(S.bid?'<div class="rwr"><span>…paid over 6 months from</span>'+mopt('bidS',S.bidS,1)+'</div>':'')
       +'<p class="fig-t" style="margin-top:18px">VAT and tax</p>'
       +'<label class="rwr'+(S.vat?'':' off')+'"><input type="checkbox" data-c="vat"'+(S.vat?' checked':'')+'><span>Pay VAT to SARS</span></label>'
-      +(S.vat?'<div class="rwr"><span>VAT is paid</span><select data-c="vatCyc"><option value="a"'+(S.vatCyc==='a'?' selected':'')+'>every 2 months (Oct–Nov paid in Dec)</option><option value="b"'+(S.vatCyc==='b'?' selected':'')+'>every 2 months (Nov–Dec paid in Jan)</option><option value="m"'+(S.vatCyc==='m'?' selected':'')+'>every month</option></select></div>'
+      +(S.vat?'<div class="rwr"><span>Cape Town pays VAT</span><b>every month</b></div><div class="rwr"><span>JHB pays VAT</span><select data-c="vatCyc"><option value="a"'+(S.vatCyc==='a'?' selected':'')+'>every 2 months (Oct–Nov paid in Dec)</option><option value="b"'+(S.vatCyc==='b'?' selected':'')+'>every 2 months (Nov–Dec paid in Jan)</option><option value="m"'+(S.vatCyc==='m'?' selected':'')+'>every month</option></select></div>'
+        +'<label class="rwl">Cape Town\'s share of sales <b>'+S.cptSh+'%</b><input type="range" data-c="cptSh" min="0" max="100" step="5" value="'+S.cptSh+'"></label>'
         +'<label class="rwl">Share of sales that carry VAT <b>'+S.vatSh+'%</b><input type="range" data-c="vatSh" min="0" max="100" step="5" value="'+S.vatSh+'"></label>'
-        +'<div class="rwr"><span>Next VAT payments</span><b>'+VAT.filter(v=>v.pay>=months[0]).slice(0,3).map(v=>lab(v.pay)+' '+fmtM2(Math.max(v.v,0))).join(' · ')+'</b></div>':'')
+        +'<div class="rwr"><span>Next VAT payments</span><b>'+months.slice(0,3).map(k=>lab(k)+' '+fmtM2(Math.max(VAT.filter(v=>v.pay===k).reduce((a,v)=>a+v.v,0),0))).join(' · ')+'</b></div>':'')
       +'<label class="rwl">Provisional tax, each payment <b>'+(S.ptax?fmtR(S.ptax):'none')+'</b><input type="range" data-c="ptax" min="0" max="1000000" step="25000" value="'+S.ptax+'"></label>'
       +'<button class="chip" id="cal-reset" style="margin-top:10px">Back to the starting guesses</button>');
     set('cal-how','<b>Starts with</b> '+fmtM2(D.cash.close)+', cash in the bank in Xero on '+esc(D.cash.closeD)+' (Cape Town '+fmtM2(D.cash.cpt)+', JHB '+fmtM2(D.cash.jhb)+').<br>'
       +'<b>Invoices in Xero</b> land in the month they\'re due. Ones already late land in the month you pick, at the share you pick.<br>'
       +'<b>Won jobs</b> are the ones ticked in Potential projects. Where you\'ve set a start month and length on the Incoming jobs page they land in those months; the rest are spread evenly. Lukas Job lands in its own months.<br>'
       +'<b>Going out</b> is the monthly spend from the Runway sliders ('+fmtM2(burn)+' a month), every month including all of December, plus bills already in Xero on their due dates.<br>'
-      +'<b>VAT</b> is 15/115 of the sales that carry it ('+S.vatSh+'%, the rand invoices this month; foreign clients pay no VAT), less VAT claimed back on rent, costs and misc. It\'s paid the month after each VAT period. October to December use what was actually invoiced in Xero; later months use the money coming in here.<br>'
+      +'<b>VAT</b> is 15/115 of the sales that carry it ('+S.vatSh+'%, the rand invoices this month; foreign clients pay no VAT), less VAT claimed back on rent, costs and misc. Cape Town files every month and JHB every second month, each paid the month after its period. Until a job has a studio, future sales are split '+S.cptSh+'% Cape Town, the last six months\' mix. October to December use what was actually invoiced in Xero; later months use the money coming in here.<br>'
       +'<b>Provisional tax</b> is off because both companies are making a loss this year. Turn it up if your accountant says otherwise. PAYE is already inside the salaries figure.<br>'
       +'<b>SARS dates:</b> PAYE is due by the 7th of the next month. VAT is due by the 25th of the month after the period ends, or the last business day of that month if you pay on eFiling. A date that falls on a weekend or public holiday moves to the business day before.<br>'
       +'<b>Left out:</b> loan payments and any money moving between Cape Town and JHB. The sheet\'s R2m debtors adjustment isn\'t used here: use the late-invoices slider instead.');
