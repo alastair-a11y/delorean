@@ -105,6 +105,8 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
  <h2>Money to work with each month</h2>
  <p class="lede">The bank balance, sent invoices, approved invoices and draft invoices added together and divided over the months you pick, plus each In job's amount divided over its own months.</p>
  <div class="bar" style="margin-bottom:10px"><span class="k">Bank and invoices spread over</span><select id="p-n"></select><span class="k">from</span><select id="p-s"></select></div>
+ <div class="ctl" style="grid-template-columns:1fr;margin:0 0 12px"><div><label>Expenses each month <b id="p-bv"></b></label><input type="range" id="p-b" min="3000000" max="5000000" step="50000"></div></div>
+ <div class="big" id="p-red" style="margin-bottom:12px"></div>
  <p class="c" id="p-sum" style="margin:0 0 12px;font-size:13px"></p>
  <div class="mo13" id="mo"></div>
  <p class="c" id="mo-leg" style="margin-top:8px"></p>
@@ -142,7 +144,8 @@ const own=j=>{const m=j.n.match(mk); return m?(+('20'+m[2])-2026)*12+MON.indexOf
 let J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v||0,e:x.e||''})), S={}, ENT='all';
 const id=(j,i)=>i+'|'+j.n;
 const def=j=>{const o=own(j); return {on:j.st==='In', s:o>=0?o:1, d:o>=0?1:3, e:j.e};};
-let POOL={n:3,s:1}; try{POOL=Object.assign(POOL,JSON.parse(localStorage.getItem('refinery-jobs-pool')||'{}'))}catch(e){}
+let POOL={n:3,s:1,burn:0}; try{POOL=Object.assign(POOL,JSON.parse(localStorage.getItem('refinery-jobs-pool')||'{}'))}catch(e){}
+if(!POOL.burn){let b=3130000; try{const r=JSON.parse(localStorage.getItem('refinery-runway-v1')||'null'); if(r&&r.e)b=['sal','rent','costs','soft','misc'].reduce((a,k)=>a+(+r.e[k]||0),0);}catch(e){} POOL.burn=Math.min(5000000,Math.max(3000000,Math.round(b/50000)*50000));}
 let MODE='mine'; try{MODE=localStorage.getItem('refinery-jobs-mode')==='sheet'?'sheet':'mine'}catch(e){}
 const stMine=(j,i)=>Object.assign(def(j),S[id(j,i)]||{});
 const stSheet=(j,i)=>Object.assign(def(j),{e:(S[id(j,i)]||{}).e||j.e});
@@ -170,12 +173,17 @@ function head(){
   set('p-n',Array.from({length:12},(x,n)=>'<option value="'+(n+1)+'"'+(n+1===POOL.n?' selected':'')+'>'+(n+1)+' month'+(n?'s':'')+'</option>').join(''));
   set('p-s',Array.from({length:N},(x,n)=>'<option value="'+n+'"'+(n===POOL.s?' selected':'')+'>'+ml(n)+'</option>').join(''));
   set('p-sum',parts.map(x=>x[0]+' '+fmt(x[1])).join(' + ')+' = <b style="color:var(--ink)">'+fmt(pool)+'</b>, or <b style="color:var(--ink)">'+fmt(pool/POOL.n)+' a month</b> for '+POOL.n+' month'+(POOL.n>1?'s':'')+' from '+ml(POOL.s)+'. Bank and sent invoices are Xero\'s figures; approved and draft are the sheet\'s.');
-  set('mo',m.slice(0,N).map((v,i)=>{const t=v+pm(i); return '<div class="mb'+(t<500?' zero':'')+'"><div class="mo">'+ml(i)+'</div><div class="mv">'+fmt(t)+'</div><div class="mo2">jobs '+fmt(v)+'</div><div class="mo2">bank+inv '+fmt(pm(i))+'</div><div class="mo2" style="border-top:1px solid var(--rule);margin-top:3px;padding-top:2px">'+oL.replace('the sheet','sheet').replace('your version','yours')+' '+fmt(o[i]+pm(i))+'</div></div>';}).join(''));
+  const invM=i=>(i>=POOL.s&&i<POOL.s+POOL.n)?(pool-D.cash.close)/POOL.n:0;
+  let bal=D.cash.close, red=-1; const B=[]; for(let i=0;i<N;i++){bal+=invM(i)+m[i]-POOL.burn; B.push(bal); if(bal<0&&red<0)red=i;}
+  document.getElementById('p-b').value=POOL.burn; set('p-bv',fmt(POOL.burn)+' a month');
+  const lowI=B.indexOf(Math.min(...B));
+  set('p-red',red>=0?'With expenses at '+fmt(POOL.burn)+' a month, the bank goes into the red in <b style="color:var(--bad)">'+ml(red)+'</b>.':'With expenses at '+fmt(POOL.burn)+' a month, the bank stays in the black to '+ml(N-1)+'. The lowest point is <b>'+fmt(B[lowI])+'</b> at the end of '+ml(lowI)+'.');
+  set('mo',m.slice(0,N).map((v,i)=>{const t=v+pm(i); return '<div class="mb'+(t<500?' zero':'')+'"><div class="mo">'+ml(i)+'</div><div class="mv">'+fmt(t)+'</div><div class="mo2">jobs '+fmt(v)+'</div><div class="mo2">bank+inv '+fmt(pm(i))+'</div><div class="mo2">expenses -'+fmt(POOL.burn)+'</div><div class="mo2" style="border-top:1px solid var(--rule);margin-top:3px;padding-top:3px;font-weight:800;font-size:12.5px;color:'+(B[i]<0?'var(--bad)':'var(--good)')+'">in bank '+fmt(B[i])+'</div><div class="mo2">'+oL.replace('the sheet','sheet').replace('your version','yours')+' '+fmt(o[i]+pm(i))+'</div></div>';}).join(''));
 }
 function modeBar(){const n=J.filter((j,i)=>changed(j,i)).length;
   document.getElementById('f-mode').innerHTML='<span class="seg">'+[['mine','My version'],['sheet','What the sheet says']].map(o=>'<button data-mode="'+o[0]+'" class="'+(MODE===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</span>';
   document.getElementById('f-note').innerHTML=MODE==='sheet'?'Showing the sheet as it is. Your '+n+' change'+(n===1?' is':'s are')+' kept: switch back to My version to see '+(n===1?'it':'them')+'. The main page follows whichever one is showing.':(n?'You\'ve changed '+n+' job'+(n===1?'':'s')+' from the sheet, marked below. The small grey figures are what the sheet says.':'No changes from the sheet yet. The small grey figures are what the sheet says.');
-  document.getElementById('mo-leg').innerHTML='Gold is the total for the month on '+(MODE==='sheet'?'the sheet\'s version':'your version')+'. Under it: the part from jobs, the part from bank and invoices, and the total on '+(MODE==='sheet'?'your version':'the sheet\'s')+'. This is money to work with, before any spending, so it isn\'t the bank balance: the Cash calendar on the main page has that.';}
+  document.getElementById('mo-leg').innerHTML='Gold is the total for the month on '+(MODE==='sheet'?'the sheet\'s version':'your version')+'. Under it: the part from jobs, the part from bank and invoices, and the total on '+(MODE==='sheet'?'your version':'the sheet\'s')+'. <b>In bank</b> is what\'s left at the end of the month: it starts with the real balance today ('+fmt(D.cash.close)+'), adds that month\'s share of the invoices and the jobs, and takes off the expenses, including a full month for December. The Cash calendar on the main page is the detailed version, with VAT and each invoice on its due date.';}
 function filt(){document.getElementById('f-ent').innerHTML='<span class="seg">'+[['all','Whole group'],['cpt','CT'],['jhb','JHB']].map(o=>'<button data-ent="'+o[0]+'" class="'+(ENT===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</span>';}
 function list(){
   const rows=J.map((j,i)=>({j,i,s:st(j,i)})).filter(r=>inEnt(r.s));
@@ -192,6 +200,7 @@ function list(){
 }
 function all(){head();modeBar();filt();list();save();}
 function upd(k,f,v){S[k]=Object.assign(S[k]||{},{[f]:v});}
+document.addEventListener('input',e=>{if(e.target.id!=='p-b')return; POOL.burn=+e.target.value; try{localStorage.setItem('refinery-jobs-pool',JSON.stringify(POOL))}catch(x){} head(); modeBar();});
 document.addEventListener('change',e=>{if(e.target.id==='p-n'||e.target.id==='p-s'){POOL[e.target.id==='p-n'?'n':'s']=+e.target.value; try{localStorage.setItem('refinery-jobs-pool',JSON.stringify(POOL))}catch(x){} all(); return;}
   const t=e.target.closest('select[data-f]'); if(!t)return; const f=t.dataset.f; upd(t.closest('.jr').dataset.k,f,f==='e'?t.value:+t.value); all();});
 document.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return;
