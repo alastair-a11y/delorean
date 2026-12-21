@@ -96,6 +96,12 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
 .mb.red{border-color:var(--bad);background:#2A1716}
 #p-red b{color:var(--gold2)}#p-red b.r{color:var(--bad)}
 @media(max-width:900px){.sum .w{grid-template-columns:repeat(2,1fr)}}
+.mb{cursor:pointer;font:inherit;color:inherit;padding:10px 4px 9px;width:100%}
+.mb:hover{border-color:#6B5A22}.mb.sel{border-color:#D4AF37;box-shadow:0 0 0 1px #D4AF37 inset}
+.mb .bkl{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-top:6px}
+.mb .bk{font-size:13.5px;font-weight:800;margin:1px 0 7px;color:var(--ink3);white-space:nowrap}
+.mb .io{display:flex;justify-content:space-between;gap:4px;font-size:10.5px;color:var(--ink3);padding:2px 5px 0;border-top:1px solid var(--rule)}
+.mb .io+.io{border-top:0}.mb .io b{font-weight:700;color:var(--ink2,#C9C5B8)}
 </style>
 </head>
 <body>
@@ -136,6 +142,7 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
  <div class="bar" style="margin-bottom:10px"><span class="k">Bank and invoices spread over</span><select id="p-n"></select><span class="k">from</span><select id="p-s"></select></div>
  <p class="c" id="p-sum" style="margin:0 0 12px;font-size:13px"></p>
  <div class="mo13" id="mo"></div>
+ <p class="c" id="mo-d" style="margin:10px 0 0;font-size:13px;color:var(--ink2,#C9C5B8)"></p>
  <p class="c" id="mo-leg" style="margin-top:8px"></p>
 </section>
 
@@ -171,7 +178,7 @@ const own=j=>{const m=j.n.match(mk); return m?(+('20'+m[2])-2026)*12+MON.indexOf
 let J=(D.pipe.jobs||[]).map(x=>({n:x.job,st:x.st,v:x.v||0,e:x.e||''})), S={}, ENT='all';
 const id=(j,i)=>i+'|'+j.n;
 const def=j=>{const o=own(j); return {on:j.st==='In', s:o>=0?o:1, d:o>=0?1:3, e:j.e};};
-let BURN=null, CAL=null, PEND=false, DRAG=false; let POOL={n:3,s:1}; try{POOL=Object.assign(POOL,JSON.parse(localStorage.getItem('refinery-jobs-pool')||'{}'))}catch(e){}
+let MOD=[], SEL=null, BURN=null, CAL=null, PEND=false, DRAG=false; let POOL={n:3,s:1}; try{POOL=Object.assign(POOL,JSON.parse(localStorage.getItem('refinery-jobs-pool')||'{}'))}catch(e){}
 let MODE='mine'; try{MODE=localStorage.getItem('refinery-jobs-mode')==='sheet'?'sheet':'mine'}catch(e){}
 const stMine=(j,i)=>Object.assign(def(j),S[id(j,i)]||{});
 const stSheet=(j,i)=>Object.assign(def(j),{e:(S[id(j,i)]||{}).e||j.e});
@@ -206,12 +213,18 @@ function head(){
   set('p-n',Array.from({length:12},(x,n)=>'<option value="'+(n+1)+'"'+(n+1===POOL.n?' selected':'')+'>'+(n+1)+' month'+(n?'s':'')+'</option>').join(''));
   set('p-s',Array.from({length:N},(x,n)=>'<option value="'+n+'"'+(n===POOL.s?' selected':'')+'>'+ml(n)+'</option>').join(''));
   set('p-sum',parts.map(x=>x[0]+' '+fmt(x[1])).join(' + ')+' = <b style="color:var(--ink)">'+fmt(pool)+'</b>, or <b style="color:var(--ink)">'+fmt(pool/POOL.n)+' a month</b> for '+POOL.n+' month'+(POOL.n>1?'s':'')+' from '+ml(POOL.s)+'. Bank and sent invoices are Xero\'s figures; approved and draft are the sheet\'s.');
-  set('mo',m.slice(0,N).map((v,i)=>{const t=v+pm(i); return '<div class="mb'+(t<500?' zero':'')+(CAL&&CAL[i]&&CAL[i].end<0&&!PEND?' red':'')+'"><div class="mo">'+ml(i)+'</div><div class="mv">'+fmt(t)+'</div><div class="mo2">jobs '+fmt(v)+'</div><div class="mo2">bank+inv '+fmt(pm(i))+'</div><div class="mo2" style="border-top:1px solid var(--rule);margin-top:3px;padding-top:2px">'+oL.replace('the sheet','sheet').replace('your version','yours')+' '+fmt(o[i]+pm(i))+'</div>'+bankLn(i)+'</div>';}).join(''));
+  MOD=m.slice(0,N).map((v,i)=>({v,p:pm(i),o:o[i]+pm(i)})); const oS=oL.replace('the sheet','the sheet\'s version').replace('your version','your version');
+  set('mo',MOD.map((x,i)=>{const t=x.v+x.p, c=CAL&&CAL[i], neg=c&&c.end<0;
+    return '<button type="button" class="mb'+(neg&&!PEND?' red':'')+(SEL===i?' sel':'')+'" data-mo="'+i+'"><div class="mo">'+ml(i)+'</div>'
+      +'<div class="bkl">in the bank</div><div class="bk '+(c?(neg?'r':'g'):'')+'"'+(PEND?' style="opacity:.4"':'')+'>'+(c?fmt(c.end):'&mdash;')+'</div>'
+      +'<div class="io"><span>in</span><b>'+fmt(t)+'</b></div>'+(BURN!=null?'<div class="io"><span>out</span><b>'+fmt(BURN)+'</b></div>':'')+'</button>';}).join(''));
+  set('mo-d',SEL==null?'Tap a month to see what\'s in it.':(()=>{const x=MOD[SEL], c=CAL&&CAL[SEL];
+    return '<b>'+ml(SEL)+'</b> &middot; in '+fmt(x.v+x.p)+' = jobs '+fmt(x.v)+' + bank and invoices '+fmt(x.p)+' &middot; '+oS+': '+fmt(x.o)+(BURN!=null?' &middot; expenses '+fmt(BURN):'')+(c?' &middot; in the bank at month end <b style="color:var(--'+(c.end<0?'bad':'good')+')">'+fmt(c.end)+'</b>':'');})());
 }
 function modeBar(){const n=J.filter((j,i)=>changed(j,i)).length;
   document.getElementById('f-mode').innerHTML='<span class="seg">'+[['mine','My version'],['sheet','What the sheet says']].map(o=>'<button data-mode="'+o[0]+'" class="'+(MODE===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</span>';
   document.getElementById('f-note').innerHTML=MODE==='sheet'?'Showing the sheet as it is. Your '+n+' change'+(n===1?' is':'s are')+' kept: switch back to My version to see '+(n===1?'it':'them')+'. The main page follows whichever one is showing.':(n?'You\'ve changed '+n+' job'+(n===1?'':'s')+' from the sheet, marked below. The small grey figures are what the sheet says.':'No changes from the sheet yet. The small grey figures are what the sheet says.');
-  document.getElementById('mo-leg').innerHTML='Gold is the money to work with that month: the part from jobs plus the part from bank and invoices, with the total on '+(MODE==='sheet'?'your version':'the sheet\'s')+' under it. The last two lines are monthly expenses and what\'s <b>in the bank</b> at the end of that month. The bank line is the same figure as the Cash calendar on the main page, so it counts invoices when they\'re due, VAT and bills, and runs to November 2027.';
+  document.getElementById('mo-leg').innerHTML='<b>In the bank</b> is the running balance at the end of each month, the same figure as the Cash calendar on the main page. It runs to November 2027. <b>In</b> is the money to work with that month (jobs plus the bank and invoices spread). The bank line counts invoices when they\'re due and takes off VAT and bills, so in less out won\'t exactly match the change from one month to the next.';
   document.getElementById('t-bank').textContent=fmt(D.cash.close); document.getElementById('t-bankc').textContent='Xero, both companies'+(D.cash.closeD?', '+D.cash.closeD:'');}
 function filt(){document.getElementById('f-ent').innerHTML='<span class="seg">'+[['all','Whole group'],['cpt','CT'],['jhb','JHB']].map(o=>'<button data-ent="'+o[0]+'" class="'+(ENT===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</span>';}
 function list(){
@@ -232,6 +245,7 @@ function upd(k,f,v){S[k]=Object.assign(S[k]||{},{[f]:v});}
 document.addEventListener('change',e=>{if(e.target.id==='p-n'||e.target.id==='p-s'){POOL[e.target.id==='p-n'?'n':'s']=+e.target.value; try{localStorage.setItem('refinery-jobs-pool',JSON.stringify(POOL))}catch(x){} all(); return;}
   const t=e.target.closest('select[data-f]'); if(!t)return; const f=t.dataset.f; upd(t.closest('.jr').dataset.k,f,f==='e'?t.value:+t.value); all();});
 document.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return;
+  if(b.dataset.mo!=null){SEL=SEL===+b.dataset.mo?null:+b.dataset.mo; head(); return;}
   if(b.dataset.ent){ENT=b.dataset.ent;all();return;}
   if(b.dataset.mode){MODE=b.dataset.mode;all();return;}
   if(b.id==='q-reset'){if(b.dataset.sure){delete b.dataset.sure;b.textContent='Clear my changes';S={};MODE='mine';all();}else{b.dataset.sure=1;b.textContent='Tap again to clear everything';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='Clear my changes';}},4000);}return;}
