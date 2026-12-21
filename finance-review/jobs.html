@@ -17,7 +17,7 @@ h1{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.02em}
 .sub{margin:0;color:var(--ink2);max-width:70ch}
 a.back{display:inline-block;margin-top:16px;color:var(--gold2);font-weight:700;text-decoration:none;border:1px solid #6B5A22;border-radius:8px;padding:8px 14px}
 .sum{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.96);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
-.sum .w{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:12px;padding-bottom:12px}
+.sum .w{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:12px;padding-bottom:12px}
 .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--ink3)}
 .v{font-size:24px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .v.bad{color:var(--bad)}.v.good{color:var(--good)}
@@ -99,19 +99,14 @@ footer{margin:40px 0 60px;padding-top:16px;border-top:1px solid var(--rule);font
 
 <div class="sum"><div class="w">
  <div><div class="k">Jobs that are In</div><div class="v" id="t-in"></div><div class="c" id="t-inc"></div></div>
- <div><div class="k">Lands by end March</div><div class="v" id="t-exp"></div><div class="c" id="t-expc"></div></div>
- <div><div class="k">Needed to break even</div><div class="v" id="t-need"></div><div class="c" id="t-needc">December to March, at budget costs</div></div>
- <div><div class="k">FY27 ends at</div><div class="v" id="t-fy"></div><div class="c" id="t-fyc"></div></div>
+ <div style="display:none"><div class="k">Lands by end March</div><div class="v" id="t-exp"></div><div class="c" id="t-expc"></div></div>
+ <div style="display:none"><div class="k">Needed to break even</div><div class="v" id="t-need"></div><div class="c" id="t-needc">December to March, at budget costs</div></div>
+ <div style="display:none"><div class="k">FY27 ends at</div><div class="v" id="t-fy"></div><div class="c" id="t-fyc"></div></div>
+ <div><div class="k">Runway</div><div class="v" id="c-rw">&mdash;</div><div class="c" id="c-rwc"></div></div>
+ <div><div class="k">Bank goes into the red</div><div class="v" id="c-cal">&mdash;</div><div class="c" id="c-calc"></div></div>
 </div></div>
 
-<div class="w" id="conn-w" hidden>
- <div class="conn">
-  <div><div class="k">What we spend a month</div><div class="v" id="c-burn"></div><div class="c">From the Runway sliders on the main page</div></div>
-  <div><div class="k">Runway</div><div class="v" id="c-rw"></div><div class="c" id="c-rwc"></div></div>
-  <div><div class="k">Bank goes into the red</div><div class="v" id="c-cal"></div><div class="c" id="c-calc"></div></div>
- </div>
- <p class="c" style="margin:6px 0 0">These follow your In and Out choices here, and the sliders on the main page.</p>
-</div>
+<div id="conn-w" hidden><span id="c-burn"></span></div>
 <iframe id="mainpg" src="index.html" title="" aria-hidden="true" tabindex="-1" style="position:absolute;width:1200px;height:800px;left:-9999px;top:0;border:0;visibility:hidden"></iframe>
 
 <div class="w">
