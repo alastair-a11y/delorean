@@ -6,7 +6,7 @@ def rep(old,new,count=1):
     s=s.replace(old,new,count)
 
 rep('<html lang="en">','<html lang="en" data-theme="dark">')
-rep('<title>The Refinery Group &middot; FY27 Group Review &middot; November 2','<title>The Refinery &middot; FY27 Operations &middot; November 2')
+rep('<title>The Refinery Group &middot; FY27 Group Review &middot; November 2','<title>FANG &middot; The Refinery &middot; November 2')
 GOLD='''<style>
 /* ---- The Refinery: black and gold (layout by Performance Factory) ---- */
 :root,:root[data-theme="dark"]{
@@ -53,7 +53,7 @@ new='''<header>
  <div class="hin">
   <img class="logo" src="logo.png" alt="The Refinery">
   <p class="eyebrow">Confidential &nbsp;·&nbsp; The Refinery Group, Cape Town and Johannesburg</p>
-  <h1>FY27 Operations</h1>
+  <h1>FANG</h1>
   <p class="sub">Where the group has come from, what was budgeted, and where FY27 lands. Play with the sliders in section 4 to see how the year ends.</p>
   <div class="meta">
    <span>Group: CPT and JHB consolidated</span>
