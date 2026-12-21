@@ -2308,8 +2308,8 @@ const RWLISTEN=[]; const RW={};
   const lab=k=>MON[+k.slice(5)-1]+' '+k.slice(2,4), full=k=>FULL[+k.slice(5)-1]+' '+k.slice(0,4);
   const add=(k,n)=>{const d=new Date(+k.slice(0,4),+k.slice(5)-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
   const CPTSH=(()=>{const h=(D.ar.m||[]).filter(x=>!x.part).slice(-6), c=h.reduce((a,x)=>a+(x.cpt||0),0), t=h.reduce((a,x)=>a+(x.cpt||0)+(x.jhb||0),0); return t?Math.round(c/t*20)*5:85;})();
-  const def=()=>({late:100,lateM:1,appr:1,apprM:1,draft:1,draftM:1,invN:6,jobsN:3,jobsS:1,bid:0,bidS:3,bidN:6,vat:1,vatCyc:'a',cptSh:CPTSH,vatSh:Math.round((D.vatShare||0.5)*100),ptax:0});
-  let S; try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=def();}
+  const def=()=>({late:100,lateM:1,appr:1,apprM:1,draft:1,draftM:1,invN:3,inv3:1,jobsN:3,jobsS:1,bid:0,bidS:3,bidN:6,vat:1,vatCyc:'a',cptSh:CPTSH,vatSh:Math.round((D.vatShare||0.5)*100),ptax:0});
+  let S; try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}'); if(!sv.inv3){sv.invN=3;sv.apprM=1;sv.draftM=1;sv.inv3=1;} S=Object.assign(def(),sv);}catch(e){S=def();}
   let SEL=null;
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
   const set=(id,v)=>{const e=document.getElementById(id); if(e) e.innerHTML=v;};
